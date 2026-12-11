@@ -39,6 +39,7 @@ Thumbs.db
 .env.local
 
 # ASP local state (machine-local, not committed)
+.asp/brief.md
 .asp-gate-state.json
 .asp-session-briefing.json
 .asp-audit-baseline.json
