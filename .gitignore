@@ -39,6 +39,7 @@ Thumbs.db
 .env.local
 
 # ASP local state (machine-local, not committed)
+.asp/brief.md
 .asp-gate-state.json
 .asp-session-briefing.json
 .asp-audit-baseline.json
@@ -56,9 +57,3 @@ Thumbs.db
 # Node.js
 scripts/node_modules/
 scripts/package-lock.json
-.asp-session-briefing.json
-.asp-audit-baseline.json
-.asp-bypass-log.ndjson
-.asp-telemetry.jsonl
-.asp-fact-check.md
-.asp-review-calibration.jsonl
