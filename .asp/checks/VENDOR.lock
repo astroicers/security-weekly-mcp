@@ -5,7 +5,11 @@
 # 2026-08-26:上游 repo 名自 astroicers/asp-ng 更正為 Aries-Crew/asp-ng
 #            (2026-08-22 遷入 org;舊網址對 git 以重導向仍可用,但記錄該記真名),
 #            並補第五欄 ref(2026-09-30 起缺它判紅,見 docs/vendor-reconciliation.md)。
-# upstream-checked: 2026-08-26
-render-drift.sh Aries-Crew/asp-ng .asp/checks/render-drift.sh cb18f3e54817fe9f70c03f75e2a22bbfd9951f4a4282176f0a18e82d8afa3cca v0.28.0
+# 2026-12-22:render-drift.sh 與 labels.yaml 重新 vendoring 到 v1.1.12(asp-ng#692);
+#            同批重渲染的 .asp/gate.sh 需要 .asp/yamllint.yaml 與 .asp/lib/gate-base.sh,一併帶入並列帳。
+# upstream-checked: 2026-12-22
+render-drift.sh Aries-Crew/asp-ng .asp/checks/render-drift.sh cd25f10ebae99433bef833f1dd52edf525b69af654f5f9aacec3f14bd0376d1d v1.1.12
 vendor-verify.sh Aries-Crew/asp-ng .asp/checks/vendor-verify.sh 43099717701b18f1b933a0b186af4cb5213d6e53ef81105d0f983b41f7065564 v0.28.0
-../../policies/labels.yaml Aries-Crew/asp-ng policies/labels.yaml 54e64e87d317bde621f81d99fae968b2197488f6b85bd480159b0d79b3a87dd9 v0.28.0
+../../policies/labels.yaml Aries-Crew/asp-ng policies/labels.yaml cf2c39aa15bf322e8277a9bb3312e086f9807ee13ae2add8a595e9b03d85ed49 v1.1.12
+../yamllint.yaml Aries-Crew/asp-ng .asp/yamllint.yaml e9002230de75c832c5e83a4f32f25e0280bc97575c124644d8d3d9491627dea3 v1.1.12
+../lib/gate-base.sh Aries-Crew/asp-ng .asp/lib/gate-base.sh 194f102fd2e418a4fa468d6c3f1043f195a939d1d2a029736e2c118116dc6b3f v1.1.12

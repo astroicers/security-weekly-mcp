@@ -1,0 +1,26 @@
+---
+# .asp/yamllint.yaml — lint:yaml 的設定,**asp 側**那一份(#805;v1.0 判準②b)
+#
+# 這一格存在的理由不是「我們想設什麼規則」,而是「設定要從哪裡來」。
+#
+# `lint:yaml` 宣告 `workdir: proj`(#642),故 yamllint 以**受檢工作卷**為 cwd 執行
+# ——掃描標的與設定探索一起搬進那個卷。對消費端那是功能(它自己 committed 的
+# `.yamllint` 生效);代發路徑上那個卷由 worker 寫,於是 worker 放一份 `.yamllint`
+# 就能把這支檢查放寬或整支停掉(2026-10-06 實測:工作卷根放一份把三條規則設成
+# `disable` 的 `.yamllint`,同一棵樹從 rc=1 變 rc=0)。
+#
+# 修法是形態 (a):渲染物以**換目錄之前就解析好的絕對路徑**把本檔交給 `-c`
+# (`${ASP_GATE_HOME_ABS}/.asp/yamllint.yaml`)。yamllint 的 `-c` 在
+# `yamllint/cli.py` 的 if/elif 鏈上排在 project config 之前(v1.1.0 起逐版實查),
+# 給了 `-c` 之後 `.yamllint` / `.yamllint.yaml` / `.yamllint.yml` 與使用者全域設定
+# (`$YAMLLINT_CONFIG_FILE`、`$XDG_CONFIG_HOME/yamllint/config`、
+# `~/.config/yamllint/config`)**一份都不讀**;設定格式是 `yaml.safe_load` 加一張
+# 固定的規則註冊表,沒有外掛、不執行程式。查證見 `.asp-fact-check.md` 該列。
+#
+# ## 內容刻意只有一行
+#
+# 本票換的是設定的**來源**,不是**判定**:內容等價於今天實際生效的設定,也就是
+# 工具預設(asp-ng 的 `git ls-tree -r origin/develop` 對 `.yamllint*` 零命中,
+# yamllint 因此走 `YamlLintConfig('extends: default')` 那一條)。多一條規則就是
+# 夾帶一次無人審過的判定變更,那是另一張票的事。
+extends: default
