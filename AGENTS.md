@@ -69,6 +69,7 @@ make dev          # MCP Inspector 開發模式
 - `brief_definition` 長度 ≤ 30 字元(create 與 approve 均驗證)。
 - `extract_terms` 去重並保留術語出現順序。
 - 術語連結:每個術語只在首次出現時加連結(避免干擾閱讀);連結指向 `https://glossary.astroicers.link/glossary/{term_id}`;HTML 週報底部「本期術語區塊」最多 10 個。
+- 週報 PR 開出前須通過 `uv run --package security-weekly-mcp-server python scripts/check_report.py <週報 JSON>`(格式、期數、長度、用詞、頁面產得出來);`tests/test_check_report.py` 會在 CI 逐期產生頁面。
 - 週報新聞過濾條件(CVSS 門檻、時間窗、關鍵字加權)之單一事實源為 `config/sources.yaml` 與 `packages/mcp-server/.../news.py`、`generate_weekly_report.py`,勿在文件另抄數值。
 
 ## Submodule 慣例
