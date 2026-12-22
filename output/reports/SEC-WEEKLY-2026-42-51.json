@@ -1,0 +1,407 @@
+{
+  "title": "資安週報停刊期間總整理 2026/10/12 - 2026/12/20",
+  "report_id": "SEC-WEEKLY-2026-42-51",
+  "period": {
+    "start": "2026-10-12",
+    "end": "2026-12-20"
+  },
+  "publish_date": "2026-12-28",
+  "intro": "停刊十週，台灣的事故有兩個共同點。第一，出事的常是供應商。開店平台、電子發票、訂位、售票和網銀系統各出一次事，就牽連數家到上千家客戶。第二，攻擊變快。攻擊者用AI代理自動找漏洞，NemesIIS在公開後很快遭大量利用，主管機關也把修補與通報時限定為72小時。中小企業的第一步，是知道哪些廠商握有自己的客戶資料，以及哪些對外系統還沒更新。",
+  "summary": {
+    "total_events": 12,
+    "total_vulnerabilities": 10,
+    "threat_level": "critical"
+  },
+  "events": [
+    {
+      "title": "91APP訂單資料庫遭入侵，最多波及1,329個品牌、約480萬名消費者",
+      "severity": "critical",
+      "event_type": "資料外洩",
+      "summary": "攻擊者用AI自動化工具ARTEX，經第三方工具進入91APP內網，再讀取保存18個月交易的訂單資料庫。外洩欄位是姓名、電話、地址、電子郵件和訂單紀錄，不含密碼與信用卡。1,329個品牌、479.8萬人是公司公布的最大可能範圍，不是確認受害數。補償申請到2027年2月1日。",
+      "source": "科技新報 / 91APP公告",
+      "url": "https://infosecu.technews.tw/2026/10/29/91app-security-incident-20261029/",
+      "date": "2026-10-29"
+    },
+    {
+      "title": "微軟IIS重大漏洞NemesIIS公開後遭大量利用，12月10日再緊急修補第二個漏洞",
+      "severity": "critical",
+      "event_type": "漏洞遭積極利用",
+      "summary": "CVE-2026-142748（CVSS 9.8）讓攻擊者不需帳號就能在IIS網站主機執行程式。Huntress統計到12月15日至少3,722台主機受影響，已有入侵後部署勒索軟體的案例。微軟12月10日又緊急修補已遭利用的CVE-2026-105519。兩個漏洞要分別更新，主機也必須重新開機。",
+      "source": "Tenable / iThome",
+      "url": "https://www.tenable.com/blog/cve-2026-142748-nemesiis-faq-remote-code-execution-in-microsoft-iis-asp-net-framework",
+      "date": "2026-12-08"
+    },
+    {
+      "title": "網路開店平台Cyberbiz資料庫遭未授權存取，至少13家上市櫃與興櫃公司發公告",
+      "severity": "high",
+      "event_type": "供應鏈攻擊",
+      "summary": "11月4日葡萄王最早公告，之後臺鹽、台灣櫻花、黑松、漢來美食、和泰車等陸續跟進。和泰車揭露141筆訂單受波及，其中132筆含個資。到11月中，Cyberbiz仍未公布受影響客戶數。出事的是委外平台，但通知客人與處理客訴仍落在品牌身上。",
+      "source": "iThome",
+      "url": "https://www.ithome.com.tw/news/180500",
+      "date": "2026-11-13"
+    },
+    {
+      "title": "永豐銀行418名客戶遭盜轉4,176萬元，原因出在網銀系統的供應商安全設定",
+      "severity": "high",
+      "event_type": "金融詐騙與盜轉",
+      "summary": "11月3日有427筆款項遭異常轉出。銀行調查指出，駭客利用新網銀交易系統的供應商安全設定得手。金管會要求銀行全面清查，並表示會加強委外供應鏈管理。案件已由檢調偵辦，細節沒有對外公開。",
+      "source": "中央社",
+      "url": "https://www.cna.com.tw/news/afe/202611050282.aspx",
+      "date": "2026-11-03"
+    },
+    {
+      "title": "外交部領事事務局網站遭駭，72,702個護照大頭照檔案外洩",
+      "severity": "high",
+      "event_type": "資料外洩",
+      "summary": "領務局11月4日起陸續發現網站遭入侵。外流檔案還有駐紐約辦事處26,072個授權書掃描檔，以及774件商務旅行卡申請資料。領務局表示，大頭照檔案目前未發現連同姓名或護照號碼外流，護照效力不受影響，不必因此換發。",
+      "source": "華視新聞",
+      "url": "https://news.cts.com.tw/cts/life/202611/202611123100108.html",
+      "date": "2026-11-12"
+    },
+    {
+      "title": "電子發票服務商PayNow遭入侵，約500家商家、281萬張發票資料外洩",
+      "severity": "high",
+      "event_type": "供應鏈攻擊",
+      "summary": "攻擊者先入侵發票主機取得金鑰，再透過大量代理IP批次讀取發票，範圍是2019年到2026年11月。外洩欄位包括買受人姓名、地址、電子郵件、手機、載具和發票明細，不含信用卡與銀行帳戶。使用這類服務的店家，可能要替供應商的事故通知客人。",
+      "source": "iThome",
+      "url": "https://www.ithome.com.tw/news/180833",
+      "date": "2026-11-20"
+    },
+    {
+      "title": "台灣人壽54.5萬人個資外洩，新光人壽546人的保單遭下載",
+      "severity": "high",
+      "event_type": "資料外洩",
+      "summary": "台灣人壽的行動投保PDF產生功能有漏洞，駭客植入惡意程式後連進資料庫，545,329人的身分證字號、姓名、生日、地址和電話外洩。新光人壽的電子保單下載頁沒有再次檢查簡訊驗證碼，驗證步驟可以被跳過。保險局表示攻擊主要來自境外。",
+      "source": "經濟日報",
+      "url": "https://money.udn.com/money/story/5612/9946999",
+      "date": "2026-12-15"
+    },
+    {
+      "title": "宏碁資訊代管的售票系統遭入侵，中職三隊會員的身分證字號可能外洩",
+      "severity": "high",
+      "event_type": "供應鏈攻擊",
+      "summary": "駭客利用微軟最新公布的漏洞入侵，富邦悍將、中信兄弟、味全龍與職籃富邦勇士受影響。可能外洩的欄位有姓名、身分證字號、電子郵件、地址和生日，信用卡資料沒有受波及。宏碁資訊已修補作業系統與IIS並重建系統，但沒有公布漏洞編號。",
+      "source": "iThome / TVBS",
+      "url": "https://www.ithome.com.tw/news/181423",
+      "date": "2026-12-16"
+    },
+    {
+      "title": "鴻海證實部分資訊系統遭攻擊，駭客組織WhiteArmor勒索1,500萬美元",
+      "severity": "high",
+      "event_type": "勒索攻擊",
+      "summary": "鴻海12月2日發布重大訊息，表示已修補受害伺服器，對財務與業務沒有影響。WhiteArmor宣稱握有逾20萬筆求職者紀錄與員工、供應商資料。這是駭客單方面的說法，鴻海沒有證實資料內容、金額或受影響據點。",
+      "source": "yam蕃新聞",
+      "url": "https://n.yam.com/Article/20261204250213",
+      "date": "2026-12-02"
+    },
+    {
+      "title": "訂位平台inline遭未授權存取，訂位紀錄與部分信用卡末四碼外流",
+      "severity": "medium",
+      "event_type": "資料外洩",
+      "summary": "攻擊從11月25日開始，26日被發現。外流欄位是姓名、電話、電子郵件和訂位紀錄，部分含信用卡末四碼；完整卡號與安全碼不存在inline系統內。inline沒有公布總筆數。常見後續手法是假冒餐廳或銀行，要求操作ATM退訂金。",
+      "source": "今周刊",
+      "url": "https://www.businesstoday.com.tw/article/category/183030/post/202612020035/",
+      "date": "2026-12-02"
+    },
+    {
+      "title": "一套AI攻擊工具鎖定全球約290個組織，任務清單列入台灣半導體與航運業",
+      "severity": "high",
+      "event_type": "國家級網路攻擊",
+      "summary": "CrowdStrike指出，與中國有關的VAPOR PANDA用約200則簡短指令驅動AI代理ARTEX，目標遍及近60個國家和地區。入口多半是對外網站的漏洞，之後再用偷來的帳號擴大範圍。報告把台灣半導體與航運業列為目標，沒有說明台灣是否有人得手。",
+      "source": "CrowdStrike / Help Net Security",
+      "url": "https://www.crowdstrike.com/en-us/blog/new-details-vapor-panda-global-artex-campaign/",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "數發部要求企業72小時內修補、通報並通知當事人，將作為行政檢查依據",
+      "severity": "medium",
+      "event_type": "法規與政策",
+      "summary": "數發部11月11日提出時限：重大警訊發布後72小時內完成修補或防護；發現個資外洩後72小時內通報主管機關、通知當事人並查明原因；一個月內提出改善計畫。資安署隔日說明，已有10多家業者受害，影響約800萬筆個資。",
+      "source": "資安人 / 中央社",
+      "url": "https://www.informationsecurity.com.tw/article/article_detail.aspx?aid=13486",
+      "date": "2026-11-11"
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "cve_id": "CVE-2026-142748",
+      "title": "NemesIIS：IIS與ASP.NET免登入執行程式，12/8已有更新，更新後必須重新開機",
+      "cvss": 9.8,
+      "severity": "critical",
+      "vendor": "Microsoft",
+      "product": ".NET Framework（ASP.NET），Windows 10、11與Windows Server 2016至2025",
+      "description": "攻擊者不需帳號就能執行程式。12月8日釋出更新，CISA於12月9日列入KEV。只重新啟動IIS不夠，主機要重新開機。若懷疑已遭入侵，須更換ASP.NET machine key，因為修補不會讓已被偷走的金鑰失效。.NET Core與.NET 5以上不受影響。"
+    },
+    {
+      "cve_id": "CVE-2026-105519",
+      "title": "IIS存取限制可被繞過，12/10緊急更新，與NemesIIS要分開安裝",
+      "cvss": 8.1,
+      "severity": "high",
+      "vendor": "Microsoft",
+      "product": "使用ASP.NET表單驗證與路徑存取限制的IIS網站",
+      "description": "微軟於12月10日釋出非例行更新，CISA同日列入KEV。微軟沒有說明這次更新是否包含12月8日的.NET Framework更新，兩者都要確認。"
+    },
+    {
+      "cve_id": "CVE-2026-145693",
+      "title": "Exchange網頁信箱零時差漏洞，截至12/22未見正式更新，只有緩解措施",
+      "cvss": 9.3,
+      "severity": "critical",
+      "vendor": "Microsoft",
+      "product": "Exchange Server訂閱版（地端）；2016與2019已停止支援，不會有更新",
+      "description": "攻擊者可透過網頁信箱執行指令碼，CISA於12月7日列入KEV。12月的例行更新不含這個漏洞的修正。須確認緊急緩解服務已啟用且已套用。Exchange Online不受影響。"
+    },
+    {
+      "cve_id": "CVE-2026-123890",
+      "title": "VMware vCenter免登入繞過驗證，9月起遭利用，沒有替代緩解方式",
+      "cvss": 9.8,
+      "severity": "critical",
+      "vendor": "Broadcom",
+      "product": "vCenter 7.0、8.0、9.0、9.1與VMware Cloud Foundation 5.x",
+      "description": "11月19日釋出更新，CISA於11月20日列入KEV。修正版本為8.0 U3m、9.0.2.0200、9.1.1.0200與VCF 5.2.5。7.0版須聯絡原廠。Mandiant與Google觀察到9月初起遭利用。"
+    },
+    {
+      "cve_id": "CVE-2026-97229",
+      "title": "GitLab自管版免登入執行程式，請更新到19.4.2、19.3.5或19.2.8以上",
+      "cvss": 10.0,
+      "severity": "critical",
+      "vendor": "GitLab",
+      "product": "GitLab CE/EE 19.2、19.3、19.4的舊版",
+      "description": "10月12日釋出更新，CISA於10月29日列入KEV。遭入侵時，程式碼與CI/CD金鑰都可能外流，更新後應一併更換金鑰。"
+    },
+    {
+      "cve_id": "CVE-2026-109618",
+      "title": "PHP2Shell：PHP免登入執行程式，搭配Apache mod_php的網站風險最高",
+      "cvss": 9.2,
+      "severity": "critical",
+      "vendor": "PHP",
+      "product": "PHP 8.5.12、8.4.27、8.3.36、8.2.35之前的版本",
+      "description": "與CVE-2026-109619一併於10月21日修補，CVSS 9.2為4.0版評分。修補前已有攻擊嘗試，CISA於10月26日列入KEV。PHP 7.3以前的版本沒有修正。"
+    },
+    {
+      "cve_id": "CVE-2026-102764",
+      "title": "BeyondTrust遠端支援工具免登入繞過驗證，8月底起遭利用",
+      "cvss": 9.3,
+      "severity": "critical",
+      "vendor": "BeyondTrust",
+      "product": "Remote Support 26.2.3以前、未套用BT26-05-RS更新的自管版本",
+      "description": "CVSS 9.3為4.0版評分。CISA於10月16日列入KEV。原廠表示雲端版已在10月9日前全部更新，自管版要自行套用。"
+    },
+    {
+      "cve_id": "CVE-2026-104935",
+      "title": "Ivanti Connect Secure VPN繞過驗證；10月13日的更新不夠，要再升級一次",
+      "cvss": 8.6,
+      "severity": "high",
+      "vendor": "Ivanti",
+      "product": "Connect Secure 25.1.x與22.8R2系列",
+      "description": "攻擊者把它與CVE-2026-111357、CVE-2026-118527串連取得最高權限。後兩者在10月底才修補，請升級到25.1.1.3或22.8R2.6以上。原廠的完整性檢查工具偵測不到這波活動，檢查通過不代表沒有被入侵。"
+    },
+    {
+      "cve_id": "CVE-2026-132165",
+      "title": "Drupal安裝程式可被用來接管網站，請直接更新到11.4.14、11.3.23或10.6.23",
+      "cvss": 9.8,
+      "severity": "critical",
+      "vendor": "Drupal",
+      "product": "Drupal 10.6.22、11.3.22、11.4.13之前的版本",
+      "description": "11月18日修補，CISA於11月24日列入KEV。NVD評為9.8，CISA評為8.1。11月25日又修補另一個接管漏洞CVE-2026-136716，因此應直接更新到較新的版本。"
+    },
+    {
+      "cve_id": "CVE-2026-19868",
+      "title": "SonicWall SSL VPN啟用SAML時，可用另一種登入方式繞過多因子驗證",
+      "cvss": 7.5,
+      "severity": "high",
+      "vendor": "SonicWall",
+      "product": "SonicOS 7.3.3-7015以前、8.2.2-8015以前（第7、8代防火牆）",
+      "description": "攻擊者需持有另一種登入方式的有效帳密。CISA於11月6日列入KEV。修正版本為7.3.4-7013與8.2.3-8015以上，沒有替代緩解方式。"
+    }
+  ],
+  "threat_trends": {
+    "summary": "停刊十週，台灣的事故有兩個共同點。第一，出事的常是供應商。開店平台、電子發票、訂位、售票和網銀系統各出一次事，就牽連數家到上千家客戶。第二，攻擊變快。攻擊者用AI代理自動找漏洞，NemesIIS在公開後很快遭大量利用，主管機關也把修補與通報時限定為72小時。中小企業的第一步，是知道哪些廠商握有自己的客戶資料，以及哪些對外系統還沒更新。",
+    "active_actors": [
+      {
+        "name": "VAPOR PANDA",
+        "type": "國家級威脅行為者",
+        "activity": "CrowdStrike認為與中國有關，用AI代理ARTEX鎖定近60個國家和地區的約290個組織，任務清單包含台灣半導體與航運業。"
+      },
+      {
+        "name": "ARMORY CASTLE（舊稱UNC5221）",
+        "type": "國家級威脅行為者",
+        "activity": "疑似中國政府支持的間諜組織，利用vCenter漏洞CVE-2026-123890的時間早於修補兩個多月。"
+      },
+      {
+        "name": "WhiteArmor",
+        "type": "勒索組織",
+        "activity": "11月29日把鴻海列入外洩網站，勒索1,500萬美元。資料內容未經鴻海證實。"
+      }
+    ],
+    "attack_techniques": [
+      "入侵多家公司共用的供應商，一次取得大量客戶資料",
+      "以AI代理自動尋找並利用對外網站的漏洞",
+      "偷取金鑰與帳號後再批次讀取資料，例如PayNow與91APP事件"
+    ]
+  },
+  "action_items": [
+    {
+      "priority": "high",
+      "action": "有對外網站跑在Windows IIS上：確認12月8日的.NET Framework更新和12月10日的緊急更新都已安裝，並重新開機。"
+    },
+    {
+      "priority": "high",
+      "action": "自己架Exchange：確認緊急緩解已套用。還在用2016或2019的公司，排定移轉時程，這兩版不會再有更新。"
+    },
+    {
+      "priority": "high",
+      "action": "使用VPN、vCenter、GitLab、PHP或Drupal：依下方漏洞表核對版本。Ivanti VPN和Drupal在10月、11月更新過的，還要再更新一次。"
+    },
+    {
+      "priority": "high",
+      "action": "盤點手上有客戶資料的外部廠商，例如開店平台、電子發票、訂位和售票系統，記下窗口、資料欄位與合約裡的通報時限。"
+    },
+    {
+      "priority": "medium",
+      "action": "先寫好個資外洩通知範本，指定誰能核准發送。數發部的要求是72小時內通報並通知當事人。"
+    },
+    {
+      "priority": "medium",
+      "action": "刪除不需要的個資，例如舊訂單、身分證字號和生日。沒有保存的資料不會外洩。"
+    },
+    {
+      "priority": "medium",
+      "action": "提醒客服與客人：以訂單錯誤、重複扣款或退訂金為由，要求操作ATM或網銀的，都先掛斷再撥165查證。"
+    }
+  ],
+  "terms": [
+    {
+      "term": "供應鏈攻擊（Supply Chain Attack）",
+      "definition": "先入侵供應商，再藉此取得其客戶的資料或系統",
+      "url": "https://glossary.astroicers.link/glossary/supply_chain_attack"
+    },
+    {
+      "term": "零時差漏洞（Zero-Day Vulnerability）",
+      "definition": "廠商還沒有提供更新，就已經有人利用的漏洞",
+      "url": "https://glossary.astroicers.link/glossary/zero_day"
+    },
+    {
+      "term": "已知遭利用漏洞（KEV）",
+      "definition": "美國CISA維護的清單，收錄已確認遭實際利用的漏洞",
+      "url": "https://glossary.astroicers.link/glossary/kev"
+    }
+  ],
+  "references": [
+    {
+      "title": "91APP訂單資料庫遭入侵，最多波及1,329個品牌、約480萬名消費者（科技新報 / 91APP公告）",
+      "url": "https://infosecu.technews.tw/2026/10/29/91app-security-incident-20261029/"
+    },
+    {
+      "title": "微軟IIS重大漏洞NemesIIS公開後遭大量利用，12月10日再緊急修補第二個漏洞（Tenable / iThome）",
+      "url": "https://www.tenable.com/blog/cve-2026-142748-nemesiis-faq-remote-code-execution-in-microsoft-iis-asp-net-framework"
+    },
+    {
+      "title": "網路開店平台Cyberbiz資料庫遭未授權存取，至少13家上市櫃與興櫃公司發公告（iThome）",
+      "url": "https://www.ithome.com.tw/news/180500"
+    },
+    {
+      "title": "永豐銀行418名客戶遭盜轉4,176萬元，原因出在網銀系統的供應商安全設定（中央社）",
+      "url": "https://www.cna.com.tw/news/afe/202611050282.aspx"
+    },
+    {
+      "title": "外交部領事事務局網站遭駭，72,702個護照大頭照檔案外洩（華視新聞）",
+      "url": "https://news.cts.com.tw/cts/life/202611/202611123100108.html"
+    },
+    {
+      "title": "電子發票服務商PayNow遭入侵，約500家商家、281萬張發票資料外洩（iThome）",
+      "url": "https://www.ithome.com.tw/news/180833"
+    },
+    {
+      "title": "台灣人壽54.5萬人個資外洩，新光人壽546人的保單遭下載（經濟日報）",
+      "url": "https://money.udn.com/money/story/5612/9946999"
+    },
+    {
+      "title": "宏碁資訊代管的售票系統遭入侵，中職三隊會員的身分證字號可能外洩（iThome / TVBS）",
+      "url": "https://www.ithome.com.tw/news/181423"
+    },
+    {
+      "title": "鴻海證實部分資訊系統遭攻擊，駭客組織WhiteArmor勒索1,500萬美元（yam蕃新聞）",
+      "url": "https://n.yam.com/Article/20261204250213"
+    },
+    {
+      "title": "訂位平台inline遭未授權存取，訂位紀錄與部分信用卡末四碼外流（今周刊）",
+      "url": "https://www.businesstoday.com.tw/article/category/183030/post/202612020035/"
+    },
+    {
+      "title": "一套AI攻擊工具鎖定全球約290個組織，任務清單列入台灣半導體與航運業（CrowdStrike / Help Net Security）",
+      "url": "https://www.crowdstrike.com/en-us/blog/new-details-vapor-panda-global-artex-campaign/"
+    },
+    {
+      "title": "數發部要求企業72小時內修補、通報並通知當事人，將作為行政檢查依據（資安人 / 中央社）",
+      "url": "https://www.informationsecurity.com.tw/article/article_detail.aspx?aid=13486"
+    },
+    {
+      "title": "微軟12月緊急修補的IIS漏洞說明（Tenable）",
+      "url": "https://www.tenable.com/blog/cve-2026-105519-frequently-asked-questions-about-microsoft-iis-zero-day-vulnerability-patched"
+    },
+    {
+      "title": "一周資安事件整理：NemesIIS與台灣企業重訊（iThome）",
+      "url": "https://www.ithome.com.tw/news/181476"
+    },
+    {
+      "title": "Cyberbiz事件時間軸（yam蕃新聞）",
+      "url": "https://n.yam.com/Article/20261128827601"
+    },
+    {
+      "title": "中職三隊售票系統會員資料外洩（TVBS）",
+      "url": "https://tech.tvbs.com.tw/money/4066601"
+    },
+    {
+      "title": "10多家業者受害、約800萬筆個資（中央社）",
+      "url": "https://www.cna.com.tw/news/aipl/202611120178.aspx"
+    },
+    {
+      "title": "VAPOR PANDA的ARTEX攻擊（Help Net Security）",
+      "url": "https://www.helpnetsecurity.com/2026/12/21/vapor-panda-artex-ai-attacks/"
+    },
+    {
+      "title": "Exchange網頁信箱漏洞的緩解方式（Greenbone）",
+      "url": "https://www.greenbone.net/en/blog/exchange-owa-zero-day-mitigation-teamcity-cve-2026-145693-cve-2026-136858/"
+    },
+    {
+      "title": "vCenter漏洞CVE-2026-123890（Rapid7）",
+      "url": "https://www.rapid7.com/blog/post/etr-cve-2026-123890-critical-authentication-bypass-vmware-vcenter/"
+    },
+    {
+      "title": "vCenter漏洞9月起遭利用（BleepingComputer）",
+      "url": "https://www.bleepingcomputer.com/news/security/vmware-patches-vcenter-zero-day-exploited-in-attacks-since-september/"
+    },
+    {
+      "title": "GitLab 19.4.2更新公告（GitLab）",
+      "url": "https://docs.gitlab.com/releases/patches/patch-release-gitlab-19-4-2-released/"
+    },
+    {
+      "title": "GitLab漏洞列入KEV（CVEdato）",
+      "url": "https://cvedato.com/cve/CVE-2026-97229"
+    },
+    {
+      "title": "PHP2Shell影響版本與修補（SOCRadar）",
+      "url": "https://socradar.io/blog/php2shell-cve-2026-109618-cve-2026-109619/"
+    },
+    {
+      "title": "BeyondTrust漏洞CVE-2026-102764（Rapid7）",
+      "url": "https://www.rapid7.com/blog/post/etr-cve-2026-102764-critical-beyondtrust-remote-support-authentication-bypass-exploited-in-the-wild"
+    },
+    {
+      "title": "Ivanti後續兩個漏洞與升級版本（Rapid7）",
+      "url": "https://www.rapid7.com/blog/post/etr-additional-ivanti-connect-secure-zero-days-exploited-in-the-wild-cve-2026-111357-cve-2026-118527/"
+    },
+    {
+      "title": "Drupal安全公告SA-CORE-2026-017",
+      "url": "https://www.drupal.org/sa-core-2026-017"
+    },
+    {
+      "title": "Drupal第二個接管漏洞CVE-2026-136716（Rescana）",
+      "url": "https://www.rescana.com/post/drupal-core-cve-2026-136716-exploited-site-takeover-in-unusual-install-states-update-now"
+    },
+    {
+      "title": "SonicWall漏洞CVE-2026-19868（Help Net Security）",
+      "url": "https://www.helpnetsecurity.com/2026/11/09/exploited-sonicwall-ssl-vpn-flaw-lets-attackers-bypass-saml-enforced-mfa-cve-2026-19868/"
+    }
+  ]
+}

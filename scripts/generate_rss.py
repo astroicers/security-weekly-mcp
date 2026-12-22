@@ -143,7 +143,7 @@ def format_description(report: dict) -> str:
 
     lines = [
         f"威脅等級：{threat_level}",
-        f"本週收錄 {total_events} 則事件、{total_vulns} 個漏洞",
+        f"本期收錄 {total_events} 則事件、{total_vulns} 個漏洞",
         "",
     ]
 
@@ -192,6 +192,19 @@ def generate_report_html(report: dict) -> str:
     # 追蹤已連結的術語（首次出現才連結）
     linked_terms: set = set()
     all_linked_terms: list = []
+
+    # 選填的開場總覽（目前供跨週總整理使用；沒有 intro 的週報輸出不變）
+    intro = report.get("intro") or ""
+    intro_html = (
+        f"""<section>
+            <h2>本期總覽</h2>
+            <p>{html.escape(intro)}</p>
+        </section>
+
+        """
+        if intro
+        else ""
+    )
 
     # 生成事件列表 HTML（加入術語連結）
     events_html = ""
@@ -441,7 +454,7 @@ def generate_report_html(report: dict) -> str:
             </div>
         </div>
 
-        <section>
+        {intro_html}<section>
             <h2>行動建議</h2>
             <div class="actions">
                 <ul>
