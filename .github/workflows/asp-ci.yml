@@ -4,6 +4,9 @@ on:
   pull_request:
     branches: [develop, main]
   merge_group: {}  # merge queue rebase 後重跑
+concurrency:
+  group: asp-ci-${{ github.head_ref || github.run_id }}
+  cancel-in-progress: true  # 只有 PR 共組(head_ref 僅 PR 事件有值),故只取消被取代的 PR head(#1335)
 permissions: read-all  # PR job 零 secrets(ADR-000 §7 兩段式)
 jobs:
   gate:
@@ -13,18 +16,27 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           fetch-depth: 0  # commit-format 需非 merge commit 歷史(PR ref 為合成 merge)
+          persist-credentials: false  # token 不留在 .git/config(#1018)
       - name: ensure gitleaks（checksum-pinned vendoring;#631)
         run: |
           d="$HOME/.asp/tools"; b="$d/gitleaks-v8.30.1"
           if [ ! -x "$b" ]; then
             mkdir -p "$d"
-            curl -sSL -o "$b.tgz" https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz
-            echo "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  $b.tgz" | sha256sum -c -
+            curl --version | head -1
+            curl --fail --show-error --silent --location --connect-timeout 20 --retry 5 --retry-delay 2 --retry-all-errors --max-time 180 --retry-max-time 120 -o "$b.tgz" https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz
+            if ! echo "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  $b.tgz" | sha256sum -c -; then
+              echo "vendoring 失敗:gitleaks 下載檔與 pin 的 sha256 不符" >&2
+              echo "  url:             https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz" >&2
+              echo "  actual-bytes:    $(wc -c < "$b.tgz")" >&2
+              echo "  actual-sha256:   $(sha256sum "$b.tgz" | cut -d" " -f1)" >&2
+              echo "  expected-sha256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb" >&2
+              exit 1
+            fi
             tar -xzOf "$b.tgz" gitleaks > "$b.tmp"
             chmod +x "$b.tmp" && mv "$b.tmp" "$b"
             rm -f "$b.tgz"
           fi
-          ln -sf "$b" "$d/gitleaks"
+          ln -sfn "$(basename "$b")" "$d/gitleaks"
           echo "$d" >> "$GITHUB_PATH"
       - name: gate(committed 渲染物,與本地同一份 → 判定一致)
         run: bash .asp/gate.sh
@@ -74,5 +86,7 @@ jobs:
           fi
           echo "✅ 工作卷無 root 殘留"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false  # token 不留在 .git/config(#1018)
       - name: MegaLinter（需 docker）
         uses: oxsecurity/megalinter/flavors/python@15e5b45552097e318c93de385779ce3b1084052c  # v10.0.0

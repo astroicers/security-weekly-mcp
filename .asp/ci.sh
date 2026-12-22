@@ -1,10 +1,33 @@
 #!/usr/bin/env bash
 # ⚠️ 由 `asp render ci` 產生 — 勿手改(單一事實源:asp-gate.yaml)
 # source sha256: 2d0071e3a1c0440d6b40ad1c6bacf77470d11a90b6f7cd5dfb76d0c8773e5f91
-# renderer sha256: 5d96df4deb5722c7c54a3b7795ec01240f3a75078eb91970d7f0916ac1ace772
+# renderer sha256: 79afcad25c856c7376762fa998fa81a161cd81254a629e7b1d17560d665ec0b6
 # ↑ 渲染器座標(#605):src/asp_cli/render.py+schema.py 的內容雜湊——asp-gate.yaml 沒動而渲染器動了時,只有這一行會變
 # ci 子集(layer:ci 的 builtin-script):
 set -u
+if [ -n "${ASP_GATE_MARKERS:-}" ] && [ -z "${ASP_GATE_NONCE_FILE:-}" ]; then
+  _nf="$(mktemp "${TMPDIR:-/tmp}/asp-gate-nonce.XXXXXX" 2>/dev/null)" || _nf="${TMPDIR:-/tmp}/asp-gate-nonce.$$"
+  if printf '%s' "${ASP_GATE_MARKERS}" > "$_nf" 2>/dev/null; then
+    unset ASP_GATE_MARKERS
+    export ASP_GATE_NONCE_FILE="$_nf"
+    _sh="${BASH:-}"
+    case "$_sh" in /*) ;; *) _sh="/bin/bash" ;; esac
+    exec "$_sh" "$0" "$@"
+  fi
+  rm -f "$_nf" 2>/dev/null || true
+  echo "⚠️  標記 nonce 搬不進一次性檔(TMPDIR 寫不進?),本趟降級回 environ 投遞——標記照印、判定不變,而會執行受檢卷內容的檢查這一趟讀得回它(#1618 已記的邊界)"
+fi
+_GATE_NONCE="${ASP_GATE_MARKERS:-}"
+if [ -n "${ASP_GATE_NONCE_FILE:-}" ]; then
+  _nfd="${ASP_GATE_NONCE_FILE%/*}"
+  _nfb="${ASP_GATE_NONCE_FILE##*/}"
+  if [ "$_nfd" = "${TMPDIR:-/tmp}" ] && [ "${_nfb#asp-gate-nonce.}" != "$_nfb" ]; then
+    _GATE_NONCE="$(cat "${ASP_GATE_NONCE_FILE}" 2>/dev/null || true)"
+    rm -f "${ASP_GATE_NONCE_FILE}" 2>/dev/null || true
+  else
+    echo "⚠️  標記 nonce 的一次性檔那一格指到本渲染物的命名空間之外(不是 TMPDIR 下帶 asp-gate-nonce. 前綴的那一份),故**不讀**它——那個檔的內容不進 gate 的輸出;本趟標記一行都不印,判定與退出碼不變(#1701)"
+  fi
+fi
 STRICT="${ASP_GATE_STRICT:-0}"
 WARNINGS=0
 UNRUN_BLOCKERS=0
@@ -43,14 +66,18 @@ _sum_close() {  # blocker 早退後剩下沒跑的那幾支,要在表格裡看�
 _sum_open
 trap _sum_close EXIT
 
-# ---- 機器標記(#683;僅在 ASP_GATE_MARKERS 非空時印)----
-_marks_on() { [ -n "${ASP_GATE_MARKERS:-}" ]; }
+# ---- 機器標記(#683;僅在 ASP_GATE_MARKERS 非空時印;#1618:每一行帶該格的值 = 本次執行的 nonce)----
+_marks_on() { [ -n "$_GATE_NONCE" ]; }
 _mark() {  # id sev rc status —— 代發路徑據此答出「哪一支紅」
-  if _marks_on; then printf 'asp:gate-check id=%s sev=%s rc=%s status=%s\n' "$1" "$2" "$3" "$4"; fi
+  if _marks_on; then printf 'asp:gate-check/%s id=%s sev=%s rc=%s status=%s\n' "$_GATE_NONCE" "$1" "$2" "$3" "$4"; fi
 }
 # 該支檢查的原始輸出夾在兩行之間——diagnostics 本身是多行且不受控,沒有邊界就只能猜它在哪裡結束。
-_out_begin() { if _marks_on; then printf 'asp:gate-out-begin %s\n' "$1"; fi; }
-_out_end() { if _marks_on; then printf 'asp:gate-out-end %s\n' "$1"; fi; }
+_out_begin() { if _marks_on; then printf 'asp:gate-out-begin/%s %s\n' "$_GATE_NONCE" "$1"; fi; }
+_out_end() { if _marks_on; then printf 'asp:gate-out-end/%s %s\n' "$_GATE_NONCE" "$1"; fi; }
+
+_run_untrusted() {  # 受檢方控制的命令 —— 一律在 nonce 之外執行(#1618)
+  ( unset ASP_GATE_MARKERS ASP_GATE_NONCE_FILE; "$@" )
+}
 
 skip() { echo "⏭  $1: 略過($2)"; _sum "$1" "⏭ 略過"; }
 
@@ -95,7 +122,8 @@ run_check() {  # id severity required_bin own cmd...
   # ——第三方工具若回這兩個數應依 severity 處置(own=0),否則 blocker 會
   # 靜默 fail-open(issue #46;新增的 201 有完全相同的風險,故同一個閘)
   local out rc
-  out="$("$@" 2>&1)"; rc=$?
+  out="$(_run_untrusted "$@" 2>&1)"; rc=$?
+  out="${out//asp:gate-/asp:gate⟨中和⟩-}"
   _group "$id"
   if [ "$rc" -eq 200 ] && [ "$own" = "1" ]; then
     _out_begin "$id"
