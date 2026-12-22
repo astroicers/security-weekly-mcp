@@ -10,7 +10,7 @@ on:
   workflow_call:  # 允許被其他 workflow 呼叫
 
 permissions:
-  contents: write
+  contents: read  # 只讀本 repo；推送術語庫 repo 用的是 GLOSSARY_APP 的 token
 
 env:
   UV_CACHE_DIR: /tmp/.uv-cache
@@ -23,6 +23,13 @@ jobs:
         with:
           submodules: recursive
           ref: ${{ github.ref }}  # 確保取得最新的 commit
+
+      # 術語連結要對得上線上的術語庫，所以每次部署都用術語庫 main 的最新版。
+      # 本 repo 記錄的 submodule 指標不在這裡更新：main-protect 不收直接推送，要改指標請走 PR。
+      - name: Use latest glossary
+        run: |
+          git submodule update --remote packages/glossary
+          echo "glossary: $(git -C packages/glossary rev-parse HEAD)"
 
       - name: Set up uv
         uses: astral-sh/setup-uv@v5
@@ -93,36 +100,11 @@ jobs:
         run: |
           cd /tmp/glossary-tw
           VERSION="0.1.$(date +%Y%m%d)"
+          # 同一天第二次部署時標籤已經存在，沿用原本的，不算失敗
+          if git ls-remote --exit-code --tags origin "refs/tags/v${VERSION}" > /dev/null; then
+            echo "::notice::Tag v${VERSION} already exists, skipping"
+            exit 0
+          fi
           echo "Tagging glossary release v${VERSION}"
           git tag "v${VERSION}"
           git push origin "v${VERSION}"
-
-      - name: Update glossary submodule pointer
-        run: |
-          cd $GITHUB_WORKSPACE
-          GLOSSARY_SHA=$(cd /tmp/glossary-tw && git rev-parse HEAD)
-          CURRENT_SHA=$(git -C packages/glossary rev-parse HEAD)
-          if [ "$GLOSSARY_SHA" = "$CURRENT_SHA" ]; then
-            echo "Submodule already up to date"
-          else
-            git config user.email "github-actions[bot]@users.noreply.github.com"
-            git config user.name "github-actions[bot]"
-            git -C packages/glossary fetch origin main
-            git -C packages/glossary checkout "$GLOSSARY_SHA"
-            git add packages/glossary
-            git commit -m "chore: update glossary submodule to $(echo $GLOSSARY_SHA | head -c 7)"
-            git push
-            echo "Submodule updated: $CURRENT_SHA -> $GLOSSARY_SHA"
-          fi
-
-      - name: Send LINE Notify
-        if: success()
-        continue-on-error: true
-        env:
-          LINE_NOTIFY_TOKEN: ${{ secrets.LINE_NOTIFY_TOKEN }}
-        run: |
-          if [ -z "$LINE_NOTIFY_TOKEN" ]; then
-            echo "LINE_NOTIFY_TOKEN not set, skipping notification"
-            exit 0
-          fi
-          uv run python scripts/notify_line.py --latest

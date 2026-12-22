@@ -77,6 +77,7 @@ make dev          # MCP Inspector 開發模式
 - Clone 後初始化:`git submodule update --init --recursive`(或 `make sync`)。
 - 更新術語庫指標:`git submodule update --remote packages/glossary`。
 - CI 已設定 `submodules: recursive`,毋須另行處理。
+- `deploy-rss.yml` 部署時直接取術語庫 `main` 最新版,不更新指標(`main-protect` 不收直接推送);要更新指標走 PR。
 
 ## 相關專案
 
