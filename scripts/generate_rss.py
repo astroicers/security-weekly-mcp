@@ -12,6 +12,7 @@
 import argparse
 import html
 import json
+import re
 import sys
 from datetime import datetime
 from email.utils import format_datetime
@@ -33,6 +34,22 @@ SITE_URL = "https://glossary.astroicers.link/weekly"
 FEED_TITLE = "資安週報 | Security Weekly TW"
 
 
+def plain_text(value: str | None) -> str:
+    """把來源給的摘要變成純文字。
+
+    新聞來源的摘要可能帶 HTML。原樣放進頁面會跑出壞掉的連結，也可能帶進別人的程式碼。
+    """
+    text = re.sub(r"<(script|style)\b.*?</\1\s*>", " ", value or "", flags=re.I | re.S)
+    text = re.sub(r"</?[a-zA-Z!][^>]*(>|$)", " ", text)  # 來源截斷時，最後一個標籤可能沒有結尾
+    return " ".join(html.unescape(text).split())
+
+
+def safe_url(value: str | None) -> str:
+    """只接受 http 和 https 的網址，其他一律變成 #。"""
+    url = (value or "").strip()
+    return html.escape(url) if re.match(r"https?://", url, re.I) else "#"
+
+
 def add_term_links_html(text: str, linked_terms: set) -> tuple[str, set, list]:
     """為文本中的術語加上 HTML 連結（只為首次出現的術語加連結）
 
@@ -41,7 +58,7 @@ def add_term_links_html(text: str, linked_terms: set) -> tuple[str, set, list]:
         linked_terms: 已經連結過的術語 ID 集合
 
     Returns:
-        tuple: (處理後的文本, 更新後的已連結術語集合, 本次新連結的術語資訊列表)
+        tuple: (處理後的 HTML，術語連結以外的文字都已跳脫, 更新後的已連結術語集合, 本次新連結的術語資訊列表)
     """
     if not text:
         return text, linked_terms, []
@@ -49,17 +66,18 @@ def add_term_links_html(text: str, linked_terms: set) -> tuple[str, set, list]:
     # 找出文本中的所有術語
     matches = GLOSSARY.find_terms(text)
     if not matches:
-        return text, linked_terms, []
+        return html.escape(text), linked_terms, []
 
-    # 按位置從後往前處理，避免位置偏移
+    # 從後往前處理，每一段只跳脫一次
     matches_sorted = sorted(matches, key=lambda m: m.start, reverse=True)
 
     new_terms = []
-    result = text
+    parts: list[str] = []
+    end = len(text)
 
     for match in matches_sorted:
         # 只為首次出現的術語加連結
-        if match.term_id in linked_terms:
+        if match.term_id in linked_terms or match.end > end:
             continue
 
         term = GLOSSARY.get(match.term_id)
@@ -78,13 +96,16 @@ def add_term_links_html(text: str, linked_terms: set) -> tuple[str, set, list]:
         # 生成連結 HTML
         term_url = f"{GLOSSARY_BASE_URL}/{term.id}"
         tooltip = html.escape(term.term_zh or term.term_en)
-        matched_text = result[match.start:match.end]
+        matched_text = text[match.start:match.end]
         link_html = f'<a href="{term_url}" class="term-link" title="{tooltip}">{html.escape(matched_text)}</a>'
 
-        # 替換文本
-        result = result[:match.start] + link_html + result[match.end:]
+        parts += [html.escape(text[match.end:end]), link_html]
+        end = match.start
 
-    return result, linked_terms, new_terms
+    parts.append(html.escape(text[:end]))
+    return "".join(reversed(parts)), linked_terms, new_terms
+
+
 FEED_DESCRIPTION = "台灣資安週報，每週更新最新資安威脅、漏洞與新聞"
 TIMEZONE = ZoneInfo("Asia/Taipei")
 
@@ -103,7 +124,7 @@ def extract_terms_from_report(report: dict) -> list[dict]:
     # 掃描事件摘要
     for event in report.get("events", []):
         _, linked_terms, new_terms = add_term_links_html(
-            (event.get("summary") or ""), linked_terms
+            plain_text(event.get("summary")), linked_terms
         )
         all_terms.extend(new_terms)
 
@@ -210,9 +231,9 @@ def generate_report_html(report: dict) -> str:
     events_html = ""
     for event in events:
         event_title = (event.get("title") or "")
-        event_summary = (event.get("summary") or "")[:200]
+        event_summary = plain_text(event.get("summary"))[:200]
         event_source = html.escape((event.get("source") or ""))
-        event_url = event.get("url", "#")
+        event_url = safe_url(event.get("url"))
         event_date = (event.get("date") or "")[:10]
 
         # 為事件摘要加術語連結
