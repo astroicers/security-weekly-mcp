@@ -34,6 +34,11 @@ SITE_URL = "https://glossary.astroicers.link/weekly"
 FEED_TITLE = "資安週報 | Security Weekly TW"
 
 
+def shorten(text: str, limit: int) -> str:
+    """超過長度才截斷並加上省略號，沒有超過就原樣回傳。"""
+    return text if len(text) <= limit else f"{text[:limit].rstrip()}…"
+
+
 def plain_text(value: str | None) -> str:
     """把來源給的摘要變成純文字。
 
@@ -231,7 +236,7 @@ def generate_report_html(report: dict) -> str:
     events_html = ""
     for event in events:
         event_title = (event.get("title") or "")
-        event_summary = plain_text(event.get("summary"))[:200]
+        event_summary = shorten(plain_text(event.get("summary")), 200)
         event_source = html.escape((event.get("source") or ""))
         event_url = safe_url(event.get("url"))
         event_date = (event.get("date") or "")[:10]
@@ -244,7 +249,7 @@ def generate_report_html(report: dict) -> str:
         <div class="event-card">
             <h3><a href="{event_url}" target="_blank" rel="noopener">{html.escape(event_title)}</a></h3>
             <p class="event-meta">{event_source} · {event_date}</p>
-            <p>{linked_summary}...</p>
+            <p>{linked_summary}</p>
         </div>
         """
 
@@ -252,7 +257,7 @@ def generate_report_html(report: dict) -> str:
     vulns_html = ""
     for vuln in vulnerabilities[:10]:  # 限制顯示 10 個
         cve_id = html.escape((vuln.get("cve_id") or ""))
-        vuln_title = (vuln.get("title") or "")[:100]
+        vuln_title = shorten(vuln.get("title") or "", 100)
         severity = vuln.get("severity", "low")
         cvss = vuln.get("cvss") or 0
 
@@ -271,7 +276,7 @@ def generate_report_html(report: dict) -> str:
         vulns_html += f"""
         <tr>
             <td><a href="https://nvd.nist.gov/vuln/detail/{cve_id}" target="_blank">{cve_id}</a></td>
-            <td>{linked_vuln_title}...</td>
+            <td>{linked_vuln_title}</td>
             <td style="color: {sev_color}; font-weight: 600;">{severity.upper()}</td>
             <td>{cvss if (cvss is not None and cvss > 0) else "N/A"}</td>
         </tr>
