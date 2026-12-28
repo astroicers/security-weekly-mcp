@@ -1,0 +1,388 @@
+{
+  "title": "資安週報 2026/12/21 - 2026/12/27",
+  "report_id": "SEC-WEEKLY-2026-52",
+  "period": {
+    "start": "2026-12-21",
+    "end": "2026-12-27"
+  },
+  "publish_date": "2026-12-28",
+  "intro": "本週至少9家上市櫃公司公告資安事件，國泰世華網銀遭攻擊，瑞興銀行也疑似遭駭。另外兩起事件都是冒用信任：駭客用維護廠商的客服帳號、往來客戶的信箱來騙人。中小企業這週先做兩件事：檢查Microsoft 365有沒有陌生的驗證器和信箱規則；PaperCut先擋住外部連線、等12月29日的修正版，Movable Type則馬上更新。",
+  "summary": {
+    "total_events": 8,
+    "total_vulnerabilities": 7,
+    "threat_level": "high"
+  },
+  "events": [
+    {
+      "title": "一週內至少9家上市櫃公司公告資安事件，有員工、會員或經銷商資料遭存取",
+      "severity": "high",
+      "event_type": "入侵事件",
+      "summary": "12月21日到26日，展碁國際、美好證券、同致、國巨、揚秦、宜鼎、研華、雄獅和晶豪科公告遭攻擊或疑似入侵。宜鼎的部分履歷和員工姓名、公務信箱，以及揚秦的部分會員資料遭存取；展碁的經銷商窗口資料可能遭存取；晶豪科確認部分資料外洩，內容還在釐清。同致仍在調查影響和是否外洩，其他公司初步評估沒有重大影響。目前沒有公開證據顯示這些事件有關。",
+      "source": "iThome",
+      "url": "https://www.ithome.com.tw/news/181655",
+      "date": "2026-12-24"
+    },
+    {
+      "title": "國泰世華網銀遭攻擊、瑞興銀行疑遭駭，部分網路服務暫停",
+      "severity": "high",
+      "event_type": "網路攻擊",
+      "summary": "12月20日，境外IP嘗試登入國泰世華網銀，部分客戶收到不是自己要求的驗證簡訊或帳號被鎖，銀行暫停網頁版網銀。12月24日，瑞興銀行說疑似有駭客開立數位帳戶，關閉數位開戶、網銀和行動網銀。兩家都說目前沒有發現客戶損失或個資外洩，調查還在進行。公司若用網銀付款，請準備臨櫃等備用方式；驗證碼不要告訴任何人。",
+      "source": "中央社",
+      "url": "https://www.cna.com.tw/news/afe/202612240308.aspx",
+      "date": "2026-12-24"
+    },
+    {
+      "title": "台灣好市多870筆會員資料遭存取，511筆含身分證字號",
+      "severity": "medium",
+      "event_type": "資料外洩",
+      "summary": "好市多12月24日說明，外部攻擊者盜用會員帳號，異常存取系統。511筆包含姓名、電子郵件、電話、地址和身分證字號，另外359筆只有會員卡號，密碼和完整信用卡資料沒有外洩。好市多已通知受影響的會員。接到自稱好市多、要求提供密碼或付款資料的電話，請改打官方客服查證。",
+      "source": "ETtoday",
+      "url": "https://www.ettoday.net/news/20261224/3294346.htm",
+      "date": "2026-12-24"
+    },
+    {
+      "title": "刑事局誤封CloudFront共用網域，合法網站斷線約1.5小時",
+      "severity": "medium",
+      "event_type": "服務中斷",
+      "summary": "12月23日下午，刑事局要封鎖詐騙網站時，把許多網站共用的cloudfront.net整個列入名單。封鎖從16:51到18:25，部分中華電信用戶到晚上7點半左右才恢復。公視新聞網和部分電商平台受影響；LINE Pay同時段也無法付款，但還沒有官方說法證實是同一原因。刑事局承認沒有先比對白名單。網站放在共用雲端網域的公司，請先想好斷線時怎麼通知客人和收款。",
+      "source": "經濟日報",
+      "url": "https://money.udn.com/money/story/5648/9960980",
+      "date": "2026-12-24"
+    },
+    {
+      "title": "駭客盜用維護廠商的客服帳號，假裝幫政府機關檢測電腦",
+      "severity": "high",
+      "event_type": "供應鏈攻擊",
+      "summary": "資安署公布，駭客先入侵委外廠商員工的電腦，再用廠商的客服帳號傳訊息給機關人員，請對方執行「檢測工具」。壓縮檔裡有正常程式，也夾帶惡意檔案。機關人員覺得不對勁，沒有執行，清查後沒有電腦受害。中小企業也常靠廠商遠端維護：收到廠商傳來的工具，先用原本留存的電話確認，再決定要不要執行。",
+      "source": "iThome",
+      "url": "https://www.ithome.com.tw/news/181531",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "新釣魚工具盜用265家組織的Microsoft 365帳號，只改密碼不夠",
+      "severity": "high",
+      "event_type": "網路釣魚",
+      "summary": "資安公司Huntress統計，這套工具涉及265家組織的286個帳號，成功登入逾2,890次。信件多半從已被盜的往來客戶信箱寄出，假裝是發票或文件，再把人帶到假的微軟登入頁。得手後最快18秒就加入駭客自己的驗證器，改密碼後仍可能進得去。懷疑被盜時，要登出所有裝置、刪除陌生的驗證器和信箱規則，再改密碼。建議改用實體金鑰或密碼金鑰（passkey），管理員和財務先換。",
+      "source": "Huntress",
+      "url": "https://www.huntress.com/blog/hostile-harbor-phishing-kit",
+      "date": "2026-12-14"
+    },
+    {
+      "title": "列印管理系統PaperCut遭攻擊，修正版預定台灣時間12月29日早上釋出",
+      "severity": "critical",
+      "event_type": "漏洞利用",
+      "summary": "PaperCut在12月24日表示，有人針對能從網際網路連到的NG和MF伺服器發動攻擊，並用AI串接多個漏洞。修正版26.0.8和25.0.15預定台灣時間12月29日早上7點釋出；24版以前不會有修正，要先升級到26版。現在先擋掉外部連線，並檢查有沒有陌生的管理員帳號；沒有對外的伺服器也要更新。若懷疑已遭入侵，原廠建議重建伺服器，再用乾淨的備份還原。",
+      "source": "Tenable",
+      "url": "https://www.tenable.com/blog/frequently-asked-questions-about-papercut-ngmf-zero-day-vulnerabilities",
+      "date": "2026-12-24"
+    },
+    {
+      "title": "Apple修補可能已遭利用的iPhone漏洞；Meta也警告舊版iOS遭攻擊",
+      "severity": "high",
+      "event_type": "漏洞利用",
+      "summary": "Apple在12月21日修補備份功能的漏洞CVE-2026-145459，並說它可能已被用來攻擊特定人士。Meta另外警告，有惡意程式攻擊沒更新的iPhone，只要打開受感染的網頁就可能中招，只更新臉書或IG的App沒有用。iPhone 11以後的機型請更新到iOS 27.3.1；XS、XS Max和XR請更新到18.7.13，但這版沒有列出備份漏洞的修補，Apple也沒說舊機型是否受影響。",
+      "source": "Security Affairs",
+      "url": "https://securityaffairs.com/206148/hacking/apple-fixes-exploited-iphone-zero-day-and-serious-tls-security-flaw.html",
+      "date": "2026-12-22"
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "cve_id": "CVE-2026-125615",
+      "title": "網站系統Movable Type免登入執行指令，已遭利用，請更新到9.3.3、9.0.13或8.8.9",
+      "cvss": 9.8,
+      "severity": "critical",
+      "vendor": "Six Apart",
+      "product": "Movable Type、Advanced、Premium",
+      "description": "漏洞在安裝精靈mt-wizard.cgi，12月1日的版本已修好。12月22日的版本再修好CVE-2026-139968（同樣免登入就能執行程式）和CVE-2026-144980，原廠說這兩個也已有攻擊，所以只更新到12月1日的版本還不夠。Premium 2.x版請更新到2.21。已停止支援的舊版也受影響而且沒有修正，要換到新版。更新前先備份資料庫，裝到新的資料夾；完成後刪除mt-wizard.cgi和mt-check.cgi，並檢查紀錄裡有沒有陌生的請求。"
+    },
+    {
+      "cve_id": "CVE-2026-152070",
+      "title": "cPanel主機的Acronis備份外掛可被用來取得最高權限，已遭利用，請更新到1.9.3.1040",
+      "cvss": 8.8,
+      "severity": "high",
+      "vendor": "Acronis",
+      "product": "Acronis Backup plugin for cPanel & WHM",
+      "description": "攻擊者要先有主機上的低權限帳號。同時遭利用的還有CVE-2026-152079，兩者在12月18日列入已遭利用漏洞清單。更新前，Acronis雲端服務和主機上的代理程式要先升到C26.11。1.9.4版到12月23日還沒有修正版，據報導原廠建議先降回1.9.3系列再更新；降版前先向原廠確認步驟。更新後檢查備份計畫有沒有被改過。"
+    },
+    {
+      "cve_id": "CVE-2026-145459",
+      "title": "iPhone備份功能漏洞，可能已用於針對特定人士的攻擊，請更新到iOS 27.3.1",
+      "cvss": 7.0,
+      "severity": "high",
+      "vendor": "Apple",
+      "product": "iOS、iPadOS 27.3.1之前的版本（含27.3）",
+      "description": "處理惡意資料庫檔案時可能執行程式。通報的攻擊發生在27.3之前的版本。CISA在12月22日列入已遭利用漏洞清單。"
+    },
+    {
+      "cve_id": "CVE-2026-152654",
+      "title": "SonicWall SMA 1000免登入繞過驗證，疑似已有攻擊，請更新到12.4.3-04052",
+      "cvss": 9.8,
+      "severity": "critical",
+      "vendor": "SonicWall",
+      "product": "SMA 1000系列6210、7210、8200v的12.4.x版",
+      "description": "原廠接獲疑似攻擊的通報，還沒證實有客戶受害。管理介面的8443和22連接埠不要開放到網際網路。更新後檢查有沒有陌生的帳號、登入或設定匯出。SMA 100系列、12.5.x版和SonicWall防火牆不受影響。"
+    },
+    {
+      "cve_id": "CVE-2026-125632",
+      "title": "檔案分享軟體Samba免登入就能偷走帳號的密碼資料，攻擊程式已公開，NAS也要留意原廠更新",
+      "cvss": 9.8,
+      "severity": "critical",
+      "vendor": "Samba",
+      "product": "Samba 3.4.0以後的版本，包含許多Linux伺服器與NAS",
+      "description": "修正版是4.25.4、4.24.11和4.23.15。NAS請裝原廠的系統更新，Linux請看發行商公告，版本號可能不同。截至12月23日沒有發現實際攻擊。Samba評9.8分，Red Hat評7.5分。更新不會讓已被偷走的密碼資料失效，懷疑被入侵就要更換密碼。"
+    },
+    {
+      "cve_id": "CVE-2026-135113",
+      "title": "用Samba當網域控制站的公司，免登入就可能被執行程式，請更新到4.25.4、4.24.11或4.23.15",
+      "cvss": 9.8,
+      "severity": "critical",
+      "vendor": "Samba",
+      "product": "64位元的Samba AD網域控制站",
+      "description": "沒有暫時緩解的方法，只能更新。只用Samba分享檔案的主機不受這個漏洞影響，但仍受CVE-2026-125632影響，一樣要更新。"
+    },
+    {
+      "cve_id": "CVE-2026-126983",
+      "title": "Windows檔案分享（SMB）漏洞還沒有更新，能攔截網路的人可能竄改檔案，先照微軟建議調整設定",
+      "cvss": 7.4,
+      "severity": "high",
+      "vendor": "Microsoft",
+      "product": "Windows 11 23H2以後、Windows Server 2022與2025",
+      "description": "攻擊者要先能攔截兩台電腦之間的連線，目前沒有發現遭利用。微軟12月23日公布暫時做法，例如強制SMB加密；強制加密後，較舊的掃描器、印表機和NAS可能連不上，請IT人員先測試再改。Windows 10與Server 2019不在受影響名單。"
+    }
+  ],
+  "threat_trends": {
+    "summary": "本週至少9家上市櫃公司公告資安事件，國泰世華網銀遭攻擊，瑞興銀行也疑似遭駭。另外兩起事件都是冒用信任：駭客用維護廠商的客服帳號、往來客戶的信箱來騙人。中小企業這週先做兩件事：檢查Microsoft 365有沒有陌生的驗證器和信箱規則；PaperCut先擋住外部連線、等12月29日的修正版，Movable Type則馬上更新。",
+    "active_actors": [],
+    "attack_techniques": [
+      "冒用廠商客服帳號或往來客戶的信箱，讓對方放下戒心",
+      "釣魚得手後加入自己的驗證器，改密碼也趕不走",
+      "利用AI串接多個漏洞，攻擊能從網路連到的伺服器"
+    ]
+  },
+  "action_items": [
+    {
+      "priority": "high",
+      "action": "使用PaperCut NG或MF：現在就擋掉外部連線，12月29日早上修正版釋出後，更新到26.0.8或25.0.15。24版和更早的版本要先升級到26版。"
+    },
+    {
+      "priority": "high",
+      "action": "使用Microsoft 365：檢查每個帳號的驗證方式、信箱規則和已授權的應用程式。發現不認得的就刪除，同時重設密碼並登出所有裝置。"
+    },
+    {
+      "priority": "high",
+      "action": "網站使用Movable Type：先備份資料庫，再更新到9.3.3、9.0.13或8.8.9（Premium 2.x版更新到2.21），完成後刪除mt-wizard.cgi和mt-check.cgi。網站委外的公司，請廠商確認。"
+    },
+    {
+      "priority": "high",
+      "action": "自己管理cPanel主機並使用Acronis備份外掛：1.9.3版更新到1.9.3.1040；1.9.4版還沒有修正版，先向原廠確認做法。使用代管主機的公司，問主機商是否已更新。"
+    },
+    {
+      "priority": "medium",
+      "action": "有Linux檔案伺服器或NAS：查原廠有沒有Samba的更新，並確認139和445連接埠沒有從網際網路連得到。公司內部分享檔案仍會用到，不要全部關閉。"
+    },
+    {
+      "priority": "medium",
+      "action": "把公司和員工的iPhone更新到iOS 27.3.1，還在用iOS 26的也要升級；XS、XS Max和XR更新到18.7.13。"
+    },
+    {
+      "priority": "medium",
+      "action": "告訴員工：廠商傳來的檢測工具，先用原本留存的電話確認再執行；驗證碼不告訴任何人。"
+    }
+  ],
+  "terms": [
+    {
+      "term": "中間人釣魚（AiTM）",
+      "definition": "假登入頁把帳號、密碼和驗證碼即時轉給真網站，趁機偷走登入狀態",
+      "url": "https://glossary.astroicers.link/glossary/aitm"
+    },
+    {
+      "term": "供應鏈攻擊（Supply Chain Attack）",
+      "definition": "先入侵供應商，再藉此取得其客戶的資料或系統",
+      "url": "https://glossary.astroicers.link/glossary/supply_chain_attack"
+    },
+    {
+      "term": "已遭利用漏洞清單（KEV）",
+      "definition": "美國CISA公布、確認已有人利用的漏洞清單",
+      "url": "https://glossary.astroicers.link/glossary/kev"
+    }
+  ],
+  "references": [
+    {
+      "title": "一週內至少9家上市櫃公司公告資安事件，有員工、會員或經銷商資料遭存取（iThome）",
+      "url": "https://www.ithome.com.tw/news/181655"
+    },
+    {
+      "title": "國泰世華網銀遭攻擊、瑞興銀行疑遭駭，部分網路服務暫停（中央社）",
+      "url": "https://www.cna.com.tw/news/afe/202612240308.aspx"
+    },
+    {
+      "title": "台灣好市多870筆會員資料遭存取，511筆含身分證字號（ETtoday）",
+      "url": "https://www.ettoday.net/news/20261224/3294346.htm"
+    },
+    {
+      "title": "刑事局誤封CloudFront共用網域，合法網站斷線約1.5小時（經濟日報）",
+      "url": "https://money.udn.com/money/story/5648/9960980"
+    },
+    {
+      "title": "駭客盜用維護廠商的客服帳號，假裝幫政府機關檢測電腦（iThome）",
+      "url": "https://www.ithome.com.tw/news/181531"
+    },
+    {
+      "title": "新釣魚工具盜用265家組織的Microsoft 365帳號，只改密碼不夠（Huntress）",
+      "url": "https://www.huntress.com/blog/hostile-harbor-phishing-kit"
+    },
+    {
+      "title": "列印管理系統PaperCut遭攻擊，修正版預定台灣時間12月29日早上釋出（Tenable）",
+      "url": "https://www.tenable.com/blog/frequently-asked-questions-about-papercut-ngmf-zero-day-vulnerabilities"
+    },
+    {
+      "title": "Apple修補可能已遭利用的iPhone漏洞；Meta也警告舊版iOS遭攻擊（Security Affairs）",
+      "url": "https://securityaffairs.com/206148/hacking/apple-fixes-exploited-iphone-zero-day-and-serious-tls-security-flaw.html"
+    },
+    {
+      "title": "展碁國際、美好證券、同致、國巨的公告（iThome）",
+      "url": "https://www.ithome.com.tw/news/181563"
+    },
+    {
+      "title": "宜鼎發生資通安全事件（公開資訊觀測站公告，Yahoo股市）",
+      "url": "https://tw.stock.yahoo.com/news/%E5%85%AC%E5%91%8A-%E5%AE%9C%E9%BC%8E%E7%99%BC%E7%94%9F%E8%B3%87%E9%80%9A%E5%AE%89%E5%85%A8%E4%BA%8B%E4%BB%B6-120545912.html"
+    },
+    {
+      "title": "晶豪科證實部分資料外洩（TVBS）",
+      "url": "https://news.tvbs.com.tw/money/4070941"
+    },
+    {
+      "title": "國泰世華網銀遭攻擊（經濟日報）",
+      "url": "https://money.udn.com/money/story/5613/9953586"
+    },
+    {
+      "title": "好市多與瑞興銀行事件（資安人）",
+      "url": "https://www.informationsecurity.com.tw/article/article_detail.aspx?aid=13669"
+    },
+    {
+      "title": "CloudFront封鎖經過（iThome）",
+      "url": "https://www.ithome.com.tw/news/181659"
+    },
+    {
+      "title": "CloudFront封鎖影響範圍（免費資源網路社群）",
+      "url": "https://free.com.tw/hinet-cloudfront-dns-blocked/"
+    },
+    {
+      "title": "委外廠商客服帳號遭盜用（工商時報）",
+      "url": "https://www.ctee.com.tw/news/20261223700114-430104"
+    },
+    {
+      "title": "Microsoft 365帳號被盜後的處理（De-Line）",
+      "url": "https://www.de-line.net/2026/12/microsoft-365-account-takeover-aitm-phishing-mfa-en/"
+    },
+    {
+      "title": "PaperCut攻擊與處理建議（BleepingComputer）",
+      "url": "https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/"
+    },
+    {
+      "title": "iOS各機型的修正版本（H2S News）",
+      "url": "https://news.how2shout.com/ios-27-3-1-exploited-flaw-older-devices/"
+    },
+    {
+      "title": "Meta警告舊版iPhone遭攻擊（科技新報）",
+      "url": "https://infosecu.technews.tw/2026/12/23/meta-security-teams-aware-of-malware-used-to-infect-vulnerable-iphones-and-ipads-running-older-software-versions/"
+    },
+    {
+      "title": "Movable Type漏洞列入KEV（Security Affairs）",
+      "url": "https://securityaffairs.com/206312/security/u-s-cisa-adds-quantum-catdv-server-and-six-apart-movable-type-flaws-to-its-known-exploited-vulnerabilities-catalog.html"
+    },
+    {
+      "title": "Movable Type修正版本（Tech Insider）",
+      "url": "https://tech-insider.org/movable-type-cve-2026-125615-cisa-kev-22-days-after-fix-cvss-9-8/"
+    },
+    {
+      "title": "Acronis cPanel外掛漏洞（eSecurity Planet）",
+      "url": "https://www.esecurityplanet.com/vulnerabilities/news-acronis-backup-plugin-vulnerabilities/"
+    },
+    {
+      "title": "Acronis備份工具更新（資安人）",
+      "url": "https://www.informationsecurity.com.tw/article/article_detail.aspx?aid=13658"
+    },
+    {
+      "title": "SonicWall SMA 1000漏洞（SecurityWeek）",
+      "url": "https://www.securityweek.com/sonicwall-fixes-sma-1000-flaw-after-suspected-attacks/"
+    },
+    {
+      "title": "Samba與iOS等漏洞整理（資安人）",
+      "url": "https://www.informationsecurity.com.tw/article/article_detail.aspx?aid=13661"
+    },
+    {
+      "title": "Samba記憶體外洩漏洞（Oflight）",
+      "url": "https://www.oflight.co.jp/en/columns/samba-cve-2026-125632-svcctl-memory-leak-fix-2026"
+    },
+    {
+      "title": "Samba 15個漏洞的更新（Security Online）",
+      "url": "https://securityonline.info/samba-security-updates-15-flaws-cve-2026-135113/"
+    },
+    {
+      "title": "Windows SMB漏洞與暫時做法（ComputingForGeeks）",
+      "url": "https://computingforgeeks.com/windows-smb-gmac-cve-2026-126983/"
+    },
+    {
+      "title": "微軟公布SMB漏洞的緩解措施（BleepingComputer）",
+      "url": "https://www.bleepingcomputer.com/news/security/microsoft-shares-mitigations-for-unpatched-windows-smb-flaw/"
+    },
+    {
+      "title": "揚秦、宜鼎、研華的公告（iThome）",
+      "url": "https://www.ithome.com.tw/news/181634"
+    },
+    {
+      "title": "雄獅旅遊的公告（中央社）",
+      "url": "https://www.cna.com.tw/news/afe/202612260078.aspx"
+    },
+    {
+      "title": "同致的公告（MoneyDJ）",
+      "url": "https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=8983b359-a2eb-4406-8ab0-8fc6ed2929b8"
+    },
+    {
+      "title": "Hostile Harbor影響範圍（eSecurity Planet）",
+      "url": "https://www.esecurityplanet.com/threats/news-hostile-harbor-microsoft-365-phishing/"
+    },
+    {
+      "title": "iOS 27.3.1安全性內容（Apple）",
+      "url": "https://support.apple.com/150281"
+    },
+    {
+      "title": "iOS 18.7.13安全性內容（Apple）",
+      "url": "https://support.apple.com/en-us/150283"
+    },
+    {
+      "title": "Meta警告舊版iOS遭攻擊（中央社）",
+      "url": "https://www.cna.com.tw/news/ait/202612230103.aspx"
+    },
+    {
+      "title": "Movable Type 12月22日更新（Six Apart）",
+      "url": "https://www.sixapart.jp/movabletype/news/2026/12/22-1100.html"
+    },
+    {
+      "title": "Movable Type漏洞說明（JVN）",
+      "url": "https://jvn.jp/jp/JVN87281170/"
+    },
+    {
+      "title": "三個Movable Type漏洞遭利用（SecurityWeek）",
+      "url": "https://securityweek.com/three-movable-type-vulnerabilities-exploited-in-attacks"
+    },
+    {
+      "title": "Samba CVE-2026-125632公告（Samba）",
+      "url": "https://www.samba.org/samba/security/CVE-2026-125632.html"
+    },
+    {
+      "title": "Samba CVE-2026-135113公告（Samba）",
+      "url": "https://www.samba.org/samba/security/CVE-2026-135113.html"
+    },
+    {
+      "title": "SonicWall SMA 1000公告（SonicWall）",
+      "url": "https://www.sonicwall.com/support/notices/product-notice-sma-1000-series-12-4-3-firmware-affected-by-vulnerability/kA1VN000002vTyb0AE"
+    },
+    {
+      "title": "Acronis外掛更新紀錄（Acronis）",
+      "url": "https://www.acronis.com/support/updates/changes.html?p=41411"
+    }
+  ]
+}
