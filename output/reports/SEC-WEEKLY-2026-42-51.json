@@ -6,7 +6,7 @@
     "end": "2026-12-20"
   },
   "publish_date": "2026-12-22",
-  "intro": "停刊十週，台灣的事故有兩個共同點。第一，出事的常是供應商。開店平台、電子發票、訂位、售票和網銀系統各出一次事，就牽連數家到上千家客戶。第二，攻擊變快。攻擊者用AI代理自動找漏洞，NemesIIS在公開後很快遭大量利用，主管機關也把修補與通報時限定為72小時。中小企業的第一步，是知道哪些廠商握有自己的客戶資料，以及哪些對外系統還沒更新。",
+  "intro": "停刊十週，台灣的事故有兩個共同點。第一，出事的常是供應商。開店平台、電子發票、訂位、售票和網銀系統各出一次事，就牽連數家到上千家客戶。第二，攻擊變快。攻擊者用AI代理自動找漏洞，NemesIIS在公開後很快遭大量利用，主管機關也把修補與通報時限定為72小時。中小企業的第一步，是知道哪些廠商握有自己的客戶資料，以及哪些對外系統還沒更新。（12月28日更正：Drupal、vCenter、GitLab和PHP在11月底到12月中又有新的更新，本頁12月22日刊出時沒有寫進去。漏洞表已改成現在應更新到的版本。）",
   "summary": {
     "total_events": 12,
     "total_vulnerabilities": 10,
@@ -139,7 +139,7 @@
       "severity": "high",
       "vendor": "Microsoft",
       "product": "使用ASP.NET表單驗證與路徑存取限制的IIS網站",
-      "description": "微軟於12月10日釋出非例行更新，CISA同日列入KEV。微軟沒有說明這次更新是否包含12月8日的.NET Framework更新，兩者都要確認。"
+      "description": "微軟於12月10日釋出非例行更新，CISA同日列入KEV。微軟說明，這次更新不能取代12月8日的.NET Framework更新，兩個都要安裝，裝完後主機要重新開機。"
     },
     {
       "cve_id": "CVE-2026-145693",
@@ -152,30 +152,30 @@
     },
     {
       "cve_id": "CVE-2026-123890",
-      "title": "VMware vCenter免登入繞過驗證，9月起遭利用，沒有替代緩解方式",
+      "title": "VMware vCenter免登入繞過驗證，9月起遭利用；11月、12月又再修補，請更新到9.1.2.0100、9.0.2.0400或8.0 U3n",
       "cvss": 9.8,
       "severity": "critical",
       "vendor": "Broadcom",
       "product": "vCenter 7.0、8.0、9.0、9.1與VMware Cloud Foundation 5.x",
-      "description": "11月19日釋出更新，CISA於11月20日列入KEV。修正版本為8.0 U3m、9.0.2.0200、9.1.1.0200與VCF 5.2.5。7.0版須聯絡原廠。Mandiant與Google觀察到9月初起遭利用。"
+      "description": "11月19日釋出更新，CISA於11月20日列入KEV。11月24日再修補另一個免登入繞過驗證的漏洞CVE-2026-123903，CISA於12月15日列入KEV；9.1.1.0200和9.0.2.0200擋不住它，8.0 U3m可以。12月17日又修補三個vCenter漏洞，原廠沒有提到遭利用。要一次補齊，請更新到9.1.2.0100、9.0.2.0400或8.0 U3n；VCF 5.x照原廠說明KB344935更新到8.0 U3n。7.0版須聯絡原廠。Mandiant與Google觀察到9月初起遭利用。"
     },
     {
       "cve_id": "CVE-2026-97229",
-      "title": "GitLab自管版免登入執行程式，請更新到19.4.2、19.3.5或19.2.8以上",
+      "title": "GitLab自管版免登入執行程式；12月15日又修補重大漏洞，請更新到19.6.4或19.5.11以上",
       "cvss": 10.0,
       "severity": "critical",
       "vendor": "GitLab",
       "product": "GitLab CE/EE 19.2、19.3、19.4的舊版",
-      "description": "10月12日釋出更新，CISA於10月29日列入KEV。遭入侵時，程式碼與CI/CD金鑰都可能外流，更新後應一併更換金鑰。"
+      "description": "10月12日釋出更新，CISA於10月29日列入KEV。12月15日再修補CVE-2026-151084，處理圖片資訊的工具在特定條件下可能被用來執行程式，18.7以後的舊版都受影響。修正版本是19.6.4、19.5.11與19.4.13，其中19.4版已不在原廠的更新範圍，建議換到19.5以上。遭入侵時，程式碼與CI/CD金鑰都可能外流，更新後應一併更換金鑰。"
     },
     {
       "cve_id": "CVE-2026-109618",
-      "title": "PHP2Shell：PHP免登入執行程式，搭配Apache mod_php的網站風險最高",
+      "title": "PHP2Shell：PHP免登入執行程式，搭配Apache mod_php風險最高，請更新到8.6.1、8.5.14、8.4.29、8.3.38或8.2.37",
       "cvss": 9.2,
       "severity": "critical",
       "vendor": "PHP",
       "product": "PHP 8.5.12、8.4.27、8.3.36、8.2.35之前的版本",
-      "description": "與CVE-2026-109619一併於10月21日修補，CVSS 9.2為4.0版評分。修補前已有攻擊嘗試，CISA於10月26日列入KEV。PHP 7.3以前的版本沒有修正。"
+      "description": "與CVE-2026-109619一併於10月21日修補，CVSS 9.2為4.0版評分。修補前已有攻擊嘗試，CISA於10月26日列入KEV。PHP 7.3以前的版本沒有修正。11月19日與12月17日又各有一次重大安全更新，請直接更新到12月17日的版本。8.2版的安全支援到2026年12月31日為止，要排時間換到較新的版本。"
     },
     {
       "cve_id": "CVE-2026-102764",
@@ -197,12 +197,12 @@
     },
     {
       "cve_id": "CVE-2026-132165",
-      "title": "Drupal安裝程式可被用來接管網站，請直接更新到11.4.14、11.3.23或10.6.23",
+      "title": "Drupal安裝程式可被用來接管網站；12月16日又修補另一個已遭利用的漏洞，請更新到12.0.1、11.5.1、11.4.15或10.6.24",
       "cvss": 9.8,
       "severity": "critical",
       "vendor": "Drupal",
       "product": "Drupal 10.6.22、11.3.22、11.4.13之前的版本",
-      "description": "11月18日修補，CISA於11月24日列入KEV。NVD評為9.8，CISA評為8.1。11月25日又修補另一個接管漏洞CVE-2026-136716，因此應直接更新到較新的版本。"
+      "description": "11月18日修補，CISA於11月24日列入KEV。NVD評為9.8，CISA評為8.1。11月25日又修補另一個接管漏洞CVE-2026-136716，12月16日再修補CVE-2026-154269，它會讓外人讀到受限制的資料，原廠說已有人利用，CISA於12月17日列入KEV；沒有安裝JSON:API模組的網站不受這個漏洞影響。修正版本是12.0.1、11.5.1、11.4.15與10.6.24。11.3版以前已停止支援、沒有修正，要換到11.4.15以上。Drupal 10也已停止支援，先更新到10.6.24，再排時間換到11.4以上。"
     },
     {
       "cve_id": "CVE-2026-19868",
@@ -250,7 +250,7 @@
     },
     {
       "priority": "high",
-      "action": "使用VPN、vCenter、GitLab、PHP或Drupal：依下方漏洞表核對版本。Ivanti VPN和Drupal在10月、11月更新過的，還要再更新一次。"
+      "action": "使用VPN、vCenter、GitLab、PHP或Drupal：依下方漏洞表核對版本。這幾項在10月、11月更新過的，多半還要再更新一次。"
     },
     {
       "priority": "high",
@@ -402,6 +402,34 @@
     {
       "title": "SonicWall漏洞CVE-2026-19868（Help Net Security）",
       "url": "https://www.helpnetsecurity.com/2026/11/09/exploited-sonicwall-ssl-vpn-flaw-lets-attackers-bypass-saml-enforced-mfa-cve-2026-19868/"
+    },
+    {
+      "title": "Drupal安全公告SA-CORE-2026-020（CVE-2026-154269）",
+      "url": "https://classic.drupal.org/sa-core-2026-020"
+    },
+    {
+      "title": "vCenter漏洞CVE-2026-123903，原廠公告VMSA-2026-0011（Broadcom）",
+      "url": "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39626"
+    },
+    {
+      "title": "vCenter 12月更新，原廠公告VMSA-2026-0012.1（Broadcom）",
+      "url": "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39937"
+    },
+    {
+      "title": "GitLab 19.6.4、19.5.11、19.4.13更新公告（GitLab）",
+      "url": "https://docs.gitlab.com/releases/patches/patch-release-gitlab-19-6-4-released/"
+    },
+    {
+      "title": "PHP 12月17日安全更新（PHP）",
+      "url": "https://www.php.net/archive/2026.php"
+    },
+    {
+      "title": "PHP漏洞CVE-2026-151113的影響與修正版本（PHP）",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-6mvj-rw88-vq2q"
+    },
+    {
+      "title": "IIS與ASP.NET漏洞的更新說明（Microsoft）",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/"
     }
   ]
 }
