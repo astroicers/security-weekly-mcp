@@ -1,263 +1,410 @@
 {
+  "title": "資安週報 2026/03/17 - 2026/03/23",
   "report_id": "SEC-WEEKLY-2026-12",
   "period": {
     "start": "2026-03-17",
     "end": "2026-03-23"
   },
   "publish_date": "2026-03-23",
+  "intro": "本期在2026年12月更正過：補上原本缺少的標題與來源連結，修正微軟更新和Cisco緊急指令的日期、漏洞評分，以及TELUS Digital與Stryker事件的說法，並補上3月之後的更新資訊。部分事件發生在本週之前，因仍需處理而收錄。",
   "summary": {
-    "total_events": 15,
-    "total_vulnerabilities": 12,
+    "total_events": 10,
+    "total_vulnerabilities": 10,
     "threat_level": "high"
   },
   "events": [
     {
       "id": "EVT-2026-001",
-      "summary": "TELUS Digital 遭 ShinyHunterz 勒索軟體集團攻擊，竊取近 1 PB 客戶資料",
+      "title": "TELUS Digital證實系統遭入侵，駭客宣稱偷走近1 PB資料",
+      "severity": "critical",
+      "event_type": "資料外洩",
+      "summary": "客服外包商TELUS Digital證實，少數系統遭人未經授權進入，調查仍在進行。駭客組織ShinyHunters宣稱偷走近1 PB（約1,000 TB）的公司與客戶資料，並要求6,500萬美元，否則公開資料。這是駭客單方面的說法，媒體無法核實資料量。報導沒有提到檔案遭加密。",
       "impact": "critical",
-      "source": "TELUS Digital Security Advisory",
-      "url": "https://example.com/telus-digital-breach",
-      "date": "2026-03-11"
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/telus-digital-confirms-breach-after-hacker-claims-1-petabyte-data-theft/",
+      "date": "2026-03-12"
     },
     {
       "id": "EVT-2026-002",
-      "summary": "Stryker 醫療設備公司遭伊朗相關駭客攻擊，部署擦除惡意軟體破壞 IT 系統",
+      "title": "醫材大廠Stryker遭攻擊，數千台公司裝置被遠端抹除",
+      "severity": "critical",
+      "event_type": "破壞性攻擊",
+      "summary": "攻擊發生在3月11日。媒體報導，攻擊者濫用管理公司裝置的Microsoft Intune，抹除數千台裝置的資料，訂單、製造和出貨一度中斷。與伊朗有關的駭客組織Handala宣稱犯案。Stryker在3月15日說這不是勒索軟體攻擊，3月23日補充，攻擊者曾用一個惡意檔案執行指令並隱藏行蹤，公司認為事件已受控制。公司先前也說，旗下醫療產品仍可安全使用。",
       "impact": "critical",
-      "source": "Cybersecurity News",
-      "url": "https://example.com/stryker-cyber-attack",
-      "date": "2026-03-11"
+      "source": "Cybersecurity Dive",
+      "url": "https://www.cybersecuritydive.com/news/stryker-confirms-cyberattack-is-contained-and-restoration-underway/815427/",
+      "date": "2026-03-23"
     },
     {
       "id": "EVT-2026-003",
-      "summary": "Navia Benefit Solutions 資料外洩影響 270 萬用戶個人資料",
+      "title": "員工福利業者Navia資料外洩，約270萬人受影響",
+      "severity": "high",
+      "event_type": "資料外洩",
+      "summary": "美國員工福利管理業者Navia通報，2025年12月22日到2026年1月15日之間有人未經授權取得資料，約270萬人受影響。外洩欄位有姓名、生日、社會安全號碼、電話、電子郵件和福利方案資料。Navia表示理賠與財務資料沒有外洩。",
       "impact": "high",
-      "source": "Privacy Guides",
-      "url": "https://example.com/navia-breach",
-      "date": "2026-03-15"
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/navia-discloses-data-breach-impacting-27-million-people/",
+      "date": "2026-03-19"
     },
     {
       "id": "EVT-2026-004",
-      "summary": "CISA 將 Chrome Skia 和 Chromium V8 關鍵漏洞加入 KEV 目錄",
+      "title": "Chrome兩個漏洞已遭利用，請更新到146.0.7680.80以上",
+      "severity": "high",
+      "event_type": "漏洞利用",
+      "summary": "Google表示，繪圖元件Skia的CVE-2026-3909和執行網頁程式的V8引擎CVE-2026-3910都已有人利用。3月12日的146.0.7680.75只修好V8，Skia要到3月13日的146.0.7680.80才修好，更新後請重新啟動瀏覽器。美國CISA在3月13日把兩者列入已遭利用漏洞清單（KEV）。",
       "impact": "high",
-      "source": "CISA",
-      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "source": "Google Chrome Releases",
+      "url": "https://chromereleases.googleblog.com/2026/03/stable-channel-update-for-desktop_13.html",
       "date": "2026-03-13"
     },
     {
       "id": "EVT-2026-005",
-      "summary": "Microsoft SharePoint 反序列化漏洞遭主動利用，CISA 發布緊急警告",
+      "title": "SharePoint重大漏洞已遭利用，1月就有更新",
+      "severity": "critical",
+      "event_type": "漏洞利用",
+      "summary": "CVE-2026-20963讓攻擊者不需帳號，就能在公司自己架設的SharePoint主機執行程式，影響2016、2019和Subscription Edition。微軟1月13日已提供更新，美國CISA在3月18日列入已遭利用漏洞清單。還沒更新的公司應立即安裝1月13日或之後的更新，裝完要再執行SharePoint產品設定精靈，否則修正可能沒有生效。",
       "impact": "critical",
-      "source": "CISA KEV",
-      "url": "https://www.cisa.gov/news-events/alerts",
-      "date": "2026-03-18"
+      "source": "SecurityWeek",
+      "url": "https://www.securityweek.com/cisa-warns-of-attacks-exploiting-recent-sharepoint-vulnerability/",
+      "date": "2026-03-19"
     },
     {
       "id": "EVT-2026-006",
-      "summary": "Microsoft 3月修補星期二發布 83 個 CVE 修補程式",
+      "title": "微軟3月更新修補83個漏洞，其中兩個事前已公開",
+      "severity": "high",
+      "event_type": "安全更新",
+      "summary": "微軟3月10日釋出每月更新，依Tenable統計共83個漏洞，8個為重大等級；各家計算方式不同，數字略有出入。SQL Server的CVE-2026-21262和.NET的CVE-2026-26127在更新前已公開，當時沒有發現遭利用。Office有兩個漏洞，不必打開檔案，只在預覽窗格顯示就可能觸發，應優先更新。",
       "impact": "high",
-      "source": "Microsoft Security Response Center",
-      "url": "https://example.com/ms-patch-tuesday",
-      "date": "2026-03-12"
+      "source": "Tenable",
+      "url": "https://www.tenable.com/blog/microsofts-march-2026-patch-tuesday-addresses-83-cves-cve-2026-21262-cve-2026-26127",
+      "date": "2026-03-10"
     },
     {
       "id": "EVT-2026-007",
-      "summary": "Trivy 開源漏洞掃描器一個月內第二次遭惡意軟體植入",
+      "title": "漏洞掃描工具Trivy再次遭入侵，跑過的自動化流程可能洩漏金鑰",
+      "severity": "high",
+      "event_type": "供應鏈攻擊",
+      "summary": "攻擊者3月19日發布惡意的Trivy 0.69.4，並竄改trivy-action和setup-trivy的標籤，22日又放上惡意的Docker映像0.69.5和0.69.6，偷取自動化流程裡的金鑰與雲端帳密。這是2月底事件的延續，當時憑證沒有同時換完。3月19日到23日用過的公司，請改用Trivy 0.69.3和trivy-action 0.35.0，檢查執行紀錄，並更換流程讀得到的所有金鑰。",
       "impact": "high",
-      "source": "Socket Security",
-      "url": "https://example.com/trivy-compromise",
+      "source": "Socket",
+      "url": "https://socket.dev/blog/trivy-under-attack-again-github-actions-compromise",
       "date": "2026-03-20"
     },
     {
       "id": "EVT-2026-008",
-      "summary": "CISA 發布緊急指令 26-03 要求修補 Cisco SD-WAN 漏洞",
-      "impact": "high",
-      "source": "CISA",
-      "url": "https://www.cisa.gov/news-events/directives/ed-26-03",
-      "date": "2026-03-19"
+      "title": "Cisco SD-WAN滿分漏洞遭利用，美國CISA發布緊急指令26-03",
+      "severity": "critical",
+      "event_type": "漏洞利用",
+      "summary": "CVE-2026-20127讓攻擊者不需帳號，就能取得Cisco Catalyst SD-WAN（管理多據點連線的系統）的管理權限，CVSS為10.0。美國CISA在2月25日發布緊急指令，要求聯邦機關盤點、更新並檢查是否已遭入侵。只有更新到修正版本才能修好。請同時檢查登入紀錄有沒有陌生來源；最高權限若已遭奪取，CISA要求重建系統，不能只更新。",
+      "impact": "critical",
+      "source": "Cisco",
+      "url": "https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-sdwan-rpa-EHchtZk.html",
+      "date": "2026-02-25"
     },
     {
       "id": "EVT-2026-009",
-      "summary": "Apple 發布 iOS 安全更新防範 Coruna 和 DarkSword 漏洞利用工具包",
-      "impact": "medium",
-      "source": "Apple Security Advisory",
-      "url": "https://example.com/apple-ios-update",
-      "date": "2026-03-21"
+      "title": "Apple呼籲盡快更新iPhone的iOS，防範Coruna和DarkSword網頁攻擊",
+      "severity": "high",
+      "event_type": "漏洞利用",
+      "summary": "這兩套攻擊工具鎖定沒更新的iPhone，使用者連上惡意或遭入侵的網站，資料就可能被偷。Apple表示，已更新的裝置不受這些攻擊影響。請更新到最新的iOS；留在iOS 18的要更新到18.7.7（4月1日擴大提供），更舊的機型更新到16.7.15或15.8.7，iOS 13或14要先升級到iOS 15。無法更新時，可考慮開啟「封閉模式」。",
+      "impact": "high",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/03/apple-warns-older-iphones-vulnerable-to.html",
+      "date": "2026-03-20"
     },
     {
       "id": "EVT-2026-010",
-      "summary": "Zimbra Collaboration 儲存型 XSS 漏洞遭主動利用",
-      "impact": "medium",
-      "source": "Security Online",
-      "url": "https://example.com/zimbra-xss",
-      "date": "2026-03-18"
+      "title": "Zimbra郵件系統漏洞遭利用，在舊版介面開信就可能中招",
+      "severity": "high",
+      "event_type": "漏洞利用",
+      "summary": "攻擊者把惡意內容藏在信件的HTML裡，使用者在Zimbra的Classic介面打開信件，就可能觸發CVE-2025-66376，讓攻擊者在使用者的瀏覽器執行指令碼。2025年11月的10.0.18和10.1.13已修好，美國CISA在3月18日列入已遭利用漏洞清單。10.0版原廠已在2025年6月底停止一般支援，還在用的公司應規劃升級到10.1。",
+      "impact": "high",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/03/cisa-warns-of-zimbra-sharepoint-flaw.html",
+      "date": "2026-03-19"
     }
   ],
   "vulnerabilities": [
     {
       "cve_id": "CVE-2026-3909",
-      "cvss": null,
-      "description": "Google Chrome Skia 越界寫入漏洞",
-      "impact": "critical",
+      "title": "Chrome繪圖元件Skia漏洞，已遭利用，請更新到146.0.7680.80以上",
+      "cvss": 8.8,
+      "severity": "high",
+      "impact": "high",
+      "vendor": "Google",
+      "product": "Chrome",
+      "description": "Skia越界寫入。3月12日的版本沒有包含這個修正，3月13日的146.0.7680.80才修好。",
       "kev_status": true,
       "patch_available": true
     },
     {
       "cve_id": "CVE-2026-3910",
-      "cvss": null,
-      "description": "Chromium V8 引擎漏洞，允許遠端程式碼執行",
-      "impact": "critical",
+      "title": "Chrome的V8引擎漏洞，已遭利用，開啟惡意網頁就可能觸發，請更新到146.0.7680.80以上",
+      "cvss": 8.8,
+      "severity": "high",
+      "impact": "high",
+      "vendor": "Google",
+      "product": "Chrome",
+      "description": "攻擊者可在瀏覽器沙箱內執行程式，146.0.7680.75起修好。",
       "kev_status": true,
       "patch_available": true
     },
     {
       "cve_id": "CVE-2026-20963",
+      "title": "SharePoint免登入執行程式，已遭利用，請安裝1月13日或之後的更新並執行產品設定精靈",
       "cvss": 9.8,
-      "description": "Microsoft SharePoint 反序列化漏洞，允許遠端程式碼執行",
+      "severity": "critical",
       "impact": "critical",
+      "vendor": "Microsoft",
+      "product": "SharePoint Server 2016、2019、Subscription Edition",
+      "description": "反序列化漏洞，不需帳號即可遠端執行程式。",
       "kev_status": true,
       "patch_available": true
     },
     {
       "cve_id": "CVE-2025-66376",
-      "cvss": null,
-      "description": "Zimbra Collaboration 儲存型跨站腳本攻擊漏洞",
-      "impact": "medium",
+      "title": "Zimbra的Classic介面漏洞，開信就可能觸發，請更新到10.1.13以上（10.0版已停止一般支援）",
+      "cvss": 7.2,
+      "severity": "high",
+      "impact": "high",
+      "vendor": "Zimbra",
+      "product": "Zimbra Collaboration 10.0、10.1",
+      "description": "儲存型跨站腳本。原廠評分7.2，NVD評分6.1。",
       "kev_status": true,
       "patch_available": true
     },
     {
       "cve_id": "CVE-2026-20127",
-      "cvss": null,
-      "description": "Cisco SD-WAN 身份驗證繞過漏洞",
-      "impact": "high",
+      "title": "Cisco SD-WAN免登入取得管理權限，已遭利用，請更新到修正版本",
+      "cvss": 10.0,
+      "severity": "critical",
+      "impact": "critical",
+      "vendor": "Cisco",
+      "product": "Catalyst SD-WAN Controller、Manager、Validator",
+      "description": "繞過身分驗證。只有更新能修好；更新前可先只讓已知IP連到22和830連接埠。",
       "kev_status": true,
       "patch_available": true
     },
     {
       "cve_id": "CVE-2026-21536",
+      "title": "微軟裝置定價服務的漏洞，微軟已在雲端修好，用戶不必處理",
       "cvss": 9.8,
-      "description": "Microsoft 設備定價程序漏洞",
+      "severity": "critical",
       "impact": "critical",
+      "vendor": "Microsoft",
+      "product": "Devices Pricing Program",
+      "description": "檔案上傳漏洞可遠端執行程式，由微軟在雲端修補。",
       "kev_status": false,
       "patch_available": true
     },
     {
       "cve_id": "CVE-2026-26144",
-      "cvss": null,
-      "description": "Microsoft Excel 資訊洩露漏洞，影響 Copilot 功能",
-      "impact": "high",
+      "title": "Excel漏洞可能讓Copilot代理模式把資料傳出去，請安裝3月更新",
+      "cvss": 7.5,
+      "severity": "critical",
+      "impact": "critical",
+      "vendor": "Microsoft",
+      "product": "Excel",
+      "description": "資訊洩漏漏洞，微軟評為重大等級，當時沒有發現遭利用。",
       "kev_status": false,
       "patch_available": true
     },
     {
       "cve_id": "CVE-2026-1992",
+      "title": "WordPress外掛ExactMetrics漏洞，請更新到9.0.3以上，同版也修好CVE-2026-1993",
       "cvss": 8.8,
-      "description": "WordPress Google Analytics Dashboard 外掛程式漏洞",
+      "severity": "high",
       "impact": "high",
+      "vendor": "ExactMetrics",
+      "product": "ExactMetrics（Google Analytics Dashboard for WP）8.6.0到9.0.2",
+      "description": "攻擊者要先有獲准查看報表的帳號，才能安裝任意外掛並執行程式。",
       "kev_status": false,
       "patch_available": true
     },
     {
       "cve_id": "CVE-2026-21262",
+      "title": "SQL Server漏洞讓低權限帳號取得資料庫最高權限，更新前漏洞已公開",
       "cvss": 8.8,
-      "description": "SQL Server 權限提升漏洞",
+      "severity": "high",
       "impact": "high",
+      "vendor": "Microsoft",
+      "product": "SQL Server",
+      "description": "權限提升漏洞，當時沒有發現遭利用。",
       "kev_status": false,
       "patch_available": true
     },
     {
       "cve_id": "CVE-2026-26113",
-      "cvss": null,
-      "description": "Microsoft Office 遠端程式碼執行漏洞",
+      "title": "Office預覽檔案就可能執行惡意程式，同類的CVE-2026-26110也要一起更新",
+      "cvss": 8.4,
+      "severity": "critical",
       "impact": "critical",
+      "vendor": "Microsoft",
+      "product": "Office",
+      "description": "遠端執行程式漏洞，預覽窗格也是攻擊途徑。CVE-2026-26110情況相同，評分同為8.4。",
       "kev_status": false,
       "patch_available": true
-    },
-    {
-      "cve_id": "CVE-2026-26110",
-      "cvss": null,
-      "description": "Microsoft Office 遠端程式碼執行漏洞",
-      "impact": "critical",
-      "kev_status": false,
-      "patch_available": true
-    },
-    {
-      "cve_id": "CVE-2026-33293",
-      "cvss": 8.1,
-      "description": "WWBN AVideo 高風險漏洞",
-      "impact": "high",
-      "kev_status": false,
-      "patch_available": false
     }
   ],
+  "threat_trends": {
+    "summary": "",
+    "active_actors": [],
+    "attack_techniques": []
+  },
   "action_items": [
     {
-      "action": "立即修補 CISA KEV 目錄中的所有關鍵漏洞",
       "priority": "high",
-      "deadline": "2026-03-28",
-      "owner": "IT Security Team"
+      "action": "先處理本期已遭利用的漏洞：Chrome、SharePoint、Zimbra、Cisco SD-WAN。沒有使用的產品可略過"
     },
     {
-      "action": "檢查組織內是否使用 TELUS Digital 服務，如有使用應立即評估影響",
       "priority": "high",
-      "deadline": "2026-03-25",
-      "owner": "Risk Management"
+      "action": "把Chrome更新到146.0.7680.80以上，並重新啟動瀏覽器"
     },
     {
-      "action": "部署 Microsoft 3月修補星期二的所有安全更新",
       "priority": "high",
-      "deadline": "2026-03-30",
-      "owner": "System Administration"
+      "action": "安裝微軟3月10日的每月安全更新，先更新Office和SQL Server"
     },
     {
-      "action": "檢查 Chrome 和 Chromium 瀏覽器版本並強制更新",
       "priority": "high",
-      "deadline": "2026-03-26",
-      "owner": "End User Computing"
+      "action": "3月19日到23日跑過Trivy、trivy-action或setup-trivy的公司，立即改用安全版本（Trivy 0.69.3、trivy-action 0.35.0、setup-trivy 0.2.6），檢查執行紀錄，並更換流程讀得到的所有金鑰"
     },
     {
-      "action": "評估 Stryker 醫療設備的安全狀態，特別是網路連接設備",
       "priority": "medium",
-      "deadline": "2026-04-01",
-      "owner": "Medical Device Security"
+      "action": "檢查Microsoft Intune等裝置管理系統的管理員帳號：開啟多因子驗證，並設定抹除裝置要由另一位管理員核准"
     },
     {
-      "action": "檢查 Trivy 掃描器的使用情況並驗證其完整性",
       "priority": "medium",
-      "deadline": "2026-03-27",
-      "owner": "DevSecOps Team"
+      "action": "確認客服等委外廠商是否使用TELUS Digital，如有使用，請詢問自家資料是否受影響"
     },
     {
-      "action": "實施額外的社交工程防護措施，特別是深偽技術防範",
       "priority": "medium",
-      "deadline": "2026-04-15",
-      "owner": "Security Awareness Team"
-    },
-    {
-      "action": "檢視供應鏈安全政策並強化第三方軟體驗證流程",
-      "priority": "medium",
-      "deadline": "2026-04-10",
-      "owner": "Vendor Management"
+      "action": "把公司和員工的iPhone更新到最新的iOS"
     }
   ],
   "terms": [
-    "ShinyHunterz",
-    "Handala",
-    "Iranian-linked hackers",
-    "Wiper malware",
-    "Ransomware",
-    "Exploit kits",
-    "Deepfakes",
-    "Social engineering",
-    "Supply chain attacks",
-    "Deserialization attacks",
-    "Cross-site scripting",
-    "Authentication bypass",
-    "Remote code execution",
-    "CISA KEV",
-    "CVSS",
-    "CVE",
-    "Patch Tuesday"
+    {
+      "term": "已遭利用漏洞清單（KEV）",
+      "definition": "美國CISA公布、確認已有人利用的漏洞清單",
+      "url": "https://glossary.astroicers.link/glossary/kev"
+    },
+    {
+      "term": "通用漏洞評分系統（CVSS）",
+      "definition": "評估漏洞嚴重程度的標準化計分系統",
+      "url": "https://glossary.astroicers.link/glossary/cvss"
+    }
   ],
-  "references": []
+  "references": [
+    {
+      "title": "TELUS Digital證實系統遭入侵，駭客宣稱偷走近1 PB資料（BleepingComputer）",
+      "url": "https://www.bleepingcomputer.com/news/security/telus-digital-confirms-breach-after-hacker-claims-1-petabyte-data-theft/"
+    },
+    {
+      "title": "醫材大廠Stryker遭攻擊，數千台公司裝置被遠端抹除（Cybersecurity Dive）",
+      "url": "https://www.cybersecuritydive.com/news/stryker-confirms-cyberattack-is-contained-and-restoration-underway/815427/"
+    },
+    {
+      "title": "員工福利業者Navia資料外洩，約270萬人受影響（BleepingComputer）",
+      "url": "https://www.bleepingcomputer.com/news/security/navia-discloses-data-breach-impacting-27-million-people/"
+    },
+    {
+      "title": "Chrome兩個漏洞已遭利用，請更新到146.0.7680.80以上（Google Chrome Releases）",
+      "url": "https://chromereleases.googleblog.com/2026/03/stable-channel-update-for-desktop_13.html"
+    },
+    {
+      "title": "SharePoint重大漏洞已遭利用，1月就有更新（SecurityWeek）",
+      "url": "https://www.securityweek.com/cisa-warns-of-attacks-exploiting-recent-sharepoint-vulnerability/"
+    },
+    {
+      "title": "微軟3月更新修補83個漏洞，其中兩個事前已公開（Tenable）",
+      "url": "https://www.tenable.com/blog/microsofts-march-2026-patch-tuesday-addresses-83-cves-cve-2026-21262-cve-2026-26127"
+    },
+    {
+      "title": "漏洞掃描工具Trivy再次遭入侵，跑過的自動化流程可能洩漏金鑰（Socket）",
+      "url": "https://socket.dev/blog/trivy-under-attack-again-github-actions-compromise"
+    },
+    {
+      "title": "Cisco SD-WAN滿分漏洞遭利用，美國CISA發布緊急指令26-03（Cisco）",
+      "url": "https://www.cisco.com/c/en/us/support/docs/csa/cisco-sa-sdwan-rpa-EHchtZk.html"
+    },
+    {
+      "title": "Apple呼籲盡快更新iPhone的iOS，防範Coruna和DarkSword網頁攻擊（The Hacker News）",
+      "url": "https://thehackernews.com/2026/03/apple-warns-older-iphones-vulnerable-to.html"
+    },
+    {
+      "title": "Zimbra郵件系統漏洞遭利用，在舊版介面開信就可能中招（The Hacker News）",
+      "url": "https://thehackernews.com/2026/03/cisa-warns-of-zimbra-sharepoint-flaw.html"
+    },
+    {
+      "title": "TELUS Digital事件：已證實與未證實的部分（Bitdefender）",
+      "url": "https://www.bitdefender.com/en-us/blog/hotforsecurity/telus-digital-data-breach"
+    },
+    {
+      "title": "Stryker給客戶的說明（Stryker）",
+      "url": "https://www.stryker.com/us/en/about/news/2026/a-message-to-our-customers-03-2026.html"
+    },
+    {
+      "title": "Stryker攻擊對財報的影響（Cybersecurity Dive）",
+      "url": "https://www.cybersecuritydive.com/news/stryker-Iran-cyberattack-material-impact-earnings/817211/"
+    },
+    {
+      "title": "Navia受影響人數與期間（SecurityWeek）",
+      "url": "https://www.securityweek.com/navia-data-breach-impacts-2-7-million/"
+    },
+    {
+      "title": "Chrome 3月12日更新（Google Chrome Releases）",
+      "url": "https://chromereleases.googleblog.com/2026/03/stable-channel-update-for-desktop_12.html"
+    },
+    {
+      "title": "Chrome漏洞列入KEV與評分（Security Affairs）",
+      "url": "https://securityaffairs.com/189411/security/u-s-cisa-adds-google-chrome-flaws-to-its-known-exploited-vulnerabilities-catalog.html"
+    },
+    {
+      "title": "微軟3月更新分析（CrowdStrike）",
+      "url": "https://www.crowdstrike.com/en-us/blog/patch-tuesday-analysis-march-2026/"
+    },
+    {
+      "title": "Trivy官方公告（Aqua Security）",
+      "url": "https://github.com/aquasecurity/trivy/security/advisories/GHSA-69fq-xp46-6x23"
+    },
+    {
+      "title": "CISA緊急指令26-03的內容（Industrial Cyber）",
+      "url": "https://industrialcyber.co/cisa/ed-26-03-orders-federal-agencies-to-secure-cisco-catalyst-sd-wan-systems-amid-active-cyber-exploitation/"
+    },
+    {
+      "title": "更新iOS以防範網頁攻擊（Apple）",
+      "url": "https://support.apple.com/en-us/126776"
+    },
+    {
+      "title": "Zimbra 10.1.13版本說明（Zimbra）",
+      "url": "https://wiki.zimbra.com/wiki/Zimbra_Releases/10.1.13"
+    },
+    {
+      "title": "CVE-2025-66376的評分差異（cve.tools）",
+      "url": "https://cve.tools/blog/cve-2025-66376-zimbra-classic-ui-css-import-xss-breakdown"
+    },
+    {
+      "title": "ExactMetrics修正版本（Sucuri）",
+      "url": "https://blog.sucuri.net/2026/04/vulnerability-patch-roundup-march-2026.html"
+    },
+    {
+      "title": "SharePoint更新後要執行設定精靈（Stefan Goßner）",
+      "url": "https://blog.stefan-gossner.com/2015/09/09/why-we-recommend-require-to-run-the-configuration-wizard-also-for-security-fixes/"
+    },
+    {
+      "title": "Zimbra各版本支援期限（Zimbra）",
+      "url": "https://wiki.zimbra.com/wiki/Zimbra_Releases"
+    },
+    {
+      "title": "Cisco SD-WAN漏洞遭利用的時間（BleepingComputer）",
+      "url": "https://www.bleepingcomputer.com/news/security/critical-cisco-sd-wan-bug-exploited-in-zero-day-attacks-since-2023/amp/"
+    },
+    {
+      "title": "CISA對Intune設定的建議（BleepingComputer）",
+      "url": "https://www.bleepingcomputer.com/news/security/cisa-warns-businesses-to-secure-microsoft-intune-systems-after-stryker-breach/amp/"
+    },
+    {
+      "title": "CVE-2026-1992影響版本（INCIBE）",
+      "url": "https://www.incibe.es/en/incibe-cert/early-warning/vulnerabilities/cve-2026-1992"
+    }
+  ]
 }
