@@ -32,6 +32,8 @@ GLOSSARY_BASE_URL = "https://glossary.astroicers.link/glossary"
 
 SITE_URL = "https://glossary.astroicers.link/weekly"
 FEED_TITLE = "資安週報 | Security Weekly TW"
+# 圖檔放在術語庫 repo 的 docs/assets/
+SHARE_IMAGE = "https://glossary.astroicers.link/assets/og-weekly.png"
 
 
 def shorten(text: str, limit: int) -> str:
@@ -195,11 +197,76 @@ def format_description(report: dict) -> str:
     return "\n".join(lines)
 
 
+CHINESE = re.compile(r"[\u4e00-\u9fff]")
+
+
+def text_width(text: str) -> float:
+    """大約的顯示寬度：中文字算 1，英文、數字和半形符號算半個。"""
+    return sum(0.5 if ord(char) < 0x2E80 else 1 for char in text)
+
+
+def clip_headline(title: str, limit: int = 30) -> str:
+    """把事件標題縮到適合放進網頁標題的長度。
+
+    只從後面刪，不改寫：先拿掉括號裡的補充，再停在最後一個放得下的標點。
+    沒有可以停的地方，才截斷並加上省略號。
+    """
+    text = re.sub(r"\s*(（[^（）]*）|\([^()]*\))\s*", " ", " ".join(title.split())).strip()
+    # 拿掉括號留下的空格，只有兩邊都是英文或數字時才需要
+    text = re.sub(r" (?=[：，；、。])|(?<=[\u4e00-\u9fff]) (?=[\u4e00-\u9fff])", "", text) or title
+    if text_width(text) <= limit:
+        return text
+    in_chinese = len(CHINESE.findall(text)) >= 4
+
+    def fits(end: int) -> bool:
+        # 只剩產品名稱和漏洞編號就看不出發生什麼事，所以至少要留下幾個中文字
+        enough = len(CHINESE.findall(text[:end])) >= 4 if in_chinese else True
+        return enough and limit / 3 <= text_width(text[:end]) <= limit
+
+    stops = [m.start() for m in re.finditer(r"[，；：、]|: |, ", text) if fits(m.start())]
+    # 頓號列的是同一串東西，停在那裡會少掉後面的，所以最後才考慮
+    for marks in ("，；：:,", "、"):
+        ends = [i for i in stops if text[i] in marks]
+        if ends:
+            return text[: ends[-1]]
+    end = max(i for i in range(len(text) + 1) if text_width(text[:i]) <= limit - 1)
+    if end < len(text) and text[end - 1].isascii() and text[end].isascii():
+        end = text.rfind(" ", 0, end) if " " in text[:end] else end
+    return text[:end].rstrip() + "…"
+
+
+def report_headlines(report: dict, count: int = 3) -> list[str]:
+    """當期最重要的幾則。
+
+    事件的順序就是重要程度，所以取最前面的。中文標題優先，整期都是英文才用英文。
+    """
+    titles = [t for t in ((e.get("title") or "").strip() for e in report.get("events", [])) if t]
+    chinese = [t for t in titles if CHINESE.search(t)]
+    return [clip_headline(title) for title in (chinese or titles)[:count]]
+
+
+def share_text(report: dict) -> tuple[str, str]:
+    """網頁標題和簡介，給搜尋結果和轉貼時用。內容只取自這一期自己的文字。"""
+    title = re.sub(r"(\d{4})-(\d{2})-(\d{2})", r"\1/\2/\3", report.get("title") or "資安週報")
+    # 同一年就不重複寫年份：2026/12/21 - 2026/12/27 變成 2026/12/21 - 12/27
+    issue = re.sub(r"(\d{4})(/\d{2}/\d{2}) - \1/", r"\1\2 - ", title)
+    summary = report.get("summary", {})
+    counts = f"{summary.get('total_events', 0)} 則資安事件、{summary.get('total_vulnerabilities', 0)} 個漏洞"
+    headlines = report_headlines(report)
+    if not headlines:
+        return issue, f"{issue}，收錄 {counts}和行動建議。"
+    points = headlines[:1]
+    for headline in headlines[1:]:
+        if text_width("；".join([*points, headline])) <= 80:
+            points.append(headline)
+    description = "本期重點：" + "；".join(points) + "。"
+    return f"{headlines[0]}｜{issue}", description
+
+
 def generate_report_html(report: dict) -> str:
     """生成單篇週報的 HTML 頁面"""
     title = report.get("title", "資安週報")
     report_id = (report.get("report_id") or "")
-    period = report.get("period", {})
     summary = report.get("summary", {})
     events = report.get("events", [])
     vulnerabilities = report.get("vulnerabilities", [])
@@ -331,13 +398,26 @@ def generate_report_html(report: dict) -> str:
         </section>
         """
 
+    share_title, share_description = (html.escape(text) for text in share_text(report))
+    share_url = html.escape(f"{SITE_URL}/reports/{report_id}.html")
+
     return f"""<!DOCTYPE html>
 <html lang="zh-TW">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{html.escape(title)}</title>
-    <meta name="description" content="資安週報 {period.get('start', '')} - {period.get('end', '')}">
+    <title>{share_title}</title>
+    <meta name="description" content="{share_description}">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="資安週報">
+    <meta property="og:locale" content="zh_TW">
+    <meta property="og:title" content="{share_title}">
+    <meta property="og:description" content="{share_description}">
+    <meta property="og:url" content="{share_url}">
+    <meta property="og:image" content="{SHARE_IMAGE}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="alternate" type="application/rss+xml" title="資安週報 RSS" href="../feed.xml">
     <style>
         :root {{
