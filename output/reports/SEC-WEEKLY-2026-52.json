@@ -6,7 +6,7 @@
     "end": "2026-12-27"
   },
   "publish_date": "2026-12-28",
-  "intro": "本週至少9家上市櫃公司公告資安事件，國泰世華網銀遭攻擊，瑞興銀行也疑似遭駭。另外兩起事件都是冒用信任：駭客用維護廠商的客服帳號、往來客戶的信箱來騙人。中小企業這週先做兩件事：檢查Microsoft 365有沒有陌生的驗證器和信箱規則；PaperCut先擋住外部連線、等12月29日的修正版，Movable Type則馬上更新。",
+  "intro": "本週至少9家上市櫃公司公告資安事件，國泰世華網銀遭攻擊，瑞興銀行也疑似遭駭。另外兩起事件都是冒用信任：駭客用維護廠商的客服帳號、往來客戶的信箱來騙人。中小企業這週先做兩件事：檢查Microsoft 365有沒有陌生的驗證器和信箱規則；PaperCut和Movable Type都有修正版，馬上更新。（12月29日更新：PaperCut修正版已釋出，相關內容已改寫。）",
   "summary": {
     "total_events": 8,
     "total_vulnerabilities": 7,
@@ -68,13 +68,13 @@
       "date": "2026-12-14"
     },
     {
-      "title": "列印管理系統PaperCut遭攻擊，修正版預定台灣時間12月29日早上釋出",
+      "title": "列印管理系統PaperCut遭攻擊，修正版26.0.8和25.0.15已釋出",
       "severity": "critical",
       "event_type": "漏洞利用",
-      "summary": "PaperCut在12月24日表示，有人針對能從網際網路連到的NG和MF伺服器發動攻擊，並用AI串接多個漏洞。修正版26.0.8和25.0.15預定台灣時間12月29日早上7點釋出；24版以前不會有修正，要先升級到26版。現在先擋掉外部連線，並檢查有沒有陌生的管理員帳號；沒有對外的伺服器也要更新。若懷疑已遭入侵，原廠建議重建伺服器，再用乾淨的備份還原。",
-      "source": "Tenable",
-      "url": "https://www.tenable.com/blog/frequently-asked-questions-about-papercut-ngmf-zero-day-vulnerabilities",
-      "date": "2026-12-24"
+      "summary": "PaperCut證實，少數能從網際網路連到的NG和MF伺服器遭攻擊，駭客最多串接4個漏洞來執行程式。12月29日釋出的26.0.8和25.0.15修好7個漏洞，最嚴重的是CVE-2026-160619和CVE-2026-160620（CVSS 4.0版評9.2分）。沒有對外的也要更新。更新趕不走已經進來的人，還要檢查有沒有很像管理員的帳號、陌生的掃描動作；懷疑遭入侵就重建伺服器，用乾淨的備份還原。",
+      "source": "PaperCut",
+      "url": "https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/",
+      "date": "2026-12-29"
     },
     {
       "title": "Apple修補可能已遭利用的iPhone漏洞；Meta也警告舊版iOS遭攻擊",
@@ -152,7 +152,7 @@
     }
   ],
   "threat_trends": {
-    "summary": "本週至少9家上市櫃公司公告資安事件，國泰世華網銀遭攻擊，瑞興銀行也疑似遭駭。另外兩起事件都是冒用信任：駭客用維護廠商的客服帳號、往來客戶的信箱來騙人。中小企業這週先做兩件事：檢查Microsoft 365有沒有陌生的驗證器和信箱規則；PaperCut先擋住外部連線、等12月29日的修正版，Movable Type則馬上更新。",
+    "summary": "本週至少9家上市櫃公司公告資安事件，國泰世華網銀遭攻擊，瑞興銀行也疑似遭駭。另外兩起事件都是冒用信任：駭客用維護廠商的客服帳號、往來客戶的信箱來騙人。中小企業這週先做兩件事：檢查Microsoft 365有沒有陌生的驗證器和信箱規則；PaperCut和Movable Type都有修正版，馬上更新。",
     "active_actors": [],
     "attack_techniques": [
       "冒用廠商客服帳號或往來客戶的信箱，讓對方放下戒心",
@@ -163,7 +163,7 @@
   "action_items": [
     {
       "priority": "high",
-      "action": "使用PaperCut NG或MF：現在就擋掉外部連線，12月29日早上修正版釋出後，更新到26.0.8或25.0.15。24版和更早的版本要先升級到26版。"
+      "action": "使用PaperCut NG或MF：先備份，再把主伺服器和各據點的伺服器一起更新到26.0.8；要留在25版的裝25.0.15，但伺服器是macOS或Linux的請裝26.0.8。24版和更早的版本沒有修正，也要換到26.0.8。更新完成前擋掉外部連線。取件站（Release Station）裝在其他電腦上的，要先照原廠的升級檢查表設定，否則更新後會連不上。"
     },
     {
       "priority": "high",
@@ -233,8 +233,8 @@
       "url": "https://www.huntress.com/blog/hostile-harbor-phishing-kit"
     },
     {
-      "title": "列印管理系統PaperCut遭攻擊，修正版預定台灣時間12月29日早上釋出（Tenable）",
-      "url": "https://www.tenable.com/blog/frequently-asked-questions-about-papercut-ngmf-zero-day-vulnerabilities"
+      "title": "列印管理系統PaperCut遭攻擊，修正版26.0.8和25.0.15已釋出（PaperCut）",
+      "url": "https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/"
     },
     {
       "title": "Apple修補可能已遭利用的iPhone漏洞；Meta也警告舊版iOS遭攻擊（Security Affairs）",
@@ -277,7 +277,7 @@
       "url": "https://www.de-line.net/2026/12/microsoft-365-account-takeover-aitm-phishing-mfa-en/"
     },
     {
-      "title": "PaperCut攻擊與處理建議（BleepingComputer）",
+      "title": "PaperCut攻擊與處理建議（BleepingComputer，修正版釋出前的報導）",
       "url": "https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/"
     },
     {
