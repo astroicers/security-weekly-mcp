@@ -1,0 +1,96 @@
+# 週報可以引用的來源。
+#
+# 2026-12-30 決定：條款不准的來源不使用，只在允許的範圍內引用。
+# 新的一期（有「我們的觀點」的寫法）只能連到這裡列出的網域，scripts/check_report.py 會擋。
+# 這裡只記錄各網站自己公開的條款寫了什麼，合不合法仍要由公司法務判斷。
+# 要加來源：先讀該網站自己的條款，確認准許，再寫上條款網址和查的日期。
+#
+# terms: allowed  條款准許（附條件）
+#        unstated 公司或原廠談自己產品的公告，網站沒有寫明能不能引用，也沒有禁止。
+#                 只寫事實並附連結，等公司意見。媒體不適用這一類。
+
+sources:
+  # 漏洞資料
+  - domain: nvd.nist.gov
+    terms: allowed
+    note: 公共領域。要附上「資料來自 NVD，但未經 NVD 背書」的英文聲明
+    terms_url: https://nvd.nist.gov/general/faq-sections/general-faqs
+    checked: 2026-12-30
+  - domain: cve.org
+    terms: allowed
+    note: 可重製和改作，要附 MITRE 的著作權標示和授權條款
+    terms_url: https://www.cve.org/Legal/TermsOfUse
+    checked: 2026-12-30
+  - domain: jvndb.jvn.jp
+    terms: allowed
+    note: 引用、轉載和商用沒有特別限制
+    terms_url: https://jvndb.jvn.jp/nav/jvndb_faq.html
+    checked: 2026-12-30
+  - domain: jvn.jp
+    terms: allowed
+    note: 只限引用
+    terms_url: https://jvn.jp/contact/
+    checked: 2026-12-30
+  - domain: jpcert.or.jp
+    terms: allowed
+    note: 只限引用，要寫網站名、文件名和網址
+    terms_url: https://www.jpcert.or.jp/guide.html
+    checked: 2026-12-30
+
+  # 台灣的公告
+  - domain: moda.gov.tw
+    terms: allowed
+    note: 數位發展部和資安署，CC0 1.0
+    terms_url: https://moda.gov.tw/announcement/publicdeclare/951
+    checked: 2026-12-30
+  - domain: cib.npa.gov.tw
+    terms: allowed
+    note: 刑事警察局，可重製和改作，要註明出處
+    terms_url: https://www.cib.npa.gov.tw/ch/app/artwebsite/view?module=artwebsite&id=1448&serno=4a4f6936-a1ab-45d2-afe5-c5018f726b10
+    checked: 2026-12-30
+  - domain: pdpc.gov.tw
+    terms: allowed
+    note: 個資會籌備處，CC BY 4.0，要註明出處
+    terms_url: https://www.pdpc.gov.tw/CP/117/
+    checked: 2026-12-30
+  - domain: nics.nat.gov.tw
+    terms: allowed
+    note: 新聞稿可用，其他內容只限合理範圍內引用並註明出處
+    terms_url: https://www.nics.nat.gov.tw/copyright/
+    checked: 2026-12-30
+  - domain: data.gov.tw
+    terms: allowed
+    note: 政府資料開放授權條款第1版，要照格式標示提供機關
+    terms_url: https://data.gov.tw/license
+    checked: 2026-12-30
+  - domain: mops.twse.com.tw
+    terms: unstated
+    note: 公開資訊觀測站的公司重大訊息。每日資料集（data.gov.tw 18415、18418）有開放授權，網站本身沒有寫明
+    checked: 2026-12-30
+
+  # 外國機關
+  - domain: fbi.gov
+    terms: allowed
+    note: 可散布和複製，不得暗示背書
+    terms_url: https://www.fbi.gov/privacy-policy
+    checked: 2026-12-30
+  - domain: ic3.gov
+    terms: allowed
+    note: 可散布和複製，不得暗示背書
+    terms_url: https://www.ic3.gov/Home/Privacy
+    checked: 2026-12-30
+  - domain: ncsc.gov.uk
+    terms: allowed
+    note: OGL v3.0，要註明出處
+    terms_url: https://www.ncsc.gov.uk/section/about-this-website/terms-and-conditions
+    checked: 2026-12-30
+
+  # 原廠談自己產品的公告
+  - domain: papercut.com
+    terms: unstated
+    note: 找不到網站內容的使用條款
+    checked: 2026-12-30
+  - domain: sixapart.jp
+    terms: unstated
+    note: 網站地圖沒有使用條款頁
+    checked: 2026-12-30

@@ -24,6 +24,9 @@ import yaml
 
 PROJECT_ROOT = Path(__file__).parent.parent
 STYLE_GUIDE = PROJECT_ROOT / "packages" / "glossary" / "meta" / "style_guide.yaml"
+ALLOWED_SOURCES = PROJECT_ROOT / "config" / "allowed_sources.yaml"
+# 從 2026-12-28 這一週（2027-01-04 出刊）起，每一期都要用新的寫法
+NEW_STYLE_FROM = date(2026, 12, 28)
 
 REQUIRED = (
     "title",
@@ -45,6 +48,7 @@ CVE = re.compile(r"CVE-\d{4}-\d{4,}")
 
 # 上限來自 generate_rss.py：超過的部分在頁面上會被切掉
 MAX_EVENT_SUMMARY = 200
+MAX_VIEWPOINT = 200
 MAX_VULN_TITLE = 100
 MAX_VULNS = 10
 
@@ -132,7 +136,8 @@ def _check_events(report: dict, period: tuple | None, errors: list, warnings: li
         problem = _url_problem(event.get("url"))
         if problem:
             errors.append(f"{label} 連結{problem}：{event.get('url')}")
-        if event.get("url") in seen:
+        # 公開資訊觀測站的單則公告沒有固定網址，幾則都只能連到同一個查詢頁
+        if event.get("url") in seen and urlparse(event["url"]).netloc != "mops.twse.com.tw":
             errors.append(f"{label} 連結重複：{event.get('url')}")
         seen.add(event.get("url"))
         try:
@@ -142,6 +147,39 @@ def _check_events(report: dict, period: tuple | None, errors: list, warnings: li
             continue
         if period and not period[0] <= happened <= period[1]:
             warnings.append(f"{label} 日期 {happened} 不在本期，確認是不是本週才揭露或有新進展")
+
+
+def _allowed_domains() -> list[str]:
+    data = yaml.safe_load(ALLOWED_SOURCES.read_text(encoding="utf-8"))
+    return [item["domain"] for item in data["sources"]]
+
+
+def _check_new_style(report: dict, period: tuple | None, errors: list) -> None:
+    """新寫法：每則事件都有我們的觀點，而且只連到條款允許的來源。
+
+    舊的週報沒有用新寫法就不檢查，改寫成新寫法之後才檢查。
+    """
+    events = report["events"]
+    rewritten = any(event.get("viewpoint") for event in events) or report.get("source_notes")
+    if not rewritten and not (period and period[0] >= NEW_STYLE_FROM):
+        return
+    if not report.get("source_notes"):
+        errors.append("缺 source_notes（資料來源和授權標示）")
+    for index, event in enumerate(events, 1):
+        viewpoint = event.get("viewpoint") or ""
+        if not viewpoint:
+            errors.append(f"事件 {index} 缺 viewpoint（我們的觀點）")
+        elif len(viewpoint) > MAX_VIEWPOINT:
+            errors.append(
+                f"事件 {index} 觀點 {len(viewpoint)} 字，超過 {MAX_VIEWPOINT} 字的部分頁面不會顯示"
+            )
+    allowed = _allowed_domains()
+    links = [(f"事件 {i}", e.get("url")) for i, e in enumerate(events, 1)]
+    links += [(f"參考資料 {i}", r.get("url")) for i, r in enumerate(report["references"], 1)]
+    for label, url in links:
+        host = urlparse(url or "").hostname or ""
+        if not any(host == domain or host.endswith(f".{domain}") for domain in allowed):
+            errors.append(f"{label} 的來源不在可用清單（config/allowed_sources.yaml）：{host}")
 
 
 def _check_vulnerabilities(report: dict, errors: list) -> None:
@@ -224,6 +262,7 @@ def check(report: dict, stem: str) -> tuple[list[str], list[str]]:
         errors.append("沒有任何事件")
 
     _check_events(report, period, errors, warnings)
+    _check_new_style(report, period, errors)
     _check_vulnerabilities(report, errors)
     for index, item in enumerate(report["action_items"], 1):
         if item.get("priority") not in PRIORITIES or not item.get("action"):
