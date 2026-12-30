@@ -1,374 +1,159 @@
 {
+  "title": "資安週報 2026/03/02 - 2026/03/08",
   "report_id": "SEC-WEEKLY-2026-10",
   "period": {
-    "start": "2026-03-03",
-    "end": "2026-03-09"
+    "start": "2026-03-02",
+    "end": "2026-03-08"
   },
   "publish_date": "2026-03-09",
+  "intro": "本週浩泰公告伺服器遭加密。2017年就公布的海康威視攝影機漏洞，也被列入已遭利用清單。中小企業先做兩件事：查監視器是哪一牌、從外面連不連得到；提醒員工，發票中獎不會要你輸入信用卡號。（本期在2026年12月30日重寫，改用機關的公告和漏洞紀錄。文中的版本號只代表修好那個漏洞的版本，有些現在已經不夠新，請直接裝原廠最新的版本。）",
   "summary": {
-    "total_events": 15,
-    "total_vulnerabilities": 13,
-    "threat_level": "critical",
-    "overview": "本週威脅環境極為活躍，出現多個 CVSS 10.0 最高風險漏洞，包括 n8n 和 Cisco 防火牆的關鍵漏洞。CISA 新增 7 個漏洞至 KEV 清單，地緣政治緊張局勢加劇網路威脅風險。"
+    "total_events": 3,
+    "total_vulnerabilities": 4,
+    "threat_level": "elevated"
   },
   "events": [
     {
-      "id": "EVT-001",
-      "summary": "n8n \"Ni8mare\" 漏洞允許未認證遠端代碼執行，影響全球約 10 萬台伺服器",
-      "threat_level": "critical",
-      "date": "2026-03-05",
-      "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/01/critical-n8n-vulnerability-cvss-100.html",
-      "category": "vulnerability"
+      "title": "浩泰和母公司廣泰的伺服器遭加密，系統陸續恢復",
+      "severity": "high",
+      "event_type": "入侵事件",
+      "summary": "資安院第35期資安週報整理的公司公告中，浩泰在3月6日說，公司和母公司廣泰的伺服器遭加密，部分系統無法使用，正在陸續恢復，準備向調查局報案，初步評估對營運沒有重大影響。榮創在3月3日也公告遭攻擊，說沒有資料外洩。整理的內容沒有寫駭客怎麼進來。",
+      "viewpoint": "母公司和子公司一起出事，復原時就要排順序。我們建議先寫好一張表：哪三個系統要最先救回來、各自最多能停幾小時、由誰決定。多數小公司的答案是收款、出貨和信箱。順序沒有先講好，出事那天每個部門都會說自己最急。",
+      "source": "國家資通安全研究院",
+      "url": "https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/c5f218c6-1bef-46f1-8807-c4e834f439e0/",
+      "date": "2026-03-06"
     },
     {
-      "id": "EVT-002",
-      "summary": "Cisco 發布防火牆管理中心兩個 CVSS 10.0 關鍵漏洞，可導致任意代碼執行",
-      "threat_level": "critical",
-      "date": "2026-03-04",
-      "source": "Abstract Security",
-      "url": "https://www.abstract.security/blog/critical-cisco-vulnerabilities-cve-2026-20079-and-cve-2026-20131",
-      "category": "vulnerability"
+      "title": "「雲端發票中獎」的假信，五分鐘後被刷走36,977元",
+      "severity": "high",
+      "event_type": "釣魚攻擊",
+      "summary": "刑事局在3月8日提醒，有人假冒購物網站寄信，說雲端發票中了1,200元，再用仿冒財政部電子發票的網站，要人輸入身分證字號、載具和信用卡，並用「驗證身分」騙取簡訊驗證碼。一名被害人輸入後五分鐘，在國外被刷走36,977元。領獎不需要信用卡號。",
+      "viewpoint": "公司買東西拿到的發票，依規定不能領獎。所以公司信箱收到中獎通知，可以直接當成詐騙刪掉。員工自己的發票，只從財政部的統一發票兌獎App查，不要點信裡的連結。用自己店名開發票的商家，也可以在店裡貼一句：我們不會寄中獎通知給你。",
+      "source": "內政部警政署刑事警察局",
+      "url": "https://www.cib.npa.gov.tw/ch/app/news/view?module=news&id=1887&serno=d9e2449a-a9fa-40e6-a51a-7c23020d37ec",
+      "date": "2026-03-08"
     },
     {
-      "id": "EVT-003",
-      "summary": "CISA 將 VMware Aria Operations 遠端代碼執行漏洞加入 KEV 清單",
-      "threat_level": "high",
-      "date": "2026-03-03",
-      "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/03/cisa-adds-actively-exploited-vmware.html",
-      "category": "kev_addition"
-    },
-    {
-      "id": "EVT-004",
-      "summary": "Hikvision 和 Rockwell Automation CVSS 9.8 漏洞被加入 CISA KEV 清單",
-      "threat_level": "high",
-      "date": "2026-03-05",
-      "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/03/hikvision-and-rockwell-automation-cvss.html",
-      "category": "kev_addition"
-    },
-    {
-      "id": "EVT-005",
-      "summary": "Android 發布重大安全更新，修復 129 個漏洞，包括 10 個關鍵漏洞",
-      "threat_level": "high",
-      "date": "2026-03-06",
-      "source": "Security Week",
-      "url": "https://www.securityweek.com/",
-      "category": "security_update"
-    },
-    {
-      "id": "EVT-006",
-      "summary": "Chrome Gemini 面板發現高危漏洞，允許低權限擴展注入代碼",
-      "threat_level": "high",
-      "date": "2026-03-07",
-      "source": "The Hacker News",
-      "url": "https://thehackernews.com/",
-      "category": "vulnerability"
-    },
-    {
-      "id": "EVT-007",
-      "summary": "AI 發現 Firefox 22 個新漏洞，其中 14 個被歸類為高危",
-      "threat_level": "medium",
-      "date": "2026-03-08",
-      "source": "Security Week",
-      "url": "https://www.securityweek.com/",
-      "category": "vulnerability_discovery"
-    },
-    {
-      "id": "EVT-008",
-      "summary": "網路安全專家警告伊朗相關駭客攻擊風險增加",
-      "threat_level": "high",
-      "date": "2026-03-03",
-      "source": "ASI Central",
-      "url": "https://members.asicentral.com/news/industry-news/march-2026/cybersecurity-experts-warn-of-increased-risk-of-attacks-from-iran-linked-hackers/",
-      "category": "threat_intelligence"
-    },
-    {
-      "id": "EVT-009",
-      "summary": "美國聯邦通信委員會敦促電信業者加強網路安全，勒索軟體攻擊增長四倍",
-      "threat_level": "high",
-      "date": "2026-03-04",
-      "source": "Boston Institute of Analytics",
-      "url": "https://bostoninstituteofanalytics.org/blog/weekly-global-cybersecurity-threat-update-major-incidents-and-security-trends-28-feb-6-march-2026/",
-      "category": "industry_alert"
-    },
-    {
-      "id": "EVT-010",
-      "summary": "製造業成為勒索軟體主要目標，佔 2025 年攻擊目標超過 50%",
-      "threat_level": "medium",
-      "date": "2026-03-05",
-      "source": "BlackFog",
-      "url": "https://www.blackfog.com/the-state-of-ransomware-2026/",
-      "category": "threat_trend"
-    },
-    {
-      "id": "EVT-011",
-      "summary": "多家組織遭受勒索軟體攻擊，包括 Qilin、Akira 等威脅組織活動",
-      "threat_level": "medium",
-      "date": "2026-03-06",
-      "source": "Purple Security",
-      "url": "https://purplesec.us/breach-report/",
-      "category": "attack_campaign"
-    },
-    {
-      "id": "EVT-012",
-      "summary": "政治動機網路攻擊頻率增加，DDoS 攻擊目標政府和關鍵基礎設施",
-      "threat_level": "medium",
-      "date": "2026-03-07",
-      "source": "Boston Institute of Analytics",
-      "url": "https://bostoninstituteofanalytics.org/blog/weekly-global-cybersecurity-threat-update-major-incidents-and-security-trends-28-feb-6-march-2026/",
-      "category": "hacktivist_activity"
-    },
-    {
-      "id": "EVT-013",
-      "summary": "Cloudflare 追蹤每日 2300 億次威脅，機器人佔登入嘗試的 94%",
-      "threat_level": "medium",
-      "date": "2026-03-03",
-      "source": "Help Net Security",
-      "url": "https://www.helpnetsecurity.com/2026/03/03/cloudflare-cyber-threat-report-2026/",
-      "category": "threat_statistics"
-    },
-    {
-      "id": "EVT-014",
-      "summary": "OpenClaw 語音擴展發現遠端代碼執行漏洞 CVE-2026-28446",
-      "threat_level": "high",
-      "date": "2026-03-08",
-      "source": "TheHackerWire",
-      "url": "https://dev.to/tiamatenity/cve-2026-28446-cvss-98-openclaw-voice-extension-rce-what-you-need-to-know-n2i",
-      "category": "vulnerability"
-    },
-    {
-      "id": "EVT-015",
-      "summary": "堆緩衝區溢出漏洞 CVE-2026-0006 允許遠端代碼執行，無需用戶交互",
-      "threat_level": "high",
-      "date": "2026-03-02",
-      "source": "TheHackerWire",
-      "url": "https://www.thehackerwire.com/cve-2026-0006-critical-rce-via-heap-buffer-overflow/",
-      "category": "vulnerability"
+      "title": "資安院：Wi-Fi沒有留紀錄，查不出異常流量來自哪一台",
+      "severity": "medium",
+      "event_type": "弱點提醒",
+      "summary": "資安院第35期資安週報（涵蓋3月2日到8日）舉出一個例子：辦公室的Wi-Fi送出像是Vo1d殭屍網路（被駭客遙控的一大群設備）的流量。因為基地台沒有留紀錄，沒辦法知道是哪一台設備。資安院建議保留Wi-Fi、防火牆和VPN的連線紀錄。",
+      "viewpoint": "提供客人Wi-Fi的店家，最容易遇到這種「不知道是誰」。我們建議客人用的和店裡用的分成兩個名稱，互相連不到，收銀機和監視器都放在店裡那一邊。再請廠商打開連線紀錄，至少留三個月，哪天電信業者通知你有異常流量，才有東西可以查。",
+      "source": "國家資通安全研究院",
+      "url": "https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/c5f218c6-1bef-46f1-8807-c4e834f439e0/",
+      "date": "2026-03-08"
     }
   ],
   "vulnerabilities": [
     {
-      "cve_id": "CVE-2026-21858",
-      "title": "n8n 未認證遠端代碼執行漏洞",
-      "cvss": 10.0,
+      "cve_id": "CVE-2017-7921",
+      "title": "海康威視的舊款攝影機可被外人取得權限，2017年的漏洞又遭利用，請更新韌體，並讓外面連不到攝影機",
+      "cvss": 9.8,
       "severity": "critical",
-      "description": "允許攻擊者接管本地部署實例，影響全球約 10 萬台伺服器",
-      "affected_products": ["n8n"],
-      "kev_status": false,
-      "exploitation_status": "active"
+      "vendor": "Hikvision",
+      "product": "DS-2CD、DS-2DF等系列2016年和更早的韌體",
+      "description": "CISA在3月5日列入已遭利用漏洞清單，漏洞紀錄沒有寫修正版本。攝影機太舊、沒有新韌體的，建議換掉。"
     },
     {
-      "cve_id": "CVE-2026-20079",
-      "title": "Cisco 安全防火牆管理中心漏洞",
-      "cvss": 10.0,
-      "severity": "critical",
-      "description": "允許攻擊者在設備上執行任意代碼並提升權限至 root",
-      "affected_products": ["Cisco Secure Firewall Management Center"],
-      "kev_status": false,
-      "exploitation_status": "potential"
-    },
-    {
-      "cve_id": "CVE-2026-20131",
-      "title": "Cisco 安全防火牆管理中心漏洞",
-      "cvss": 10.0,
-      "severity": "critical",
-      "description": "允許攻擊者在設備上執行任意代碼並提升權限至 root",
-      "affected_products": ["Cisco Secure Firewall Management Center"],
-      "kev_status": false,
-      "exploitation_status": "potential"
+      "cve_id": "CVE-2023-43000",
+      "title": "iPhone、iPad和Mac打開惡意網頁就可能中招，已遭利用，請更新到最新版",
+      "cvss": 8.8,
+      "severity": "high",
+      "vendor": "Apple",
+      "product": "iOS、iPadOS 16.6和macOS 13.5之前的版本",
+      "description": "同一天CISA還列入另外兩個蘋果的舊漏洞。舊款iPhone先更新到15.8.7，但12月的漏洞要27.3.1才修好，收不到新版的不要再處理公司資料。"
     },
     {
       "cve_id": "CVE-2026-22719",
-      "title": "VMware Aria Operations 命令注入漏洞",
+      "title": "虛擬主機監控工具VMware Aria Operations在搬移產品時可被執行指令，已遭利用，請更新到8.18.6或更新的版本",
       "cvss": 8.1,
       "severity": "high",
-      "description": "允許未認證攻擊者執行任意命令",
-      "affected_products": ["VMware Aria Operations"],
-      "kev_status": true,
-      "exploitation_status": "active"
-    },
-    {
-      "cve_id": "CVE-2017-7921",
-      "title": "Hikvision 產品認證繞過漏洞",
-      "cvss": 9.8,
-      "severity": "critical",
-      "description": "不當認證漏洞，允許惡意用戶提升系統權限",
-      "affected_products": ["Multiple Hikvision Products"],
-      "kev_status": true,
-      "exploitation_status": "active"
-    },
-    {
-      "cve_id": "CVE-2021-22681",
-      "title": "Rockwell Automation 憑證保護不足漏洞",
-      "cvss": 9.8,
-      "severity": "critical",
-      "description": "允許網路訪問的未授權用戶繞過驗證機制",
-      "affected_products": ["Rockwell Automation Studio 5000", "RSLogix 5000"],
-      "kev_status": true,
-      "exploitation_status": "active"
-    },
-    {
-      "cve_id": "CVE-2026-0006",
-      "title": "堆緩衝區溢出漏洞",
-      "cvss": 9.8,
-      "severity": "critical",
-      "description": "允許遠端代碼執行，無需用戶交互或額外權限",
-      "affected_products": ["未指定"],
-      "kev_status": false,
-      "exploitation_status": "potential"
-    },
-    {
-      "cve_id": "CVE-2026-28446",
-      "title": "OpenClaw 語音擴展遠端代碼執行漏洞",
-      "cvss": 9.8,
-      "severity": "critical",
-      "description": "遠端未認證攻擊者可在主機上執行任意代碼",
-      "affected_products": ["OpenClaw Voice Extension"],
-      "kev_status": false,
-      "exploitation_status": "potential"
-    },
-    {
-      "cve_id": "CVE-2026-30860",
-      "title": "關鍵漏洞",
-      "cvss": 9.9,
-      "severity": "critical",
-      "description": "可能導致完全系統妥協、資料竊取或惡意軟體安裝",
-      "affected_products": ["未指定"],
-      "kev_status": false,
-      "exploitation_status": "potential"
-    },
-    {
-      "cve_id": "CVE-2026-20122",
-      "title": "Cisco SD-WAN 管理器任意檔案覆寫漏洞",
-      "cvss": 7.1,
-      "severity": "high",
-      "description": "允許已認證遠端攻擊者覆寫本地檔案系統上的任意檔案",
-      "affected_products": ["Cisco Catalyst SD-WAN Manager"],
-      "kev_status": false,
-      "exploitation_status": "active"
-    },
-    {
-      "cve_id": "CVE-2026-0628",
-      "title": "Chrome Gemini 面板漏洞",
-      "cvss": 7.5,
-      "severity": "high",
-      "description": "允許低權限擴展向 Gemini 側邊面板注入代碼",
-      "affected_products": ["Chrome Gemini Panel"],
-      "kev_status": false,
-      "exploitation_status": "potential"
-    },
-    {
-      "cve_id": "CVE-2023-41974",
-      "title": "Apple iOS/iPadOS Use-After-Free 漏洞",
-      "cvss": null,
-      "severity": "unknown",
-      "description": "Use-After-Free 記憶體管理漏洞",
-      "affected_products": ["Apple iOS", "iPadOS"],
-      "kev_status": true,
-      "exploitation_status": "active"
+      "vendor": "VMware",
+      "product": "Aria Operations、Cloud Foundation",
+      "description": "只有原廠協助搬移產品的期間才會受影響。Cloud Foundation請向原廠確認。"
     },
     {
       "cve_id": "CVE-2026-21385",
-      "title": "Qualcomm 晶片記憶體損壞漏洞",
-      "cvss": null,
-      "severity": "unknown",
-      "description": "記憶體損壞漏洞影響多種 Qualcomm 晶片",
-      "affected_products": ["Qualcomm Multiple Chipsets"],
-      "kev_status": true,
-      "exploitation_status": "active"
+      "title": "使用高通晶片的手機有漏洞已遭利用，請安裝手機廠牌最新的安全性更新",
+      "cvss": 7.8,
+      "severity": "high",
+      "vendor": "Qualcomm",
+      "product": "高通多款晶片，用在手機、車用和網路設備",
+      "description": "要先有惡意程式在手機上才能利用。漏洞紀錄沒有寫修正版本，請看手機廠牌的更新。"
     }
   ],
+  "threat_trends": {
+    "summary": "本週列入清單的攝影機漏洞已經快九年了。設備還能用，不代表還安全，買的時候就要問它會更新到哪一年。",
+    "active_actors": [],
+    "attack_techniques": [
+      "加密母公司和子公司的伺服器",
+      "利用很舊的攝影機漏洞",
+      "用發票中獎騙取信用卡資料和驗證碼"
+    ]
+  },
   "action_items": [
     {
-      "action": "立即修補所有 CVSS 10.0 關鍵漏洞，特別是 n8n 和 Cisco 防火牆漏洞",
       "priority": "high",
-      "deadline": "2026-03-12"
+      "action": "查監視器的廠牌、型號和韌體，從外面連得到的先擋掉，太舊的換掉。"
     },
     {
-      "action": "根據 CISA KEV 清單要求，在指定期限前修補所有 KEV 漏洞",
       "priority": "high",
-      "deadline": "2026-03-26"
+      "action": "寫好出事時最先要救回的三個系統，和能決定的人。"
     },
     {
-      "action": "檢查並更新所有 VMware Aria Operations 實例",
-      "priority": "high",
-      "deadline": "2026-03-24"
-    },
-    {
-      "action": "強化電信和製造業關鍵基礎設施的勒索軟體防護",
-      "priority": "high",
-      "deadline": "2026-03-16"
-    },
-    {
-      "action": "部署額外監控以偵測伊朗相關威脅活動",
       "priority": "medium",
-      "deadline": "2026-03-20"
+      "action": "客人的Wi-Fi和店裡的分開，並打開連線紀錄。"
     },
     {
-      "action": "更新 Android 設備安全補丁至最新版本",
       "priority": "medium",
-      "deadline": "2026-03-15"
-    },
-    {
-      "action": "檢查 Chrome 瀏覽器擴展權限並更新至最新版本",
-      "priority": "medium",
-      "deadline": "2026-03-15"
-    },
-    {
-      "action": "加強憑證管理和多因子認證部署",
-      "priority": "medium",
-      "deadline": "2026-03-30"
-    },
-    {
-      "action": "建立或更新勒索軟體事件應變程序",
-      "priority": "medium",
-      "deadline": "2026-03-25"
-    },
-    {
-      "action": "針對 DDoS 攻擊加強網路基礎設施防護",
-      "priority": "low",
-      "deadline": "2026-03-31"
+      "action": "公司手機更新到最新，收不到更新的不要再收公司信。"
     }
   ],
   "terms": [
-    "Remote Code Execution",
-    "Buffer Overflow",
-    "Heap Buffer Overflow",
-    "Use-After-Free",
-    "Command Injection",
-    "Memory Corruption",
-    "Privilege Escalation",
-    "Ransomware",
-    "DDoS Attack",
-    "Supply Chain Attack",
-    "Credential Theft",
-    "Botnet",
-    "APT Attack",
-    "Zero-day Exploit",
-    "Iran-linked Hackers",
-    "Qilin Ransomware Group",
-    "BlackShrantac",
-    "Akira",
-    "Handala",
-    "CISA KEV",
-    "CVSS Score",
-    "CVE",
-    "Patch Management",
-    "Threat Intelligence",
-    "VMware Aria Operations",
-    "Cisco SD-WAN",
-    "Hikvision",
-    "Rockwell Automation",
-    "n8n",
-    "OpenClaw"
+    {
+      "term": "已遭利用漏洞清單（KEV）",
+      "definition": "美國CISA公布、確認已有人利用的漏洞清單",
+      "url": "https://glossary.astroicers.link/glossary/kev"
+    },
+    {
+      "term": "網路釣魚（Phishing）",
+      "definition": "用假的信件、訊息或網站，騙人交出帳號、密碼或金錢",
+      "url": "https://glossary.astroicers.link/glossary/phishing"
+    }
   ],
   "references": [
-    "https://thehackernews.com/",
-    "https://www.cybersecurity-review.com/news-march-2026/",
-    "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-    "https://www.securityweek.com/",
-    "https://www.weforum.org/stories/2026/02/2026-cyberthreats-to-watch-and-other-cybersecurity-news/"
+    {
+      "title": "資安週報第35期，國家資通安全研究院，115年3月12日",
+      "url": "https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/c5f218c6-1bef-46f1-8807-c4e834f439e0/"
+    },
+    {
+      "title": "電子郵件收到發票中獎，千萬別點假連結，內政部警政署刑事警察局，115年3月8日",
+      "url": "https://www.cib.npa.gov.tw/ch/app/news/view?module=news&id=1887&serno=d9e2449a-a9fa-40e6-a51a-7c23020d37ec"
+    },
+    {
+      "title": "CVE-2017-7921 漏洞紀錄，NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2017-7921"
+    },
+    {
+      "title": "CVE-2023-43000 漏洞紀錄，NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-43000"
+    },
+    {
+      "title": "CVE-2026-145459 漏洞紀錄，NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145459"
+    },
+    {
+      "title": "CVE-2026-22719 漏洞紀錄，NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-22719"
+    },
+    {
+      "title": "CVE-2026-21385 漏洞紀錄，NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-21385"
+    }
+  ],
+  "source_notes": [
+    "刑事警察局的資料，依該局的政府網站資料開放宣告使用。資安院的資料為引用，文件名和網址列在上面。本刊的內容和建議是坤安科技寫的，不代表引用的公司或機關的立場。",
+    "漏洞編號和說明整理自CVE清單和美國國家漏洞資料庫（NVD）。This product uses data from the NVD API but is not endorsed or certified by the NVD.",
+    "CVE is a trademark of The MITRE Corporation. Copyright © 1999-2026, The MITRE Corporation. CVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy."
   ]
 }

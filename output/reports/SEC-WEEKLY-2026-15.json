@@ -1,229 +1,159 @@
 {
-  "title": "資安週報 2026年第15週",
+  "title": "資安週報 2026/04/06 - 2026/04/12",
   "report_id": "SEC-WEEKLY-2026-15",
   "period": {
-    "start": "2026-04-07",
-    "end": "2026-04-13"
+    "start": "2026-04-06",
+    "end": "2026-04-12"
   },
   "publish_date": "2026-04-13",
+  "intro": "本週五家公司公告資安事件，包括經營早餐店Q Burger的饗樂餐飲，弘塑和政美應用寫明是勒索軟體。FBI提醒，小型辦公室的路由器被改掉設定，用來偷信箱密碼。中小企業先做兩件事：看路由器還有沒有在更新，沒有就換掉；會議室的共用電腦不要插別人的USB。（本期在2026年12月30日重寫，改用機關的公告和漏洞紀錄。文中的版本號只代表修好那個漏洞的版本，有些現在已經不夠新，請直接裝原廠最新的版本。）",
   "summary": {
-    "total_events": 7,
-    "total_vulnerabilities": 5,
+    "total_events": 4,
+    "total_vulnerabilities": 2,
     "threat_level": "high"
   },
   "events": [
     {
-      "id": "evt001",
-      "title": "CPUID 供應鏈攻擊",
-      "summary": "未知威脅行為者入侵 CPUID 網站，透過木馬化的 CPU-Z 和 HWMonitor 下載檔案分發 STX RAT 遠程訪問木馬。攻擊持續約 19 小時，影響廣泛的硬體監控工具用戶。",
+      "title": "弘塑、政美應用遭勒索軟體攻擊，Q Burger的辦公室系統也遭攻擊",
       "severity": "high",
-      "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/04/cpuid-breach-distributes-stx-rat-via.html",
-      "published": "2026-04-12"
+      "event_type": "勒索攻擊",
+      "summary": "資安院第40期資安週報整理的公司公告中，弘塑在4月10日、政美應用在4月12日說遭勒索軟體攻擊，當時都還在搶救。饗樂餐飲（Q Burger）在4月12日說辦公室系統遭攻擊，核心系統正常，已報警並通報主管機關。健喬和豐達科也公告資安事件。整理的內容沒有說這些事件有關。",
+      "viewpoint": "餐飲業的辦公室系統停了，門市還能不能點餐和結帳？這取決於兩邊有沒有分開。我們建議有連鎖門市的老闆問廠商：總部的電腦全部關機，門市的收銀還能不能用？不能的話，先準備一套離線作法，例如紙本價目表和手開統一發票（先問會計師），讓門市可以撐一天。",
+      "source": "國家資通安全研究院",
+      "url": "https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/6a4c8d58-7951-47f5-b3da-8403b5afe4e1/",
+      "date": "2026-04-12"
     },
     {
-      "id": "evt002",
-      "title": "Adobe Acrobat Reader 主動利用漏洞",
-      "summary": "Adobe 發布緊急更新修復 CVE-2026-34621 漏洞，該漏洞已在野外遭到主動利用，CVSS 評分 8.6，可導致遠程代碼執行。",
-      "severity": "critical",
-      "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/04/adobe-patches-actively-exploited.html",
-      "published": "2026-04-12"
-    },
-    {
-      "id": "evt003",
-      "title": "執法部門使用廣告數據監控 5 億台設備",
-      "summary": "Citizen Lab 揭露匈牙利、薩爾瓦多和美國執法部門使用 Webloc 系統，透過廣告數據進行全球地理位置監控，引發隱私權爭議。",
-      "severity": "medium",
-      "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/04/citizen-lab-law-enforcement-used-webloc.html",
-      "published": "2026-04-11"
-    },
-    {
-      "id": "evt004",
-      "title": "GlassWorm 攻擊使用 Zig Dropper",
-      "summary": "GlassWorm 攻擊活動進化，使用 Zig 語言編寫的投放器感染開發者機器上的所有 IDE，透過偽裝為 WakaTime 的惡意擴展傳播。",
+      "title": "FBI：小型辦公室的路由器被改設定，用來偷信箱密碼",
       "severity": "high",
-      "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/04/glassworm-campaign-uses-zig-dropper-to.html",
-      "published": "2026-04-10"
+      "event_type": "網路設備攻擊",
+      "summary": "FBI在4月7日說明，俄羅斯軍方的駭客組織至少從2024年起，入侵小型辦公室和家用的路由器，例如利用TP-Link的漏洞CVE-2023-50224，把網址查詢導到自己的主機，再攔截信箱登入。使用者忽略瀏覽器的憑證警告，密碼就會被偷走。",
+      "viewpoint": "他們挑的目標多半不是小店，但被借用的是小店的路由器。我們建議看機器底下的型號，到原廠網站查最後一次更新是哪一年，超過兩年沒更新就換。換之前先改掉管理密碼、關掉從外面管理的功能。也告訴員工：瀏覽器說「連線不安全」時，不要按「繼續前往」。",
+      "source": "FBI網路犯罪申訴中心（IC3）",
+      "url": "https://www.ic3.gov/PSA/2026/PSA260407",
+      "date": "2026-04-07"
     },
     {
-      "id": "evt005",
-      "title": "Marimo RCE 漏洞快速利用",
-      "summary": "Marimo Python 筆記本中的 CVE-2026-39987 漏洞（CVSS 9.3）在公開披露後 10 小時內即遭利用，顯示攻擊者快速反應能力。",
-      "severity": "critical",
-      "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/04/marimo-rce-flaw-cve-2026-39987.html",
-      "published": "2026-04-10"
-    },
-    {
-      "id": "evt006",
-      "title": "Google Chrome 推出 DBSC 防護",
-      "summary": "Google 在 Chrome 146 中正式推出設備綁定會話憑證(DBSC)技術，防止 Windows 系統上的會話劫持攻擊。",
-      "severity": "low",
-      "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/04/google-rolls-out-dbsc-in-chrome-146-to.html",
-      "published": "2026-04-10"
-    },
-    {
-      "id": "evt007",
-      "title": "AI 瀏覽器擴展安全風險",
-      "summary": "LayerX 報告指出 AI 瀏覽器擴展可能是企業網路中最危險的 AI 威脅面，但缺乏足夠的安全關注。",
+      "title": "資安院：會議室的共用電腦，把惡意程式傳給其他人",
       "severity": "medium",
-      "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/04/browser-extensions-are-new-ai.html",
-      "published": "2026-04-10"
+      "event_type": "惡意程式",
+      "summary": "資安院第40期資安週報（涵蓋4月6日到12日）提到，這一週的通報都是電腦中毒，原因是來路不明的軟體或USB隨身碟，其中有從會議室共用電腦傳給其他人的。沒有用到系統漏洞。資安院建議列出准許的軟體、管制USB，並為共用電腦訂規則和專用帳號。",
+      "viewpoint": "客人來開會，拿出隨身碟要播投影片，這一刻最難拒絕。我們建議準備一個替代方法：請客人把檔案寄到指定的信箱，或用自己的筆電接投影機。共用電腦設成每天重新開機就清空，不登入任何人的信箱，也不接公司的檔案伺服器，中毒了也比較不容易傳出去。",
+      "source": "國家資通安全研究院",
+      "url": "https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/6a4c8d58-7951-47f5-b3da-8403b5afe4e1/",
+      "date": "2026-04-12"
+    },
+    {
+      "title": "幫陌生客人「假刷卡換現金」，店家成為詐騙共犯",
+      "severity": "high",
+      "event_type": "詐騙",
+      "summary": "刑事局在4月10日說明，詐騙集團把沒有現金的被害人帶到一家店做假的刷卡消費，店家扣掉高額手續費後，把剩下的錢交出去，客人幾乎都來自詐騙集團。共查獲21人、8台刷卡機，被害人損失超過4,018萬元。警方說，明知還幫忙做假消費，就是共犯。",
+      "viewpoint": "景氣不好時，有人上門說「借刷卡機用一下，給你一成」，聽起來像輕鬆的收入。我們建議店家記住：沒有真的賣東西，就不能刷卡。刷卡機用完鎖起來，員工離職要改操作密碼，每天對帳時看有沒有不是自己商品的整數金額。",
+      "source": "內政部警政署刑事警察局",
+      "url": "https://www.cib.npa.gov.tw/ch/app/news/view?module=news&id=1885&serno=0468a4e7-14e4-49d1-813b-5d0383e208b1",
+      "date": "2026-04-10"
     }
   ],
   "vulnerabilities": [
     {
-      "cve_id": "CVE-2026-34621",
-      "cvss": 8.6,
-      "description": "Adobe Acrobat Reader 中的嚴重漏洞，可導致遠程代碼執行，已遭主動利用",
-      "vendor": "Adobe",
-      "in_kev": true,
-      "patch_available": true
+      "cve_id": "CVE-2026-35616",
+      "title": "管理公司電腦的FortiClient EMS不用登入就能被執行程式，已遭利用，請向原廠確認比7.4.7更新的版本",
+      "cvss": 9.8,
+      "severity": "critical",
+      "vendor": "Fortinet",
+      "product": "FortiClient EMS 7.4.5到7.4.6",
+      "description": "CISA在4月6日列入已遭利用漏洞清單，漏洞紀錄沒有寫修正版本。之後又公布影響到7.4.7的漏洞。管理頁面不要對外開放。"
     },
     {
-      "cve_id": "CVE-2026-39987",
-      "cvss": 9.3,
-      "description": "Marimo Python 筆記本中的預認證遠程代碼執行漏洞",
-      "vendor": "Marimo",
-      "in_kev": false,
-      "patch_available": true
-    },
-    {
-      "cve_id": "CVE-2026-5605",
-      "cvss": 8.8,
-      "description": "Tenda CH22 路由器中的堆疊緩衝區溢出漏洞",
-      "vendor": "Tenda",
-      "in_kev": false,
-      "patch_available": false
-    },
-    {
-      "cve_id": "CVE-2026-5608",
-      "cvss": 8.8,
-      "description": "Belkin F9K1122 路由器中的堆疊緩衝區溢出漏洞",
-      "vendor": "Belkin",
-      "in_kev": false,
-      "patch_available": false
-    },
-    {
-      "cve_id": "CVE-2026-5609",
-      "cvss": 8.8,
-      "description": "Tenda i12 路由器中的堆疊緩衝區溢出漏洞",
-      "vendor": "Tenda",
-      "in_kev": false,
-      "patch_available": false
+      "cve_id": "CVE-2026-1340",
+      "title": "手機管理系統Ivanti EPMM不用登入就能被執行程式，已遭利用，請更新到12.11.0.0、12.10.0.1、12.9.0.3或更新的版本",
+      "cvss": 9.8,
+      "severity": "critical",
+      "vendor": "Ivanti",
+      "product": "Endpoint Manager Mobile（EPMM）12.7.0.0和更早的版本",
+      "description": "CISA在4月8日列入清單。之後又公布新的漏洞，12.8和更早的版本沒有新的修正。更新後檢查有沒有被入侵。"
     }
   ],
-  "threat_trends": [
-    "供應鏈攻擊持續威脅軟體生態系統，特別是開發工具領域",
-    "AI 技術在安全攻防中的雙面影響日益顯著",
-    "開發者工具和 IDE 成為攻擊者新的主要目標",
-    "執法監控技術使用廣告數據引發全球隱私權爭議",
-    "零日漏洞的利用時間窗口不斷縮短，攻擊者反應更加迅速",
-    "瀏覽器擴展成為新的攻擊載體，特別是 AI 相關工具"
-  ],
+  "threat_trends": {
+    "summary": "本週資安院的例子沒有用到任何漏洞，只是一支USB和一台共用電腦。路由器和共用電腦都是「大家的」，所以常常沒有人負責。",
+    "active_actors": [],
+    "attack_techniques": [
+      "改掉路由器的設定，攔截信箱登入",
+      "用USB和共用電腦傳播惡意程式",
+      "用假消費把被害人的錢換成現金"
+    ]
+  },
   "action_items": [
     {
-      "action": "立即更新 Adobe Acrobat Reader 至最新版本",
       "priority": "high",
-      "target_audience": "所有使用者"
+      "action": "查辦公室路由器的型號和最後更新時間，不再更新的換掉，並關掉從外面管理的功能。"
     },
     {
-      "action": "檢查並更新開發環境中的瀏覽器擴展，移除不必要的 AI 工具",
       "priority": "high",
-      "target_audience": "軟體開發者"
+      "action": "用FortiClient EMS或Ivanti EPMM：請維護廠商更新，並檢查有沒有被入侵。"
     },
     {
-      "action": "建立供應鏈安全檢查流程，驗證軟體下載來源",
       "priority": "medium",
-      "target_audience": "採購與資安團隊"
+      "action": "共用電腦不登入個人信箱、不接檔案伺服器，也不插外來的USB。"
     },
     {
-      "action": "部署端點偵測與回應(EDR)解決方案監控異常活動",
       "priority": "medium",
-      "target_audience": "資安團隊"
+      "action": "確認總部系統停擺時，門市還能不能結帳，並準備紙本作法。"
     },
     {
-      "action": "評估第三方監控工具的隱私影響和合規風險",
-      "priority": "low",
-      "target_audience": "法務與合規團隊"
+      "priority": "medium",
+      "action": "刷卡機用完鎖好，每天核對有沒有不正常的交易。"
     }
   ],
   "terms": [
     {
-      "term": "供應鏈攻擊",
-      "term_en": "Supply Chain Attack",
-      "term_zh": "供應鏈攻擊",
-      "definition": "透過入侵軟體供應商來攻擊最終用戶的手法",
-      "id": "supply_chain_attack",
-      "url": "https://glossary.astroicers.link/glossary/supply_chain_attack"
+      "term": "已遭利用漏洞清單（KEV）",
+      "definition": "美國CISA公布、確認已有人利用的漏洞清單",
+      "url": "https://glossary.astroicers.link/glossary/kev"
     },
     {
-      "term": "遠端存取木馬",
-      "term_en": "RAT",
-      "term_zh": "遠端存取木馬",
-      "definition": "允許攻擊者遠端控制受感染系統的惡意程式",
-      "id": "rat",
-      "url": "https://glossary.astroicers.link/glossary/rat"
-    },
-    {
-      "term": "通用漏洞揭露",
-      "term_en": "CVE",
-      "term_zh": "通用漏洞揭露",
-      "definition": "公開已知漏洞的統一編號系統",
-      "id": "cve",
-      "url": "https://glossary.astroicers.link/glossary/cve"
-    },
-    {
-      "term": "投放器",
-      "term_en": "Dropper",
-      "term_zh": "投放器",
-      "definition": "將內嵌的惡意程式釋放到系統的程式",
-      "id": "dropper",
-      "url": "https://glossary.astroicers.link/glossary/dropper"
-    },
-    {
-      "term": "遠端程式碼執行",
-      "term_en": "RCE",
-      "term_zh": "遠端程式碼執行",
-      "definition": "攻擊者可遠端在目標系統執行任意程式碼的漏洞",
-      "id": "rce",
-      "url": "https://glossary.astroicers.link/glossary/rce"
-    },
-    {
-      "term": "通用漏洞評分系統",
-      "term_en": "CVSS",
-      "term_zh": "通用漏洞評分系統",
-      "definition": "評估漏洞嚴重程度的標準化計分系統",
-      "id": "cvss",
-      "url": "https://glossary.astroicers.link/glossary/cvss"
-    },
-    {
-      "term": "STX RAT",
-      "term_en": "STX RAT",
-      "term_zh": "STX 遠端存取木馬",
-      "definition": "透過供應鏈攻擊傳播的遠端存取木馬程式",
-      "id": "stx_rat",
-      "url": "https://glossary.astroicers.link/glossary/stx_rat"
-    },
-    {
-      "term": "GlassWorm",
-      "term_en": "GlassWorm",
-      "term_zh": "GlassWorm 攻擊",
-      "definition": "針對開發者 IDE 的持續攻擊活動",
-      "id": "glassworm",
-      "url": "https://glossary.astroicers.link/glossary/glassworm"
+      "term": "備份（Backup）",
+      "definition": "把資料另外存一份，原本的壞掉或被加密時可以救回來",
+      "url": "https://glossary.astroicers.link/glossary/backup"
     }
   ],
   "references": [
-    "https://thehackernews.com/",
-    "https://krebsonsecurity.com/",
-    "https://www.securityweek.com/",
-    "https://nvd.nist.gov/",
-    "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    {
+      "title": "資安週報第40期，國家資通安全研究院，115年4月16日",
+      "url": "https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/6a4c8d58-7951-47f5-b3da-8403b5afe4e1/"
+    },
+    {
+      "title": "路由器遭竄改設定的提醒（I-040726-PSA），FBI網路犯罪申訴中心（IC3），2026年4月7日",
+      "url": "https://www.ic3.gov/PSA/2026/PSA260407"
+    },
+    {
+      "title": "結合「刷卡換現金」 商家淪為詐團共犯，內政部警政署刑事警察局，115年4月10日",
+      "url": "https://www.cib.npa.gov.tw/ch/app/news/view?module=news&id=1885&serno=0468a4e7-14e4-49d1-813b-5d0383e208b1"
+    },
+    {
+      "title": "CVE-2026-35616 漏洞紀錄，NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-35616"
+    },
+    {
+      "title": "CVE-2026-121527 漏洞紀錄，NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-121527"
+    },
+    {
+      "title": "CVE-2026-1340 漏洞紀錄，NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-1340"
+    },
+    {
+      "title": "CVE-2026-10727 漏洞紀錄，NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-10727"
+    },
+    {
+      "title": "CVE-2023-50224 漏洞紀錄，NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-50224"
+    }
+  ],
+  "source_notes": [
+    "刑事警察局的資料，依該局的政府網站資料開放宣告使用。資安院的資料為引用，文件名和網址列在上面。FBI和IC3的資料可以散布和複製，不代表FBI為本刊背書。本刊的內容和建議是坤安科技寫的，不代表引用的公司或機關的立場。",
+    "漏洞編號和說明整理自CVE清單和美國國家漏洞資料庫（NVD）。This product uses data from the NVD API but is not endorsed or certified by the NVD.",
+    "CVE is a trademark of The MITRE Corporation. Copyright © 1999-2026, The MITRE Corporation. CVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy."
   ]
 }

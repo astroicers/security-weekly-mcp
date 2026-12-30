@@ -1,155 +1,152 @@
 {
-  "title": "資安週報 2026/01/06 - 2026/01/12",
+  "title": "資安週報 2026/01/05 - 2026/01/11",
   "report_id": "SEC-WEEKLY-2026-02",
   "period": {
-    "start": "2026-01-06",
-    "end": "2026-01-12"
+    "start": "2026-01-05",
+    "end": "2026-01-11"
   },
-  "publish_date": "2026-01-13",
+  "publish_date": "2026-01-12",
+  "intro": "資安院在1月15日的週報舉出一個例子：網站的維護廠商為了方便，自己裝了遠端遙控軟體。日本也提醒，攝影機設定錯誤，畫面可能外流。中小企業先做兩件事：查電腦和主機上有沒有不認得的遠端軟體；用手機的行動網路，試試看能不能直接連到店裡的監視器。（本期在2026年12月30日重寫，改用機關的公告和漏洞紀錄。文中的版本號只代表修好那個漏洞的版本，有些現在已經不夠新，請直接裝原廠最新的版本。）",
   "summary": {
-    "total_events": 6,
-    "total_vulnerabilities": 5,
+    "total_events": 4,
+    "total_vulnerabilities": 2,
     "threat_level": "elevated"
   },
   "events": [
     {
-      "title": "微軟 2026 年 1 月 Patch Tuesday 修補 114 個漏洞含 3 個零時差",
-      "severity": "critical",
-      "event_type": "漏洞公告",
-      "summary": "微軟發布 2026 年首個 Patch Tuesday 更新，修補 114 個漏洞，其中包含 1 個已被積極利用的零時差漏洞（CVE-2026-20805）和 2 個已公開揭露的零時差漏洞。",
-      "source": "Krebs on Security",
-      "url": "https://krebsonsecurity.com/2026/01/patch-tuesday-january-2026-edition/",
-      "date": "2026-01-09"
-    },
-    {
-      "title": "中國加劇對台灣基礎設施網路攻擊",
-      "severity": "critical",
-      "event_type": "APT 攻擊",
-      "summary": "台灣國安局報告顯示，2025 年中國對台灣關鍵基礎設施發動平均每天 263 萬次入侵嘗試，較 2024 年增加 6%。能源部門和醫療系統年增幅最高。",
-      "source": "BankInfoSecurity",
-      "url": "https://www.bankinfosecurity.asia/china-intensifies-cyberattacks-on-taiwan-infrastructure-a-30457",
-      "date": "2026-01-10"
-    },
-    {
-      "title": "CrazyHunter 勒索軟體攻擊台灣 6 家醫療機構",
-      "severity": "high",
-      "event_type": "勒索軟體",
-      "summary": "CrazyHunter 勒索軟體集團以進階入侵技術攻擊台灣醫療產業，已確認 6 家醫療機構受害。",
-      "source": "Industrial Cyber",
-      "url": "https://industrialcyber.co/ransomware/crazyhunter-ransomware-escalates-with-advanced-intrusion-tactics-six-taiwan-healthcare-victims-confirmed/",
-      "date": "2026-01-08"
-    },
-    {
-      "title": "Salt Typhoon 駭入美國國會郵件系統",
-      "severity": "high",
-      "event_type": "APT 攻擊",
-      "summary": "中國駭客組織 Salt Typhoon 入侵美國眾議院關鍵委員會員工使用的電子郵件系統，目標包括中國、外交事務、情報和軍事委員會的幕僚。",
-      "source": "SecurityWeek",
-      "url": "https://www.securityweek.com/in-other-news-8000-ransomware-attacks-china-hacked-us-gov-emails-idhs-breach-impacts-700k/",
-      "date": "2026-01-10"
-    },
-    {
-      "title": "RansomHouse 攻擊 Apple 供應商立訊精密",
-      "severity": "high",
-      "event_type": "勒索軟體",
-      "summary": "1 月 8 日 RansomHouse 勒索軟體集團宣布對立訊精密（Luxshare）發動攻擊，該公司為 Apple iPhone 和 iPad 提供組裝服務。攻擊採用雙重勒索手法。",
-      "source": "CM Alliance",
-      "url": "https://www.cm-alliance.com/cybersecurity-blog/major-cyber-attacks-data-breaches-ransomware-attacks-in-january-2026",
-      "date": "2026-01-08"
-    },
-    {
-      "title": "BreachForums 資料庫外洩 32 萬會員資料",
+      "title": "資安院：維護廠商自己裝了遠端遙控軟體，網站一直對外連線",
       "severity": "medium",
-      "event_type": "資料外洩",
-      "summary": "駭客論壇 BreachForums 的資料庫在網上外洩，包含 323,988 名會員的使用者名稱、密碼、電子郵件地址、IP 位址和註冊日期。",
-      "source": "Bright Defense",
-      "url": "https://www.brightdefense.com/resources/recent-data-breaches/",
-      "date": "2026-01-09"
+      "event_type": "供應鏈風險",
+      "summary": "資安院第27期資安週報（涵蓋1月9日到15日）舉出一個例子：一個網站持續對外連線，查出是維護廠商為了方便，違反規定自行安裝遠端遙控軟體。資安院建議列出准許使用的遠端工具，留意廠商帳號的使用，並把規定寫進合約、定期檢查。",
+      "viewpoint": "這不是駭客裝的，但駭客也會利用這種入口，因為它本來就能遙控主機。我們建議到每台電腦的已安裝程式裡，找AnyDesk、TeamViewer這類軟體，問清楚是誰裝的、現在還用不用。要留的，設定成每次連線都要有人按同意；沒有人認得的，先拔網路線、拍照留下畫面，問過廠商再移除並換密碼。",
+      "source": "國家資通安全研究院",
+      "url": "https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/c895aea9-a49f-4186-b517-d9af8d325dcd/",
+      "date": "2026-01-11"
+    },
+    {
+      "title": "臺灣產物保險公告遭異常網路攻擊，已經阻擋",
+      "severity": "low",
+      "event_type": "入侵事件",
+      "summary": "資安院第27期資安週報整理的公司公告中，臺灣產物保險在1月10日說，偵測到異常的網路攻擊，已經阻擋並通報主管機關，對營運沒有重大影響。整理的內容沒有寫攻擊方式，也沒有提到資料有沒有外洩。",
+      "viewpoint": "公告沒有說是怎麼發現的。小公司要早點發現，我們建議至少打開三種通知：防毒軟體發現問題、信箱從陌生地點登入、網站後台登入失敗太多次。通知要寄給兩個人，免得其中一個放假。收到之後做什麼，也先寫成一行字貼在旁邊。",
+      "source": "國家資通安全研究院",
+      "url": "https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/c895aea9-a49f-4186-b517-d9af8d325dcd/",
+      "date": "2026-01-10"
+    },
+    {
+      "title": "日本提醒：網路攝影機設定錯誤，畫面可能外流或被拿去攻擊別人",
+      "severity": "medium",
+      "event_type": "弱點提醒",
+      "summary": "日本的資安通報機構JPCERT/CC在1月7日的週報中，轉達日本總務省給網路攝影機管理者的提醒：要檢查安全設定，因為設定錯誤可能讓影像外流，或讓攝影機被用來攻擊別人。這是日本機關的提醒，沒有點名廠牌。",
+      "viewpoint": "店裡的監視器多半是水電或弱電廠商裝的，裝好就沒有人再看過設定。我們建議用手機關掉Wi-Fi，輸入當初廠商給的網址試試：連得到登入畫面，就表示外面的人也連得到，只剩密碼擋著。請廠商改成只能透過官方App或VPN看，換掉出廠密碼，並更新韌體。",
+      "source": "JPCERT/CC",
+      "url": "https://www.jpcert.or.jp/wr/2026/wr260107.html",
+      "date": "2026-01-07"
+    },
+    {
+      "title": "先騙光現金，再帶去二手車行辦房屋抵押貸款",
+      "severity": "medium",
+      "event_type": "詐騙",
+      "summary": "刑事局在1月7日說明，詐騙集團先用假檢警或假投資騙走被害人的錢，錢不夠了，再騙他們向一家二手車行申辦房產抵押貸款。車行在LINE上標榜「沒有辦不下來的貸款」，收取10%到15%的服務費。共34人到案，47人受害，金額超過2億元。搜索是2025年4月到8月的事。",
+      "viewpoint": "有人叫你借錢去投資，或借錢交給「檢警」，就是詐騙。我們建議看到三個訊號就停：保證一定過件、要先付手續費、要求用房子抵押給不認識的個人。簽任何借款文件前，帶回家給家人或會計師看過一天。真的有困難，先問往來銀行能不能展延。",
+      "source": "內政部警政署刑事警察局",
+      "url": "https://www.cib.npa.gov.tw/ch/app/news/view?module=news&id=1885&serno=dc28c8a7-4ab8-46c7-9b93-21323ad82631",
+      "date": "2026-01-07"
     }
   ],
   "vulnerabilities": [
     {
-      "cve_id": "CVE-2026-20805",
-      "title": "Windows Desktop Window Manager 資訊揭露漏洞（已被利用）",
-      "severity": "medium",
-      "cvss": 5.5,
-      "description": "Windows DWM 存在資訊揭露漏洞，可被未授權攻擊者利用以暴露敏感資訊。已被積極利用，用於繞過 ASLR 保護。",
-      "affected_products": ["Windows"],
-      "patch_available": true
+      "cve_id": "CVE-2025-37164",
+      "title": "伺服器管理軟體HPE OneView不用登入就能被執行程式，已遭利用，請更新到11.40或更新的版本",
+      "cvss": 10.0,
+      "severity": "critical",
+      "vendor": "HPE",
+      "product": "OneView 11.00之前的版本",
+      "description": "CISA在1月7日列入已遭利用漏洞清單。這個漏洞在11.00修好，9月又有新的漏洞公布，所以列11.40。多半是有機房的公司或代管廠商在用。"
     },
     {
-      "cve_id": "CVE-2026-20952",
-      "title": "Microsoft Office 遠端程式碼執行漏洞",
-      "severity": "critical",
-      "cvss": 8.4,
-      "description": "Microsoft Office 存在 use-after-free 漏洞，允許未經驗證的攻擊者透過惡意郵件執行任意程式碼。預覽窗格可作為攻擊向量。",
-      "affected_products": ["Microsoft Office"],
-      "patch_available": true
-    },
-    {
-      "cve_id": "CVE-2026-20944",
-      "title": "Microsoft Word 遠端程式碼執行漏洞",
-      "severity": "critical",
-      "cvss": 8.4,
-      "description": "Microsoft Word 存在越界讀取漏洞，可導致遠端程式碼執行。預覽窗格可作為攻擊向量。",
-      "affected_products": ["Microsoft Word"],
-      "patch_available": true
-    },
-    {
-      "cve_id": "CVE-2026-20854",
-      "title": "Windows LSASS Use-After-Free 漏洞",
-      "severity": "critical",
+      "cve_id": "CVE-2009-0556",
+      "title": "很舊的PowerPoint打開惡意檔案就會中招，2009年的漏洞又被列入清單，請換掉Office 2000到2003",
       "cvss": 8.8,
-      "description": "Windows LSASS 存在 use-after-free 漏洞，可透過網路利用。LSASS 負責處理驗證請求，此漏洞可用於憑證竊取和橫向移動。",
-      "affected_products": ["Windows"],
-      "patch_available": true
-    },
-    {
-      "cve_id": "CVE-2026-21265",
-      "title": "Windows Secure Boot 安全功能繞過漏洞",
-      "severity": "medium",
-      "cvss": 6.4,
-      "description": "Windows Secure Boot 存在安全功能繞過漏洞，允許經過驗證的本機攻擊者以高權限繞過安全功能。已公開揭露。",
-      "affected_products": ["Windows"],
-      "patch_available": true
+      "severity": "high",
+      "vendor": "Microsoft",
+      "product": "PowerPoint 2000、2002、2003，Office 2004 for Mac",
+      "description": "漏洞紀錄沒有列出修正版。老電腦為了開舊檔案還留著這些版本的，不要再用它開別人寄來的檔案。"
     }
   ],
   "threat_trends": {
-    "summary": "本週威脅等級升高。微軟發布重大安全更新，中國對台灣網路攻擊持續升級，勒索軟體集團活動頻繁。醫療產業和科技供應鏈成為主要攻擊目標。",
-    "key_trends": [
-      "中國 APT 組織持續鎖定台灣關鍵基礎設施",
-      "勒索軟體攻擊瞄準醫療和科技供應鏈",
-      "Office 系列漏洞可透過預覽窗格觸發",
-      "Salt Typhoon 擴大對美國政府的滲透"
+    "summary": "本週兩個例子都是「為了方便」：廠商自己裝的遙控軟體，和沒改設定的攝影機。方便的入口沒有人管，就會變成別人的入口。",
+    "active_actors": [],
+    "attack_techniques": [
+      "利用廠商留下的遠端遙控軟體",
+      "連到設定錯誤的網路攝影機",
+      "先騙光現金，再誘騙被害人抵押房產貸款"
     ]
   },
   "action_items": [
     {
       "priority": "high",
-      "action": "立即套用微軟 2026 年 1 月 Patch Tuesday 更新，優先處理 CVE-2026-20805"
-    },
-    {
-      "priority": "high",
-      "action": "檢視 Microsoft Office 預覽窗格設定，考慮在高風險環境中停用"
-    },
-    {
-      "priority": "high",
-      "action": "醫療機構加強防範 CrazyHunter 勒索軟體，強化端點防護"
+      "action": "查每台電腦和主機有沒有不認得的遠端遙控軟體，沒有人認得的先問過廠商再移除。"
     },
     {
       "priority": "medium",
-      "action": "審查郵件系統安全設定，防範 APT 組織滲透"
-    }
-  ],
-  "terms": [],
-  "references": [
-    {
-      "title": "Microsoft January 2026 Patch Tuesday - BleepingComputer",
-      "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-january-2026-patch-tuesday-fixes-3-zero-days-114-flaws/"
+      "action": "用手機的行動網路測試監視器連不連得到，連得到就請廠商改設定並換密碼。"
     },
     {
-      "title": "Global Cybersecurity Outlook 2026 - WEF",
-      "url": "https://reports.weforum.org/docs/WEF_Global_Cybersecurity_Outlook_2026.pdf"
+      "priority": "medium",
+      "action": "打開防毒、信箱和網站後台的警示通知，寄給兩個人。"
+    },
+    {
+      "priority": "medium",
+      "action": "換掉還在用的Office 2003和更早的版本。"
     }
+  ],
+  "terms": [
+    {
+      "term": "已遭利用漏洞清單（KEV）",
+      "definition": "美國CISA公布、確認已有人利用的漏洞清單",
+      "url": "https://glossary.astroicers.link/glossary/kev"
+    },
+    {
+      "term": "供應鏈攻擊（Supply Chain Attack）",
+      "definition": "先入侵供應商，再藉此取得客戶的資料或系統",
+      "url": "https://glossary.astroicers.link/glossary/supply_chain_attack"
+    },
+    {
+      "term": "虛擬私人網路（VPN）",
+      "definition": "讓人從外面安全連回公司網路的加密通道",
+      "url": "https://glossary.astroicers.link/glossary/vpn"
+    }
+  ],
+  "references": [
+    {
+      "title": "資安週報第27期，國家資通安全研究院，115年1月15日",
+      "url": "https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/c895aea9-a49f-4186-b517-d9af8d325dcd/"
+    },
+    {
+      "title": "Weekly Report 2026年1月7日，JPCERT/CC",
+      "url": "https://www.jpcert.or.jp/wr/2026/wr260107.html"
+    },
+    {
+      "title": "二手車行涉及貸款詐騙的案件，內政部警政署刑事警察局，115年1月7日",
+      "url": "https://www.cib.npa.gov.tw/ch/app/news/view?module=news&id=1885&serno=dc28c8a7-4ab8-46c7-9b93-21323ad82631"
+    },
+    {
+      "title": "CVE-2025-37164 漏洞紀錄，NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-37164"
+    },
+    {
+      "title": "CVE-2026-76718 漏洞紀錄，NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-76718"
+    },
+    {
+      "title": "CVE-2009-0556 漏洞紀錄，NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2009-0556"
+    }
+  ],
+  "source_notes": [
+    "刑事警察局的資料，依該局的政府網站資料開放宣告使用。資安院的資料為引用，文件名和網址列在上面。JPCERT/CC的資料為引用，文件名和網址列在上面。本刊的內容和建議是坤安科技寫的，不代表引用的公司或機關的立場。",
+    "漏洞編號和說明整理自CVE清單和美國國家漏洞資料庫（NVD）。This product uses data from the NVD API but is not endorsed or certified by the NVD.",
+    "CVE is a trademark of The MITRE Corporation. Copyright © 1999-2026, The MITRE Corporation. CVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy."
   ]
 }

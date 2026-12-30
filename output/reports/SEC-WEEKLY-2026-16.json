@@ -5,211 +5,216 @@
     "start": "2026-04-13",
     "end": "2026-04-19"
   },
-  "publish_date": "2026-04-19",
+  "publish_date": "2026-04-20",
+  "intro": "本週資安署說明中小企業的基本資安指引，附一張自我檢查表。Adobe的PDF軟體有漏洞已遭利用，打開惡意PDF就可能中招。中小企業先做兩件事：每台電腦更新Adobe Acrobat或Reader；下載自我檢查表，花半小時填一次。（本期在2026年12月30日重寫，改用機關的公告和漏洞紀錄。文中的版本號只代表修好那個漏洞的版本，有些現在已經不夠新，請直接裝原廠最新的版本。）",
   "summary": {
-    "total_events": 10,
+    "total_events": 4,
     "total_vulnerabilities": 6,
-    "threat_level": "critical"
+    "threat_level": "high"
   },
   "events": [
     {
-      "title": "Microsoft 4 月 Patch Tuesday：修補 163 個 CVE，含 SharePoint 零時差 CVE-2026-32201",
-      "severity": "critical",
-      "event_type": "patch",
-      "summary": "Microsoft 於 4 月 14-15 日發布史上最大規模之一的 Patch Tuesday，修補 163 個漏洞（含 2 個零時差），其中 SharePoint Server 零時差 CVE-2026-32201 已遭積極利用，CISA 要求聯邦機構於 4 月 28 日前完成修補。Windows IKE Service Extensions RCE CVE-2026-33824（CVSS 9.8）為本次最高危漏洞。",
-      "source": "BleepingComputer",
-      "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-april-2026-patch-tuesday-fixes-167-flaws-2-zero-days/",
-      "date": "2026-04-14"
+      "title": "資安署的中小企業基本指引，三大面向、16項檢查",
+      "severity": "medium",
+      "event_type": "政策資源",
+      "summary": "資安署在3月27日公布中小企業基本資安防護指引，4月16日再發新聞稿說明。指引分成帳號、設備和資料、人員三個面向，附16項自我檢查。重點包括：密碼15個字以上、打開多因素驗證、每人一個帳號、離職當天停用、自動更新、3-2-1備份、改掉新設備的出廠密碼，以及準備應變計畫。",
+      "viewpoint": "檢查表最怕全部打勾，因為那通常是沒有認真看。我們建議由老闆和實際操作的人一起填，每一項都要能說出證據，例如「備份有做」就打開昨天的紀錄。答不出來的先圈起來，挑三項這個月做完，下個月再挑三項，不用一次做完。",
+      "source": "數位發展部資通安全署",
+      "url": "https://moda.gov.tw/ACS/press/news/press/19496",
+      "date": "2026-04-16"
     },
     {
-      "title": "Itron 公用事業平台遭 Snow 惡意程式家族感染（Snowbelt/Snowglaze/Snowbasin）",
-      "severity": "critical",
-      "event_type": "apt",
-      "summary": "全球公用事業與智慧城市平台商 Itron 於 4 月 13 日發現遭未授權存取，攻擊者植入 Snow 惡意程式家族（Snowbelt、Snowglaze、Snowbasin）建立持久化存取，影響全球多個城市的公用事業管理系統。",
-      "source": "SharkStriker",
-      "url": "https://sharkstriker.com/blog/april-2026-data-breaches/",
+      "title": "打開PDF就可能中招，Adobe Acrobat和Reader請更新",
+      "severity": "high",
+      "event_type": "漏洞利用",
+      "summary": "JPCERT/CC在4月13日提醒，Adobe Acrobat和Reader有漏洞已經有人利用，打開特製的PDF就可能被執行程式。現在請更新到26.003.22210以上，Acrobat 2024版更新到24.001.30529以上，因為4月的修正版之後又有新的漏洞。JPCERT/CC說，當時在日本沒有確認到受害。",
+      "viewpoint": "會計和業務每天打開幾十個PDF，不可能每個都懷疑，所以要靠更新。我們建議先更新這兩個部門的電腦，在軟體的「說明」裡按「檢查更新」。只需要看、不需要編輯的人，用瀏覽器開PDF就好，少裝一個軟體，就少一個要更新的東西。",
+      "source": "JPCERT/CC",
+      "url": "https://www.jpcert.or.jp/at/2026/at260009.html",
       "date": "2026-04-13"
     },
     {
-      "title": "Vercel 透過 Context.ai 第三方工具供應鏈攻擊：API 金鑰、原始碼外洩",
-      "severity": "critical",
-      "event_type": "supply_chain",
-      "summary": "前端部署平台 Vercel 於 4 月 19 日確認遭供應鏈攻擊，攻擊者透過入侵第三方工具 Context.ai 的帳號取得 Vercel 系統存取，竊取存取金鑰、原始碼、API 金鑰、內部部署憑證及資料庫資料。",
-      "source": "SharkStriker",
-      "url": "https://sharkstriker.com/blog/april-2026-data-breaches/",
+      "title": "資安院：回信說附件打不開，對方就傳來惡意程式的下載連結",
+      "severity": "high",
+      "event_type": "釣魚攻擊",
+      "summary": "資安院第41期資安週報（涵蓋4月13日到19日）舉出一個例子：有人寄信請承辦人確認業務資料，附件打不開；承辦人回信告知後，對方改傳雲端下載連結，承辦人下載並執行，電腦就中了惡意程式。資安院建議不要只憑信件內容就下載，要限制檔案來源，並打電話確認。",
+      "viewpoint": "一般的防範教大家「不要點陌生信」，但這次是自己先回信的，會回你信的人感覺就是真的。我們建議加一條規則：附件打不開時，不要請對方重傳，先打電話。可以請大家把這類信轉給一位固定的同事，由他打原本留存的電話確認，確認前不要打開。",
+      "source": "國家資通安全研究院",
+      "url": "https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/991f354a-ee9b-436f-a464-f08b3c5bb914/",
       "date": "2026-04-19"
     },
     {
-      "title": "Autovista 勒索軟體攻擊：歐洲及澳洲汽車資料服務癱瘓",
-      "severity": "high",
-      "event_type": "ransomware",
-      "summary": "汽車資料服務商 Autovista 遭勒索軟體攻擊，癱瘓 Eurotax、Schwacke、Glass's、Rødboka 等在歐洲及澳洲的資料驅動應用服務，影響汽車評估與保險業務。",
-      "source": "SharkStriker",
-      "url": "https://sharkstriker.com/blog/april-2026-data-breaches/",
-      "date": "2026-04-15"
-    },
-    {
-      "title": "Spring Lake Park 學區遭勒索軟體攻擊：全校停課",
-      "severity": "high",
-      "event_type": "ransomware",
-      "summary": "明尼蘇達州 Spring Lake Park 學區於 4 月 13 日遭勒索軟體攻擊，被迫關閉所有學校停課，啟動事件應變程序，為本週最受關注的美國教育機構攻擊事件。",
-      "source": "SharkStriker",
-      "url": "https://sharkstriker.com/blog/april-2026-data-breaches/",
-      "date": "2026-04-13"
-    },
-    {
-      "title": "CISA 4 月 20 日新增 8 個 KEV：Cisco SD-WAN、PaperCut、JetBrains TeamCity",
-      "severity": "high",
-      "event_type": "vulnerability",
-      "summary": "CISA 於 4 月 20 日一次性新增 8 個漏洞至 KEV，包含 3 個 Cisco Catalyst SD-WAN Manager 漏洞（須於 4/23 前修補）、PaperCut CVE-2023-27351（與 Cl0p/LockBit 勒索軟體相關）、JetBrains TeamCity CVE-2024-27199，以及 Kentico、Quest KACE、Zimbra 漏洞（須於 5/4 前修補）。",
-      "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/04/cisa-adds-8-exploited-flaws-to-kev-sets.html",
-      "date": "2026-04-20"
-    },
-    {
-      "title": "Cisco Catalyst SD-WAN Manager 第三個漏洞 CVE-2026-20133 確認遭利用",
-      "severity": "high",
-      "event_type": "vulnerability",
-      "summary": "CISA 額外確認 Cisco Catalyst SD-WAN Manager 第三個積極利用漏洞 CVE-2026-20133（敏感資訊洩漏），三個 SD-WAN 漏洞（20122/20128/20133）聯邦修補截止日均為 4 月 23 日。",
-      "source": "Help Net Security",
-      "url": "https://www.helpnetsecurity.com/2026/04/21/cisa-flags-another-cisco-catalyst-sd-wan-manager-bug-as-exploited-cve-2026-20133/",
-      "date": "2026-04-21"
-    },
-    {
-      "title": "BePrime 資安公司自身遭入侵：1858 台網路設備被控，監控鏡頭遭存取",
-      "severity": "high",
-      "event_type": "data_breach",
-      "summary": "4 月 20 日攻擊者入侵缺乏 MFA 保護的 BePrime 管理員帳號，透過 API 金鑰取得控制 1858 台網路設備及 2600+ 台連網設備，外洩 12.6GB 資料（含明文憑證、交易紀錄、資安稽核報告）並取得即時監控鏡頭存取權。",
-      "source": "SharkStriker",
-      "url": "https://sharkstriker.com/blog/april-2026-data-breaches/",
-      "date": "2026-04-20"
-    },
-    {
-      "title": "公用事業網路攻擊威脅升溫：Itron 事件顯示智慧城市基礎設施高風險",
-      "severity": "high",
-      "event_type": "threat_intelligence",
-      "summary": "Itron 遭攻擊顯示智慧城市與公用事業管理系統（電網、水務、智慧電表）成為高價值攻擊目標。Snow 惡意程式家族的多變體設計（Snowbelt/Snowglaze/Snowbasin）顯示攻擊者針對 OT/ICS 環境部署客製化持久化工具。",
-      "source": "SharkStriker",
-      "url": "https://sharkstriker.com/blog/april-2026-data-breaches/",
-      "date": "2026-04-14"
-    },
-    {
-      "title": "資安公司自身成為攻擊目標：BePrime 事件警示業界",
+      "title": "新竹物流部分系統遭攻擊，寄件的店家先留意假通知",
       "severity": "medium",
-      "event_type": "threat_intelligence",
-      "summary": "BePrime 事件凸顯資安公司自身成為高價值攻擊目標——攻擊者透過入侵資安廠商可一次性取得大量客戶網路設備管理權限，為典型的「掌鑰者攻擊」手法。",
-      "source": "CyberPrivacyLab",
-      "url": "https://cyberprivacylab.com/recent-data-breaches-2026/",
-      "date": "2026-04-20"
+      "event_type": "入侵事件",
+      "summary": "資安院第41期資安週報整理的公司公告中，新竹物流在4月18日說，有一部分系統遭駭客攻擊，已啟動防禦和復原，對營運沒有重大影響。力致在4月13日也公告遭攻擊。整理的內容沒有寫新竹物流的配送有沒有受影響，也沒有提到客戶資料。",
+      "viewpoint": "很多小店用同一家物流出貨，它一出事，店家也要跟著準備。目前沒有資料說客戶資料外流，但詐騙常常跟著新聞走。我們建議出貨量大的店家先找好第二家物流，並在客服回覆裡加一句：包裹問題請用官網的查詢頁輸入單號，我們不會傳連結要你補運費。",
+      "source": "國家資通安全研究院",
+      "url": "https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/991f354a-ee9b-436f-a464-f08b3c5bb914/",
+      "date": "2026-04-18"
     }
   ],
   "vulnerabilities": [
     {
-      "cve_id": "CVE-2026-33824",
-      "title": "Windows IKE Service Extensions RCE（CVSS 9.8）",
+      "cve_id": "CVE-2026-21643",
+      "title": "管理公司電腦的FortiClient EMS可被外人執行指令，已遭利用，請向原廠確認比7.4.7更新的版本",
       "cvss": 9.8,
       "severity": "critical",
+      "vendor": "Fortinet",
+      "product": "FortiClient EMS 7.4.4",
+      "description": "CISA在4月13日列入已遭利用漏洞清單。7.4.5和7.4.6又有另一個已遭利用的漏洞，所以不能只更新到那兩版。"
+    },
+    {
+      "cve_id": "CVE-2023-21529",
+      "title": "自己架的Exchange可讓有帳號的人執行程式，已有勒索軟體使用，請安裝最新更新並套用緩解措施",
+      "cvss": 8.8,
+      "severity": "high",
       "vendor": "Microsoft",
-      "product": "Windows IKE Service Extensions",
-      "description": "4 月 Patch Tuesday 最高危漏洞，未驗證攻擊者可透過 IKEv2 特製封包執行任意程式碼。"
+      "product": "Exchange Server 2013、2016、2019",
+      "description": "2023年的漏洞，CISA在4月13日列入清單。12月又有CVE-2026-145693遭利用，漏洞紀錄還沒有列出修正版，2016和2019版也查不到足夠新的修正。建議規劃搬離自己架的郵件伺服器。"
+    },
+    {
+      "cve_id": "CVE-2026-34197",
+      "title": "訊息傳遞系統ActiveMQ可讓登入的人執行程式，已遭利用，請更新到5.19.12、6.3.3、6.4.0或更新的版本",
+      "cvss": 8.8,
+      "severity": "high",
+      "vendor": "Apache",
+      "product": "ActiveMQ Classic",
+      "description": "這個漏洞在5.19.4和6.2.3修好，11月又公布新的漏洞。多半藏在客製系統裡，請開發廠商確認，並換掉出廠密碼。"
+    },
+    {
+      "cve_id": "CVE-2026-34621",
+      "title": "Adobe Acrobat和Reader打開惡意PDF就可能中招，已遭利用，請更新到26.003.22210或更新的版本",
+      "cvss": 8.6,
+      "severity": "high",
+      "vendor": "Adobe",
+      "product": "Acrobat DC、Reader DC、Acrobat 2024",
+      "description": "4月的修正版之後，12月又公布新的漏洞，所以列現在的版本。Acrobat 2024請更新到24.001.30529。"
+    },
+    {
+      "cve_id": "CVE-2025-60710",
+      "title": "Windows 11可讓已進入電腦的人取得更高權限，已有勒索軟體使用，請安裝最新的Windows更新",
+      "cvss": 7.8,
+      "severity": "high",
+      "vendor": "Microsoft",
+      "product": "Windows 11 24H2、25H2，Windows Server 2025",
+      "description": "2025年底的漏洞，CISA在4月13日列入清單，請裝到最新一個月。"
     },
     {
       "cve_id": "CVE-2026-32201",
-      "title": "Microsoft SharePoint Server 零時差偽造漏洞",
+      "title": "自己架的SharePoint可讓外人冒充別人，已遭利用，請安裝最新的安全性更新",
       "cvss": 6.5,
       "severity": "medium",
       "vendor": "Microsoft",
-      "product": "SharePoint Server 2016/2019/Subscription Edition",
-      "description": "已遭積極利用的零時差漏洞，CISA KEV 聯邦修補截止日 4 月 28 日。"
-    },
-    {
-      "cve_id": "CVE-2026-20122",
-      "title": "Cisco Catalyst SD-WAN Manager 特權 API 濫用",
-      "cvss": 8.5,
-      "severity": "high",
-      "vendor": "Cisco",
-      "product": "Catalyst SD-WAN Manager",
-      "description": "不當使用特權 API，CISA KEV 聯邦修補截止日 4 月 23 日。"
-    },
-    {
-      "cve_id": "CVE-2026-20128",
-      "title": "Cisco Catalyst SD-WAN Manager 密碼可還原儲存",
-      "cvss": 7.5,
-      "severity": "high",
-      "vendor": "Cisco",
-      "product": "Catalyst SD-WAN Manager",
-      "description": "密碼以可還原格式儲存，CISA KEV 聯邦修補截止日 4 月 23 日。"
-    },
-    {
-      "cve_id": "CVE-2026-20133",
-      "title": "Cisco Catalyst SD-WAN Manager 敏感資訊洩漏",
-      "cvss": 7.5,
-      "severity": "high",
-      "vendor": "Cisco",
-      "product": "Catalyst SD-WAN Manager",
-      "description": "向未授權行為者暴露敏感資訊，CISA KEV 聯邦修補截止日 4 月 23 日。"
-    },
-    {
-      "cve_id": "CVE-2023-27351",
-      "title": "PaperCut NG/MF 不當驗證（與 Cl0p/LockBit 相關）",
-      "cvss": 8.2,
-      "severity": "high",
-      "vendor": "PaperCut",
-      "product": "PaperCut NG/MF",
-      "description": "透過 SecurityRequestFilter 類別繞過驗證，已確認與 Cl0p 和 LockBit 勒索軟體投遞相關，CISA KEV 截止日 5 月 4 日。"
+      "product": "SharePoint Server 2016、2019、訂閱版",
+      "description": "4月的更新修好這個漏洞，之後又有多個漏洞遭利用。2016和2019版在7月14日停止支援，請換掉。"
     }
   ],
   "threat_trends": {
-    "summary": "本週以 Microsoft 史上最大規模 Patch Tuesday（163 個 CVE）為核心事件，企業修補壓力達到年度高峰。Vercel 透過第三方工具遭供應鏈攻擊，以及 BePrime 資安公司自身被入侵控制大量客戶設備，顯示供應鏈與信任鏈攻擊持續演進。Itron 公用事業平台受 Snow 惡意程式家族攻擊，顯示 OT/ICS 智慧城市基礎設施面臨日益嚴峻威脅。",
-    "top_attack_vectors": ["零時差漏洞利用", "第三方工具供應鏈入侵", "OT/ICS 惡意程式植入", "缺乏 MFA 的管理介面"],
-    "active_threat_actors": ["Snow 惡意程式部署者", "Vercel 攻擊者", "Lace Tempest（PaperCut 相關）"],
-    "targeted_sectors": ["公用事業與智慧城市", "軟體開發平台", "汽車資料服務", "教育機構"]
+    "summary": "本週有兩個例子從日常的動作開始：打開PDF、回一封信。資安署的檢查表把這些動作變成可以打勾的項目，適合從這裡開始。",
+    "active_actors": [],
+    "attack_techniques": [
+      "寄出特製的PDF檔",
+      "先用打不開的附件引人回信，再傳惡意連結",
+      "利用公司自己架的舊系統"
+    ]
   },
   "action_items": [
     {
       "priority": "high",
-      "action": "立即部署 Microsoft 4 月 Patch Tuesday 更新，優先處理 CVE-2026-33824（CVSS 9.8）與 SharePoint 零時差"
+      "action": "更新每台電腦的Adobe Acrobat和Reader，先做會計和業務。"
     },
     {
       "priority": "high",
-      "action": "Cisco Catalyst SD-WAN Manager 須於 4 月 23 日前完成三個 KEV 漏洞修補"
+      "action": "自己架Exchange或SharePoint：安裝最新更新，並排定換掉的時間。"
     },
     {
       "priority": "high",
-      "action": "稽核所有第三方整合工具（如 Context.ai 類型服務）的存取權限，限制最小化授權"
-    },
-    {
-      "priority": "high",
-      "action": "所有管理介面強制啟用 MFA，BePrime 事件顯示缺乏 MFA 可導致大規模設備被控"
+      "action": "用FortiClient EMS的，請維護廠商向原廠確認修正版，管理頁面不要對外開放。"
     },
     {
       "priority": "medium",
-      "action": "PaperCut 環境更新修補 CVE-2023-27351，防範 Cl0p/LockBit 勒索軟體利用"
+      "action": "下載資安署的中小企業指引，填一次自我檢查表，這個月先改三項。"
     },
     {
       "priority": "medium",
-      "action": "OT/ICS 與公用事業環境加強網路分隔與異常流量監控，防範 Snow 惡意程式家族入侵"
+      "action": "告訴員工：附件打不開就打電話，不要請對方重傳。"
     }
   ],
   "terms": [
-    "zero_day",
-    "supply_chain_attack",
-    "ransomware",
-    "cve",
-    "kev",
-    "rce",
-    "apt"
+    {
+      "term": "已遭利用漏洞清單（KEV）",
+      "definition": "美國CISA公布、確認已有人利用的漏洞清單",
+      "url": "https://glossary.astroicers.link/glossary/kev"
+    },
+    {
+      "term": "網路釣魚（Phishing）",
+      "definition": "用假的信件、訊息或網站，騙人交出帳號、密碼或金錢",
+      "url": "https://glossary.astroicers.link/glossary/phishing"
+    },
+    {
+      "term": "備份（Backup）",
+      "definition": "把資料另外存一份，原本的壞掉或被加密時可以救回來",
+      "url": "https://glossary.astroicers.link/glossary/backup"
+    }
   ],
   "references": [
-    {"title": "Microsoft April Patch Tuesday BleepingComputer", "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-april-2026-patch-tuesday-fixes-167-flaws-2-zero-days/"},
-    {"title": "SharePoint Zero-Day THN", "url": "https://thehackernews.com/2026/04/microsoft-issues-patches-for-sharepoint.html"},
-    {"title": "CISA 8 KEV April 2026 THN", "url": "https://thehackernews.com/2026/04/cisa-adds-8-exploited-flaws-to-kev-sets.html"},
-    {"title": "Cisco SD-WAN CVE-2026-20133 HelpNet", "url": "https://www.helpnetsecurity.com/2026/04/21/cisa-flags-another-cisco-catalyst-sd-wan-manager-bug-as-exploited-cve-2026-20133/"},
-    {"title": "April 2026 Data Breaches SharkStriker", "url": "https://sharkstriker.com/blog/april-2026-data-breaches/"},
-    {"title": "CISA KEV Catalog", "url": "https://www.cisa.gov/news-events/alerts/2026/04/20/cisa-adds-eight-known-exploited-vulnerabilities-catalog"},
-    {"title": "Tenable April Patch Tuesday", "url": "https://www.tenable.com/blog/microsofts-april-2026-patch-tuesday-addresses-163-cves-cve-2026-32201"},
-    {"title": "CrowdStrike April Patch Analysis", "url": "https://www.crowdstrike.com/en-us/blog/patch-tuesday-analysis-april-2026/"},
-    {"title": "PKWARE 2026 Breaches", "url": "https://www.pkware.com/blog/2026-data-breaches"},
-    {"title": "CyberPrivacyLab Breaches", "url": "https://cyberprivacylab.com/recent-data-breaches-2026/"}
+    {
+      "title": "發布中小企業基本資安防護指引，數位發展部資通安全署，115年4月16日",
+      "url": "https://moda.gov.tw/ACS/press/news/press/19496"
+    },
+    {
+      "title": "Adobe Acrobat和Reader的漏洞警示，JPCERT/CC",
+      "url": "https://www.jpcert.or.jp/at/2026/at260009.html"
+    },
+    {
+      "title": "微軟2026年4月安全性更新警示，JPCERT/CC",
+      "url": "https://www.jpcert.or.jp/at/2026/at260010.html"
+    },
+    {
+      "title": "資安週報第41期，國家資通安全研究院，115年4月23日",
+      "url": "https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/991f354a-ee9b-436f-a464-f08b3c5bb914/"
+    },
+    {
+      "title": "CVE-2026-21643 漏洞紀錄，NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-21643"
+    },
+    {
+      "title": "CVE-2026-35616 漏洞紀錄，NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-35616"
+    },
+    {
+      "title": "CVE-2023-21529 漏洞紀錄，NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-21529"
+    },
+    {
+      "title": "CVE-2026-145693 漏洞紀錄，NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145693"
+    },
+    {
+      "title": "CVE-2026-34197 漏洞紀錄，NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-34197"
+    },
+    {
+      "title": "CVE-2026-34621 漏洞紀錄，NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-34621"
+    },
+    {
+      "title": "CVE-2025-60710 漏洞紀錄，NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-60710"
+    },
+    {
+      "title": "CVE-2026-32201 漏洞紀錄，NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-32201"
+    },
+    {
+      "title": "CVE-2026-65660 漏洞紀錄，NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-65660"
+    }
+  ],
+  "source_notes": [
+    "數位發展部、資安署和數位產業署的資料，依數位發展部的政府網站資料開放宣告使用。資安院的資料為引用，文件名和網址列在上面。JPCERT/CC的資料為引用，文件名和網址列在上面。本刊的內容和建議是坤安科技寫的，不代表引用的公司或機關的立場。",
+    "漏洞編號和說明整理自CVE清單和美國國家漏洞資料庫（NVD）。This product uses data from the NVD API but is not endorsed or certified by the NVD.",
+    "CVE is a trademark of The MITRE Corporation. Copyright © 1999-2026, The MITRE Corporation. CVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy."
   ]
 }
