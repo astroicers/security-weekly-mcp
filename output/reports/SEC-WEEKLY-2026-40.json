@@ -6,7 +6,7 @@
     "end": "2026-10-04"
   },
   "publish_date": "2026-10-05",
-  "intro": "本週神腦、鈊象和安心食品都公告資安事件，鈊象一週後確認玩家個資外洩。刑事局提醒，假的停車費信件一封只要120元，卻有人被刷走約15萬元。中小企業先做兩件事：iPhone和Mac更新到最新版；提醒員工不要從信件連結繳任何費用。（本期在2026年12月30日重寫，改用公司、機關的公告和漏洞紀錄。文中的版本號只代表修好那個漏洞的版本，有些現在已經不夠新，請直接裝原廠最新的版本。）",
+  "intro": "本週神腦、鈊象和安心食品都公告資安事件，鈊象一週後確認玩家個資外洩。刑事局提醒，假的停車費信件一封只要120元，卻有人被刷走約15萬元。中小企業先做兩件事：iPhone和Mac更新到最新版；提醒員工不要從信件連結繳任何費用。（本期在2026年12月30日重寫，改用機關的公告和漏洞紀錄。文中的版本號只代表修好那個漏洞的版本，有些現在已經不夠新，請直接裝原廠最新的版本。）",
   "summary": {
     "total_events": 5,
     "total_vulnerabilities": 6,
@@ -17,30 +17,30 @@
       "title": "神腦的伺服器遭自動化攻擊，部分訂單資料被取走",
       "severity": "high",
       "event_type": "資料外洩",
-      "summary": "神腦在9月29日公告，外部伺服器遭受自動化攻擊，部分訂單資訊被擷取。公司已採取防護措施，請第三方資安廠商協助，表示會依法通報主管機關，並透過官網和App提醒防詐騙，評估對營運和服務沒有重大影響。公告沒有寫有多少筆、包含哪些欄位。",
+      "summary": "資安院第65期資安週報整理的公司公告中，神腦在9月29日說，外部伺服器遭自動化攻擊，部分訂單資料被取走。整理的內容沒有寫有多少筆、包含哪些欄位，也沒有寫伺服器由誰管理。",
       "viewpoint": "訂單資料對詐騙集團特別有用，因為知道你買了什麼、什麼時候買，假客服聽起來就很真。我們建議有網路訂單的公司，把出貨超過一定時間的訂單移出對外的伺服器，網站上只留客人查得到的那幾個月。客服也要先準備好一段話：我們不會用電話要求你操作ATM或給驗證碼。",
-      "source": "公開資訊觀測站重大訊息（代號2450）",
-      "url": "https://mops.twse.com.tw/mops/#/web/t05st01",
+      "source": "國家資通安全研究院",
+      "url": "https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/ec65ba6a-4da8-4074-8293-5d1df1a516e8/",
       "date": "2026-09-29"
     },
     {
-      "title": "鈊象遭入侵，一週後確認部分玩家的姓名、電話和信箱外洩",
+      "title": "鈊象遭入侵，一週後說部分玩家的姓名、電話和信箱外洩",
       "severity": "high",
       "event_type": "資料外洩",
-      "summary": "鈊象在9月29日公告，發現不明IP侵入公司的營運資訊設備，當時沒有提到資料外洩。10月7日補充公告，確認遊戲營運資料外洩，包含部分遊戲玩家的姓名、電話和電子郵件。公司評估對營運沒有重大影響。兩則公告都沒有寫影響人數和遊戲名稱。",
-      "viewpoint": "第一則公告沒提外洩，不代表沒有外洩，往往是還沒查完。我們建議公司對外說明時分開寫三件事：已經確認的、還在查的、什麼時候會再說明，這比只寫「沒有重大影響」更能讓客人放心。收到通知的人，把重複使用的密碼換掉，並小心指名道姓的電話和信件。",
-      "source": "公開資訊觀測站重大訊息（代號3293）",
-      "url": "https://mops.twse.com.tw/mops/#/web/t05st01",
+      "summary": "資安院第65期資安週報整理的公司公告中，鈊象在9月29日說有人侵入公司的營運設備。第66期又整理了10月7日的補充：部分遊戲玩家的姓名、電話和信箱在這次入侵中外洩。整理的內容沒有寫影響人數和遊戲名稱。",
+      "viewpoint": "第一則公告沒提外洩，不代表沒有外洩，往往是還沒查完。我們建議公司對外說明時分開寫三件事：已經確認的、還在查的、什麼時候會再說明，這樣更能讓客人放心。收到通知的人，把重複使用的密碼換掉，並小心指名道姓的電話和信件。",
+      "source": "國家資通安全研究院",
+      "url": "https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/ec65ba6a-4da8-4074-8293-5d1df1a516e8/",
       "date": "2026-09-29"
     },
     {
-      "title": "安心食品：委外廠商的平台疑似外洩，消費者收到第三方來信",
+      "title": "安心食品：消費者收到第三方來信，對方似乎有他們的資料",
       "severity": "medium",
       "event_type": "供應鏈攻擊",
-      "summary": "安心食品在10月1日公告，有少數消費者反映，疑似第三方從委外廠商管理的平台取得資料，並用電子郵件聯絡消費者。公司已要求廠商立即修補，並說明出事的平台不是自有的MOS訂餐App。公告沒有寫廠商和平台的名稱，也沒有寫影響人數。",
+      "summary": "資安院第65期資安週報整理的公司公告中，安心食品在10月1日說，有消費者收到第三方來信，對方似乎握有他們的資料，公司已要求委外廠商修補。整理的內容沒有寫廠商和平台的名稱，也沒有寫影響人數。",
       "viewpoint": "這次是客人先發現的，公司才知道。我們認為客服是最早的警報器：同一天有兩三個客人問「這封信是你們寄的嗎」，就該當成資安事件處理，不是一般客訴。建議給客服一張簡單的表，記下時間、信件內容和客人用哪個平台下單，並指定一個人每天看。",
-      "source": "公開資訊觀測站重大訊息（代號1259）",
-      "url": "https://mops.twse.com.tw/mops/#/web/t05st01",
+      "source": "國家資通安全研究院",
+      "url": "https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/ec65ba6a-4da8-4074-8293-5d1df1a516e8/",
       "date": "2026-10-01"
     },
     {
@@ -169,8 +169,12 @@
   ],
   "references": [
     {
-      "title": "公司重大訊息：神腦（2450）、鈊象（3293）、安心（1259），公開資訊觀測站，查115年9月和10月",
-      "url": "https://mops.twse.com.tw/mops/#/web/t05st01"
+      "title": "資安週報第66期，國家資通安全研究院，115年10月15日",
+      "url": "https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/1362d86d-1307-4b66-8745-eccb28cdc579/"
+    },
+    {
+      "title": "資安週報第65期，國家資通安全研究院，115年10月8日",
+      "url": "https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/ec65ba6a-4da8-4074-8293-5d1df1a516e8/"
     },
     {
       "title": "只欠120元卻可能賠上整張信用卡，內政部警政署刑事警察局，115年10月2日",
@@ -218,7 +222,7 @@
     }
   ],
   "source_notes": [
-    "刑事警察局的資料，依該局的政府網站資料開放宣告使用。本刊的內容和建議是坤安科技寫的，不代表引用的公司或機關的立場。",
+    "資安院的資料為引用，文件名和網址列在上面。刑事警察局的資料，依該局的政府網站資料開放宣告使用。本刊的內容和建議是坤安科技寫的，不代表引用的公司或機關的立場。",
     "漏洞編號和說明整理自CVE清單和美國國家漏洞資料庫（NVD）。This product uses data from the NVD API but is not endorsed or certified by the NVD.",
     "CVE is a trademark of The MITRE Corporation. Copyright © 1999-2026, The MITRE Corporation. CVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy."
   ]

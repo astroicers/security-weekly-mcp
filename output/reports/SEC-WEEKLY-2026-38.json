@@ -6,7 +6,7 @@
     "end": "2026-09-20"
   },
   "publish_date": "2026-09-21",
-  "intro": "本週崴寶公告系統遭加密，處理費用約100萬元，工廠沒有停。刑事局提醒，有人假冒老闆用LINE要求匯款，一家基金會的員工匯出350萬元。中小企業先做兩件事：訂一條「匯款前一定打電話確認」的規則；問清楚公司的防火牆現在由誰負責更新。（本期在2026年12月30日重寫，改用公司、機關的公告和漏洞紀錄。文中的版本號只代表修好那個漏洞的版本，有些現在已經不夠新，請直接裝原廠最新的版本。）",
+  "intro": "本週崴寶公告系統遭加密，處理費用約100萬元，工廠沒有停。刑事局提醒，有人假冒老闆用LINE要求匯款，一家基金會的員工匯出350萬元。中小企業先做兩件事：訂一條「匯款前一定打電話確認」的規則；問清楚公司的防火牆現在由誰負責更新。（本期在2026年12月30日重寫，改用機關的公告和漏洞紀錄。文中的版本號只代表修好那個漏洞的版本，有些現在已經不夠新，請直接裝原廠最新的版本。）",
   "summary": {
     "total_events": 5,
     "total_vulnerabilities": 3,
@@ -17,10 +17,10 @@
       "title": "崴寶系統遭加密，處理費用約100萬元，工廠生產沒有受影響",
       "severity": "high",
       "event_type": "勒索攻擊",
-      "summary": "崴寶在9月14日上午發現駭客入侵，部分系統資料遭加密鎖定，影響公司網路、電子郵件和部分業務系統，工廠生產維持正常。公司斷網隔離，請外部團隊協助，部分系統清除後重建。網路和郵件預計當晚恢復，業務系統要兩到三天。處理費用估計約100萬元，目前沒有發現資料外洩的具體跡證。",
+      "summary": "資安院第63期資安週報整理的公司公告中，崴寶在9月14日說，早上發現系統資料遭加密，影響公司網路、電子郵件和部分業務系統，工廠沒有受影響。郵件預計當晚恢復，業務系統要兩到三天，費用估計約100萬元，目前沒有發現資料外洩的跡象。整理的內容沒有寫駭客怎麼進來。",
       "viewpoint": "這是少數把時間和費用寫清楚的公告，正好拿來估自己公司的狀況。我們建議算一次：郵件停一天、業務系統停三天，會少做多少生意，再加上請人處理的費用，就知道備份和更新值得花多少錢。工廠為什麼沒停，公告沒有寫。我們的建議是把生產設備和辦公室電腦的網路分開，一邊出事比較不會拖垮另一邊。",
-      "source": "公開資訊觀測站重大訊息（代號7744）",
-      "url": "https://mops.twse.com.tw/mops/#/web/t05st01",
+      "source": "國家資通安全研究院",
+      "url": "https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/c9fdb5cb-6518-41d6-9bb2-6c4104e30caa/",
       "date": "2026-09-14"
     },
     {
@@ -37,20 +37,20 @@
       "title": "友訊網站被人用大量帳號密碼嘗試登入",
       "severity": "medium",
       "event_type": "帳號攻擊",
-      "summary": "友訊在9月18日公告，監控時發現登入紀錄異常，外部攻擊者用大量帳號密碼嘗試登入網站。公司已清查登入紀錄、封鎖可疑連線，並會通知受影響的用戶，網站維持正常運作。公告沒有說有多少帳號被登入成功。",
+      "summary": "資安院第63期資安週報整理的公司公告中，友訊在9月18日說，有人用大量帳號密碼嘗試登入它的網站。整理的內容沒有寫有多少帳號被登入成功。同一週，萬達寵物也說有客戶收到第三方來信，對方似乎有他們的消費資料。",
       "viewpoint": "這類攻擊通常拿別的網站外洩的密碼來試，只要有人到處用同一組密碼就會中。我們建議公司先從自己的員工做起：信箱、會計系統和開店後台各用不同的密碼，並打開多因素驗證。自己有會員網站的，請廠商限制同一個來源的嘗試次數，並在短時間大量登入失敗時發出通知。",
-      "source": "公開資訊觀測站重大訊息（代號2332）",
-      "url": "https://mops.twse.com.tw/mops/#/web/t05st01",
+      "source": "國家資通安全研究院",
+      "url": "https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/c9fdb5cb-6518-41d6-9bb2-6c4104e30caa/",
       "date": "2026-09-18"
     },
     {
       "title": "長榮航空的員工姓名和公務聯絡資料被人取得",
       "severity": "medium",
       "event_type": "資料外洩",
-      "summary": "長榮航空在9月15日公告，外人從可疑的網路位址闖進公司內部系統，拿到員工的姓名和工作用的聯絡方式，已通報主管機關並告知全體員工。同一天，長榮航太也公告部分內部系統遭攻擊，尚未發現敏感個資外洩。兩則公告都沒有提到對方。",
+      "summary": "資安院第63期資安週報整理的公司公告中，長榮航空在9月15日說，外人進入公司系統，拿到員工的姓名和工作用的聯絡方式。同一天，長榮航太也公告遭攻擊，目前沒有發現資料外洩。整理的內容沒有寫影響人數，也沒有說兩件事有關。",
       "viewpoint": "員工名單看起來不嚴重，卻是假冒主管、假冒資訊人員最好用的材料。我們建議往來廠商這陣子多留意：自稱長榮員工、要求改匯款帳號或打開附件的信，先用原本的電話確認。自己公司的分機表和組織圖，也不要放在外面搜尋得到的地方。",
-      "source": "公開資訊觀測站重大訊息（代號2618、2645）",
-      "url": "https://mops.twse.com.tw/mops/#/web/t05st01",
+      "source": "國家資通安全研究院",
+      "url": "https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/c9fdb5cb-6518-41d6-9bb2-6c4104e30caa/",
       "date": "2026-09-15"
     },
     {
@@ -94,7 +94,7 @@
     }
   ],
   "threat_trends": {
-    "summary": "本週至少五家公司公告資安事件，包括資料加密、大量嘗試登入和員工資料外流；萬達寵物也接到少數客戶反映，疑似有人拿到他們的消費資料。外流的名單可能被拿來假冒主管，所以匯款前的確認更重要。",
+    "summary": "本週至少五家公司公告資安事件，包括資料加密、大量嘗試登入和員工資料外流；萬達寵物也說，有客戶收到疑似握有消費資料的第三方來信。外流的名單可能被拿來假冒主管，所以匯款前的確認更重要。",
     "active_actors": [],
     "attack_techniques": [
       "加密系統資料，讓郵件和業務系統停擺",
@@ -138,8 +138,8 @@
   ],
   "references": [
     {
-      "title": "公司重大訊息：崴寶（7744）、友訊（2332）、長榮航（2618）、長榮航太（2645）、萬達寵物（6968），公開資訊觀測站，查115年9月",
-      "url": "https://mops.twse.com.tw/mops/#/web/t05st01"
+      "title": "資安週報第63期，國家資通安全研究院，115年9月24日",
+      "url": "https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/c9fdb5cb-6518-41d6-9bb2-6c4104e30caa/"
     },
     {
       "title": "「老闆」突然用LINE要你匯款？！ 當心冒名主管詐財陷阱，內政部警政署刑事警察局，115年9月19日",
@@ -183,7 +183,7 @@
     }
   ],
   "source_notes": [
-    "資安署和刑事警察局的資料，依兩個機關的政府網站資料開放宣告使用。JPCERT/CC的資料為引用，文件名和網址列在上面。本刊的內容和建議是坤安科技寫的，不代表引用的公司或機關的立場。",
+    "資安署和刑事警察局的資料，依兩個機關的政府網站資料開放宣告使用。資安院和JPCERT/CC的資料為引用，文件名和網址列在上面。本刊的內容和建議是坤安科技寫的，不代表引用的公司或機關的立場。",
     "漏洞編號和說明整理自CVE清單和美國國家漏洞資料庫（NVD）。This product uses data from the NVD API but is not endorsed or certified by the NVD.",
     "CVE is a trademark of The MITRE Corporation. Copyright © 1999-2026, The MITRE Corporation. CVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy."
   ]

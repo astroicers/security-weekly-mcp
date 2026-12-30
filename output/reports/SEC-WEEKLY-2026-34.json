@@ -6,7 +6,7 @@
     "end": "2026-08-23"
   },
   "publish_date": "2026-08-24",
-  "intro": "本週591網站的登入機制被人繞過，兩家電商因為沒有保護好個資，公司和代表人各被罰75萬元和100萬元。VMware vCenter和Mac的螢幕共享也有漏洞已遭利用。中小企業先做兩件事：確認網站的忘記密碼和驗證碼做得對不對；關掉用不到的遠端連線。（本期在2026年12月30日重寫，改用公司、機關的公告和漏洞紀錄。文中的版本號只代表修好那個漏洞的版本，有些現在已經不夠新，請直接裝原廠最新的版本。）",
+  "intro": "本週591網站的登入機制被人繞過，兩家電商因為沒有保護好個資，公司和代表人各被罰75萬元和100萬元。VMware vCenter和Mac的螢幕共享也有漏洞已遭利用。中小企業先做兩件事：確認網站的忘記密碼和驗證碼做得對不對；關掉用不到的遠端連線。（本期在2026年12月30日重寫，改用機關的公告和漏洞紀錄。文中的版本號只代表修好那個漏洞的版本，有些現在已經不夠新，請直接裝原廠最新的版本。）",
   "summary": {
     "total_events": 5,
     "total_vulnerabilities": 7,
@@ -17,10 +17,10 @@
       "title": "591網站的登入機制有弱點，外人繞過檢查登入",
       "severity": "high",
       "event_type": "入侵事件",
-      "summary": "數字科技在8月20日公告，591網站出現不正常的登入。公司查出，有外人利用登入流程的弱點，躲過一部分安全檢查，沒有經過授權就登入。公司已修補漏洞、封鎖可疑連線並更換密鑰，也會通知所有會員。公告沒有說影響多少帳號，也沒有說資料有沒有外洩。",
+      "summary": "資安院第59期資安週報整理的公司公告中，數字科技在8月20日說，591網站出現不正常的登入，有人利用登入流程的弱點，躲過一部分安全檢查。公司已修補、封鎖、更換金鑰並檢查程式碼，說對營運沒有重大影響。整理的內容沒有寫影響多少帳號，也沒有說資料有沒有外洩。",
       "viewpoint": "登入是網站的大門，但很多公司只測「密碼對不對」，沒有測「能不能不走這道門」。有會員功能的網站，我們建議請開發廠商測三件事：直接打後面的網址會不會被擋、重設密碼有沒有確認身分、登出後舊的連線還能不能用。用591的公司，密碼如果和別處相同，也請換掉。",
-      "source": "公開資訊觀測站重大訊息（代號5287）",
-      "url": "https://mops.twse.com.tw/mops/#/web/t05st01",
+      "source": "國家資通安全研究院",
+      "url": "https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/37ad677d-7eed-4ab2-b6a7-3e9a84e376ba/",
       "date": "2026-08-20"
     },
     {
@@ -183,8 +183,8 @@
   ],
   "references": [
     {
-      "title": "公司重大訊息：數字（5287）、上詮（3363），公開資訊觀測站，查115年8月",
-      "url": "https://mops.twse.com.tw/mops/#/web/t05st01"
+      "title": "資安週報第59期，國家資通安全研究院，115年8月28日",
+      "url": "https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/37ad677d-7eed-4ab2-b6a7-3e9a84e376ba/"
     },
     {
       "title": "違反個人資料保護法裁罰名單（電子商務業），數位發展部數位產業署",
@@ -244,7 +244,7 @@
     }
   ],
   "source_notes": [
-    "數位產業署和資安署的資料，依數位發展部的政府網站資料開放宣告使用。JPCERT/CC的資料為引用，文件名和網址列在上面。本刊的內容和建議是坤安科技寫的，不代表引用的公司或機關的立場。",
+    "數位產業署和資安署的資料，依數位發展部的政府網站資料開放宣告使用。資安院和JPCERT/CC的資料為引用，文件名和網址列在上面。本刊的內容和建議是坤安科技寫的，不代表引用的公司或機關的立場。",
     "漏洞編號和說明整理自CVE清單和美國國家漏洞資料庫（NVD）。This product uses data from the NVD API but is not endorsed or certified by the NVD.",
     "CVE is a trademark of The MITRE Corporation. Copyright © 1999-2026, The MITRE Corporation. CVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy."
   ]

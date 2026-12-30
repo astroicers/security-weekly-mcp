@@ -6,7 +6,7 @@
     "end": "2026-08-16"
   },
   "publish_date": "2026-08-17",
-  "intro": "本週久裕連續兩天遭攻擊，第二天被打的是正在復原的系統，部分客戶出貨受到影響。資安署也說，境外駭客用AI代理攻擊政府機關。中小企業先做兩件事：確認至少有一份備份平常不接在網路上；把Windows更新到最新並重新開機。（本期在2026年12月30日重寫，改用公司、機關的公告和漏洞紀錄。文中的版本號只代表修好那個漏洞的版本，有些現在已經不夠新，請直接裝原廠最新的版本。）",
+  "intro": "本週久裕連續兩天遭攻擊，第二天被打的是正在復原的系統。資安署也說，境外駭客用AI代理攻擊政府機關。中小企業先做兩件事：確認至少有一份備份平常不接在網路上；把Windows更新到最新並重新開機。（本期在2026年12月30日重寫，改用機關的公告和漏洞紀錄。文中的版本號只代表修好那個漏洞的版本，有些現在已經不夠新，請直接裝原廠最新的版本。）",
   "summary": {
     "total_events": 5,
     "total_vulnerabilities": 3,
@@ -14,13 +14,13 @@
   },
   "events": [
     {
-      "title": "久裕遭加密攻擊，復原時又被打一次，部分客戶出貨受影響",
+      "title": "久裕遭攻擊，隔天復原中的系統又被打一次",
       "severity": "high",
       "event_type": "入侵事件",
-      "summary": "久裕在8月10日公告部分系統遭駭客攻擊。隔天補充：這是加密攻擊，部分檔案無法解密；8月11日駭客又針對復原系統攻擊，被加密的資料可能外洩。核心系統和資料庫沒有受影響，但復原時間拉長，部分客戶的出貨受到影響。公司目前評估對營運沒有重大影響。",
+      "summary": "資安院第58期資安週報整理的公司公告中，久裕在8月10日說部分系統遭攻擊。隔天補充，正在復原的系統又遭攻擊，被加密的資料可能外洩，核心系統和資料庫沒有受影響。正瀚生技在8月11日也公告遭攻擊，說對營運沒有重大影響。整理的內容沒有寫駭客怎麼進來。",
       "viewpoint": "復原到一半又被攻擊，前面的工就白費了。公告沒有說駭客為什麼進得來，我們的建議是，任何公司復原前先做三件事：把受影響的網段斷開、換掉所有管理帳號的密碼、確認備份是乾淨的。平常就留一份不接在網路上的備份，並找一天真的還原一次，看要花多久。出貨單和客戶聯絡表，也另外存一份紙本或離線檔案。",
-      "source": "公開資訊觀測站重大訊息（代號4173）",
-      "url": "https://mops.twse.com.tw/mops/#/web/t05st01",
+      "source": "國家資通安全研究院",
+      "url": "https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/598f5f46-425a-4339-9613-09d3f7c6cfbb/",
       "date": "2026-08-11"
     },
     {
@@ -142,8 +142,8 @@
   ],
   "references": [
     {
-      "title": "公司重大訊息：久裕（4173）、正瀚生技（6534），公開資訊觀測站，查115年8月",
-      "url": "https://mops.twse.com.tw/mops/#/web/t05st01"
+      "title": "資安週報第58期，國家資通安全研究院，115年8月20日",
+      "url": "https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/598f5f46-425a-4339-9613-09d3f7c6cfbb/"
     },
     {
       "title": "境外駭客發動AI Agent攻擊政府機關 數發部啟動應變聯防強化資安防線，數位發展部資通安全署，115年8月13日",
@@ -183,7 +183,7 @@
     }
   ],
   "source_notes": [
-    "數位發展部和資安署的資料，依數位發展部的政府網站資料開放宣告使用。JPCERT/CC的資料為引用，文件名和網址列在上面。本刊的內容和建議是坤安科技寫的，不代表引用的公司或機關的立場。",
+    "數位發展部和資安署的資料，依數位發展部的政府網站資料開放宣告使用。資安院和JPCERT/CC的資料為引用，文件名和網址列在上面。本刊的內容和建議是坤安科技寫的，不代表引用的公司或機關的立場。",
     "漏洞編號和說明整理自CVE清單和美國國家漏洞資料庫（NVD）。This product uses data from the NVD API but is not endorsed or certified by the NVD.",
     "CVE is a trademark of The MITRE Corporation. Copyright © 1999-2026, The MITRE Corporation. CVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy."
   ]
