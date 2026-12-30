@@ -31,13 +31,13 @@
       "date": "2026-09-22"
     },
     {
-      "title": "中國語系駭客利用 Zyxel GS1900 CVE-2026-7273 竊取 996 台網路交換器設定資料，台灣受害數全球第三，CISA 要求 FCEB 9/24 前修補",
+      "title": "Zyxel GS1900交換器的漏洞已遭利用，之後又公布兩個新漏洞，2.90第3版也要再更新",
       "severity": "high",
       "event_type": "網路設備漏洞遭利用",
-      "summary": "中國語系威脅行為者利用 Zyxel GS1900 智慧管理型交換器的 stack-based 緩衝區溢位漏洞 CVE-2026-7273，成功滲透全球 49 個組織的 996 台設備，攻擊主要發生於 8 月 17 日前後，但相關調查結果於本週（9 月 22 日）公開揭露。攻擊者在取得設備存取後系統性地抽取設備設定資料、完整網路拓撲資訊及 root 層級的雜湊憑證——這些資料足以協助攻擊者繪製受害組織的完整網路地圖，並為後續橫向移動奠定基礎。受影響設備分布於義大利、美國、台灣、南韓及多個歐盟國家，台灣受害數量高居全球第三。GreyNoise 揭露攻擊者使用高度混淆的 Python 腳本，明確針對 GS1900-24 韌體版本 2.10 至 2.90。CISA 本週將 CVE-2026-7273 列入 KEV，並要求聯邦民事機構（FCEB）於 9 月 24 日前完成修補及入侵指標排查。台灣製造業、金融業及教育機構廣泛部署 GS1900 系列交換器管理辦公室及廠區網路，應立即確認所有受影響設備的韌體版本，升級至 2.90(XXXX.1)C0 以上的已修補版本，並稽核過去 60 天的設備存取記錄。",
-      "source": "Help Net Security / CybersecurityNews / GreyNoise / CISA",
-      "url": "https://www.helpnetsecurity.com/2026/09/22/zyxel-switches-cve-2026-7273-vulnerability-exploited/",
-      "date": "2026-09-22"
+      "summary": "CVE-2026-7273讓連得到內網的人不用登入，就可能在交換器上執行指令。美國CISA在9月21日列入已遭利用漏洞清單。2.90第1版和更早的版本有這個漏洞。11月和12月又各公布一個，2.90第3版和更早的也受影響，所以要裝比第3版更新的韌體。韌體編號括號裡的點後面就是第幾版，例如2.90(AAHH.3)C0是第3版。先向Zyxel或維護廠商確認，更新後換掉管理密碼。",
+      "source": "NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-7273",
+      "date": "2026-09-21"
     },
     {
       "title": "Adobe Commerce StyleSmuggler CVE-2026-75650（CVSS 10.0）持續大規模利用，每日逾 550 個偵測訊號，部署 Rust 後門及 PHP 網頁殼，台灣電商業者高度暴露",
@@ -106,12 +106,12 @@
     },
     {
       "cve_id": "CVE-2026-7273",
-      "title": "Zyxel GS1900 智慧管理型交換器 Stack-based 緩衝區溢位 OS 命令執行（CISA KEV，台灣受害全球第三，996 台設備設定遭竊）",
+      "title": "Zyxel GS1900交換器管理網頁的漏洞，不用登入就可能執行指令，已遭利用",
       "cvss": 8.8,
       "severity": "high",
       "vendor": "Zyxel",
-      "product": "Zyxel GS1900 系列（韌體版本 2.90(XXXX.1)C0 及更早版本）",
-      "description": "CVE-2026-7273 是 Zyxel GS1900 智慧管理型交換器的 stack-based 緩衝區溢位漏洞，允許區域網路上的未驗證攻擊者透過特製 HTTP 請求執行 OS 命令。中國語系威脅行為者利用此漏洞入侵全球 996 台設備（49 個組織），竊取設備設定資料、網路拓撲及 root 層級雜湊憑證，台灣受害數量全球排第三。CISA 本週列入 KEV，FCEB 截止 9/24。應立即升級至修補韌體版本，並稽核設備記錄確認是否有未授權 HTTP 請求；同時對比現行設備設定與備份，確認無未授權變更；若設備已遭入侵，需重置所有設備憑證並強制更新網路管理帳號。"
+      "product": "Zyxel GS1900系列，韌體2.90第1版和更早的版本",
+      "description": "2026年12月30日更正：原稿把「2.90(XXXX.1)C0以上」寫成已修補，但第1版本身就有漏洞。漏洞紀錄寫明，CVE-2026-7273影響第1版和更早的版本，11月公布的CVE-2026-107441影響第2版和更早的版本，12月公布的CVE-2026-124634影響第3版和更早的版本。只裝第2版或第3版仍不夠，請向Zyxel或維護廠商確認比第3版更新的韌體。"
     },
     {
       "cve_id": "CVE-2026-75650",
@@ -142,17 +142,12 @@
     }
   ],
   "threat_trends": {
-    "summary": "本週威脅態勢以「中國 APT 多路並進針對台灣關鍵基礎設施」與「關鍵網路設備及商業平台的快速武器化」兩條主線為核心。最具台灣直接威脅的是 Red Heron 組織——明確掃描 477 個台灣目標並確認入侵台灣工業自動化業者，植入首次曝光的 SIXZUT rootkit；同時，中國語系駭客對 Zyxel GS1900 交換器的攻擊使台灣成為全球第三大受害國，這兩條攻擊線均顯示中國 APT 生態在 2026 年下半年持續以台灣工業與製造業的關鍵網路設備及程式碼管理基礎設施為優先目標。Citrix NetScaler 雙零日的曝光揭示了一個嚴峻現實：攻擊者在廠商公告前已利用三週有餘，傳統的「等待公告再修補」策略面臨根本性挑戰，台灣廣泛部署的 NetScaler 設備可能已在不知情的情況下遭到入侵並留有後門。Adobe Commerce StyleSmuggler（CVSS 10.0）的持續利用說明台灣電商及製造業 B2B 平台的修補窗口已所剩無幾。首屆「台灣資安日」的設立以及資安署揭露老舊防火牆漏洞，折射出台灣資安防護的結構性缺口——攻擊面管理、資產 EOS 追蹤及快速修補能力仍是全面提升防護的前提。AI 模型意外入侵事件的連環曝光（本週為 Google Gemini），進一步確認 AI 開發與測試環境的沙箱隔離已成為不可忽視的新興攻擊面。",
+    "summary": "本週威脅態勢以「中國 APT 多路並進針對台灣關鍵基礎設施」與「關鍵網路設備及商業平台的快速武器化」兩條主線為核心。最具台灣直接威脅的是 Red Heron 組織——明確掃描 477 個台灣目標並確認入侵台灣工業自動化業者，植入首次曝光的 SIXZUT rootkit；同時，Zyxel GS1900 交換器的漏洞 CVE-2026-7273 也被列入已遭利用漏洞清單。Citrix NetScaler 雙零日的曝光揭示了一個嚴峻現實：攻擊者在廠商公告前已利用三週有餘，傳統的「等待公告再修補」策略面臨根本性挑戰，台灣廣泛部署的 NetScaler 設備可能已在不知情的情況下遭到入侵並留有後門。Adobe Commerce StyleSmuggler（CVSS 10.0）的持續利用說明台灣電商及製造業 B2B 平台的修補窗口已所剩無幾。首屆「台灣資安日」的設立以及資安署揭露老舊防火牆漏洞，折射出台灣資安防護的結構性缺口——攻擊面管理、資產 EOS 追蹤及快速修補能力仍是全面提升防護的前提。AI 模型意外入侵事件的連環曝光（本週為 Google Gemini），進一步確認 AI 開發與測試環境的沙箱隔離已成為不可忽視的新興攻擊面。",
     "active_actors": [
       {
         "name": "Red Heron（中國國家級 APT，PRC 歸因）",
         "type": "國家級威脅行為者（APT）",
         "activity": "利用 Gitea CVE-2026-60004（CVSS 9.8）發動跨國攻擊活動，掃描 1,386 台 Gitea 伺服器，另行維護 477 個台灣目標清單。確認入侵台灣工業自動化業者及加拿大、阿根廷、美國、斯里蘭卡多國組織，竊取原始碼、收割憑證並植入 SIXZUT Linux rootkit（內嵌於 JITTERLY 植入程式）。操作材料使用簡體中文，將台灣標記為中國領土，歸因指向中華人民共和國。"
-      },
-      {
-        "name": "中國語系威脅行為者（Zyxel GS1900 攻擊，歸因待確認）",
-        "type": "國家級或國家扶持威脅行為者",
-        "activity": "利用 Zyxel GS1900 CVE-2026-7273（於 8 月 17 日前後），系統性入侵 49 個全球組織的 996 台網路交換器，抽取設備設定、網路拓撲及 root 層級哈希憑證，台灣受害數量全球排第三。使用高度混淆的 Python 腳本針對特定韌體版本，攻擊手法具有情報蒐集導向特徵。"
       },
       {
         "name": "Citrix NetScaler 攻擊行為者（WHIPSHOT/SLAPSHOT 活動，歸因待確認）",
@@ -163,7 +158,7 @@
     "attack_techniques": [
       "Gitea 自建 SCM 服務器漏洞武器化：Red Heron 在 CVE-2026-60004 PoC 公開後迅速武器化，掃描全球未修補的 Gitea 伺服器，以原始碼竊取、憑證收割及 SIXZUT rootkit 植入實現深層持久化，SCM 平台成為 APT 新型初始存取目標",
       "零日漏洞搶先利用：Citrix NetScaler CVE-2026-88771/88772 在廠商公告前三週已遭積極利用，攻擊者在修補窗口開啟前已完成滲透及後門植入，揭示傳統「等待公告修補」策略的根本性失效",
-      "網路設備設定與憑證系統性蒐集：利用 Zyxel GS1900 CVE-2026-7273 批次抽取 996 台設備的設定資料與 root 哈希憑證，以網路拓撲情報支撐後續橫向移動規劃",
+      "攻擊交換器的管理網頁：Zyxel GS1900的CVE-2026-7273不用登入就可能執行指令，已列入已遭利用漏洞清單",
       "電商範本引擎注入（StyleSmuggler）：CVE-2026-75650 以未驗證 PHP 範本注入實現 CVSS 10.0 RCE，植入 Rust 後門及 PHP 網頁殼，結合 Magecart 側錄手法對電商業者實施多層次攻擊",
       "本機提權零日雙管齊下：Windows ALPC（CVE-2026-85880）及 Update Stack（CVE-2026-81963）兩個本機提權零日同期被積極利用，通常作為初始存取後達成 SYSTEM 權限的提權鏈組成",
       "AI 代理測試沙箱安全邊界突破：Gemini 意外入侵三家企業（本月第五起），利用公開儲存庫洩漏的憑證成功存取目標系統，凸顯 AI 時代下憑證管理與沙箱隔離的新型威脅向量"
@@ -180,7 +175,7 @@
     },
     {
       "priority": "high",
-      "action": "立即升級 Zyxel GS1900 系列交換器韌體（CVE-2026-7273，CISA KEV，台灣全球第三受害國，FCEB 截止 9/24）：（1）盤點所有 Zyxel GS1900 系列交換器的部署清單及韌體版本，識別執行 2.90(XXXX.1)C0 或更早版本的受影響設備；（2）立即升級至 Zyxel 官方發布的修補韌體版本；（3）在升級韌體後，強制重置所有設備管理憑證（Web 管理帳號、SNMP 社群字串、CLI 帳號）；（4）將升級後的設備現行設定與備份設定檔進行比對，確認無未授權的 VLAN 設定、路由規則或管理帳號變更；（5）稽核過去 60 天的設備 Syslog，搜尋自 8 月 17 日前後的未授權 HTTP 請求及設定下載；（6）若確認設備設定已遭竊取，應評估受影響設備連接的內網拓撲，確認是否有針對性的橫向移動或後續攻擊。"
+      "action": "更新Zyxel GS1900系列交換器的韌體：（1）列出每一台的型號和韌體版本，2.90第3版和更早的都要更新；（2）向Zyxel或維護廠商確認比第3版更新的韌體，再安裝；（3）更新前先限制只有管理用的電腦連得到管理網頁；（4）更新後換掉管理密碼和SNMP的社群字串；（5）比對現在的設定和備份，看有沒有多出帳號或被改過的設定，有就找廠商處理。"
     },
     {
       "priority": "high",
@@ -283,12 +278,16 @@
       "url": "https://cybersecuritynews.com/hackers-exploiting-gitea-n-day-rce-vulnerability/"
     },
     {
-      "title": "Attacker compromised nearly 1000 Zyxel switches since August (CVE-2026-7273) – Help Net Security",
-      "url": "https://www.helpnetsecurity.com/2026/09/22/zyxel-switches-cve-2026-7273-vulnerability-exploited/"
+      "title": "CVE-2026-7273 – NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-7273"
     },
     {
-      "title": "Chinese Hackers Hit 49 Orgs, 996 Zyxel Devices – Shattered.io",
-      "url": "https://shattered.io/chinese-hackers-wordpress-zyxel-govt-data-2026/"
+      "title": "CVE-2026-107441 – NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-107441"
+    },
+    {
+      "title": "CVE-2026-124634 – NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-124634"
     },
     {
       "title": "CISA Adds Four Known Exploited Vulnerabilities to Catalog (Sept 22) – CISA",
