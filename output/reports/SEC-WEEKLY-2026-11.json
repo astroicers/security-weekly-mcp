@@ -6,7 +6,7 @@
     "end": "2026-03-15"
   },
   "publish_date": "2026-03-16",
-  "intro": "本週Chrome有兩個漏洞已遭利用，自動化工具n8n去年12月公布的漏洞也被列入已遭利用清單。新美齊公告部分系統遭攻擊，無法使用。中小企業先做兩件事：全公司把Chrome重新啟動一次；確認公司有沒有人在用n8n，有就更新。（本期在2026年12月30日重寫，改用公司、機關的公告和漏洞紀錄。文中的版本號是最低要更新到的版本，現在請直接裝原廠最新的版本。）",
+  "intro": "本週Chrome有兩個漏洞已遭利用，自動化工具n8n去年12月公布的漏洞也被列入已遭利用清單。新美齊公告部分系統遭攻擊。中小企業先做兩件事：全公司把Chrome重新啟動一次；確認公司有沒有人在用n8n，有就更新。（本期在2026年12月30日重寫，改用機關的公告和漏洞紀錄。文中的版本號是最低要更新到的版本，現在請直接裝原廠最新的版本。）",
   "summary": {
     "total_events": 5,
     "total_vulnerabilities": 5,
@@ -34,13 +34,13 @@
       "date": "2026-03-11"
     },
     {
-      "title": "新美齊部分系統遭網路攻擊無法使用，公告時還在恢復",
+      "title": "新美齊部分系統遭網路攻擊，請外部專家協助",
       "severity": "medium",
       "event_type": "入侵事件",
-      "summary": "新美齊在3月15日公告，部分資訊系統在3月13日遭網路攻擊，導致系統無法使用。公司請外部資安專家協助，公告時系統正在陸續恢復，評估對財務、業務和營運沒有重大影響。公告沒有說攻擊手法，也沒有提到資料有沒有外洩。",
-      "viewpoint": "3月13日是星期五，公司在星期日發布公告。我們建議拿這個情境問自己：週末系統全部打不開，先打給誰、星期一怎麼接單和收款？把維護廠商的緊急電話和備份放在哪裡印在紙上，因為到時候電腦可能也打不開。另外找一天實際還原一次備份，確認真的救得回來。",
-      "source": "公開資訊觀測站重大訊息（代號2442）",
-      "url": "https://mops.twse.com.tw/mops/#/web/t05st01",
+      "summary": "資安院第36期資安週報整理的公司公告中，新美齊在3月15日說部分資訊系統遭網路攻擊，已啟動防禦和復原，請外部資安專家協助，並會追查原因。公司評估對財務、業務和營運沒有重大影響。整理的內容沒有寫攻擊手法，也沒有提到資料有沒有外洩。",
+      "viewpoint": "3月15日是星期日。我們建議拿這個情境問自己：週末系統全部打不開，先打給誰、星期一怎麼接單和收款？把維護廠商的緊急電話和備份放在哪裡印在紙上，因為到時候電腦可能也打不開。另外找一天實際還原一次備份，確認真的救得回來。",
+      "source": "國家資通安全研究院",
+      "url": "https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/3d2068fd-1257-4cb0-ae3f-5344de6ae9d1/",
       "date": "2026-03-15"
     },
     {
@@ -160,8 +160,8 @@
   ],
   "references": [
     {
-      "title": "公司重大訊息：新美齊（2442），公開資訊觀測站，查115年3月",
-      "url": "https://mops.twse.com.tw/mops/#/web/t05st01"
+      "title": "資安週報第36期，國家資通安全研究院，115年3月19日",
+      "url": "https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/3d2068fd-1257-4cb0-ae3f-5344de6ae9d1/"
     },
     {
       "title": "PSA260312，關於住宅代理網路的公告，FBI IC3",
@@ -193,7 +193,7 @@
     }
   ],
   "source_notes": [
-    "本刊的內容和建議是坤安科技寫的，不代表引用的公司或機關的立場。引用FBI的公告，不代表FBI為本刊背書。",
+    "資安院的資料為引用，文件名和網址列在上面。本刊的內容和建議是坤安科技寫的，不代表引用的公司或機關的立場。引用FBI的公告，不代表FBI為本刊背書。",
     "漏洞編號和說明整理自CVE清單和美國國家漏洞資料庫（NVD）。This product uses data from the NVD API but is not endorsed or certified by the NVD.",
     "CVE is a trademark of The MITRE Corporation. Copyright © 1999-2026, The MITRE Corporation. CVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy."
   ]

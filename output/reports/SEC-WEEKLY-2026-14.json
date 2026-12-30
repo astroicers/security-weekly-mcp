@@ -6,7 +6,7 @@
     "end": "2026-04-05"
   },
   "publish_date": "2026-04-06",
-  "intro": "本週振樺電和建通公告遭網路攻擊，振樺電是接到外部通知才發現資料外流。遠端連線設備NetScaler和F5 BIG-IP的漏洞也已遭利用。中小企業先做兩件事：問維護廠商有沒有用這兩種設備；看看資安署給中小企業的自我檢查表，有問題可以打免付費專線。（本期在2026年12月30日重寫，改用公司、機關的公告和漏洞紀錄。文中的版本號是最低要更新到的版本，現在請直接裝原廠最新的版本。）",
+  "intro": "本週振樺電和建通公告遭網路攻擊，振樺電是接到外部通知才發現資料外流。遠端連線設備NetScaler和F5 BIG-IP的漏洞也已遭利用。中小企業先做兩件事：問維護廠商有沒有用這兩種設備；看看資安署給中小企業的自我檢查表，有問題可以打免付費專線。（本期在2026年12月30日重寫，改用機關的公告和漏洞紀錄。文中的版本號是最低要更新到的版本，現在請直接裝原廠最新的版本。）",
   "summary": {
     "total_events": 6,
     "total_vulnerabilities": 5,
@@ -17,20 +17,20 @@
       "title": "振樺電接到外部通知，發現官網等部分資料外流，全部帳號重設密碼",
       "severity": "high",
       "event_type": "資料外洩",
-      "summary": "振樺電在4月2日公告，外部情資單位通知，官方網頁和部分網路服務的資料疑似遭入侵，有部分資料外流。公司檢查後，把所有帳號的密碼都重設，說核心系統的資料和敏感資訊沒有外洩，對產品和客戶隱私沒有影響。之後會加強帳號的多因素驗證、升級網路服務的協議，並定期清理帳號。",
+      "summary": "資安院第39期資安週報整理的公司公告中，振樺電在4月2日說，外部情資單位通知，官網和部分網路服務的資料疑似遭入侵，有部分資料外流。公司已重設所有帳號的密碼，說核心系統的資料和敏感資訊沒有外洩，對產品和客戶隱私沒有影響，之後會加強多因素驗證並定期清理帳號。",
       "viewpoint": "公司是別人告知才知道的。我們認為任何公司都可能遇到，所以要先準備好：有人來信說「你們的資料在外面」時，誰收、怎麼查證。建議在官網放一個真的有人看的聯絡信箱。這份公告的做法，小公司也做得到：全部重設密碼、開兩步驟驗證、刪掉不用的帳號、更新網站。",
-      "source": "公開資訊觀測站重大訊息（代號8114）",
-      "url": "https://mops.twse.com.tw/mops/#/web/t05st01",
+      "source": "國家資通安全研究院",
+      "url": "https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/433c4cd5-b496-4445-acbe-3e4daa8418f4/",
       "date": "2026-04-02"
     },
     {
       "title": "建通和蘇州、越南兩家子公司的部分系統遭網路攻擊",
       "severity": "medium",
       "event_type": "入侵事件",
-      "summary": "建通在4月1日公告，公司和兩家重要子公司（蘇州建通光電端子、越南建通電子五金）的部分資訊系統遭網路攻擊。集團請外部資安專家協助，公告時系統正在陸續恢復，評估對營運沒有重大影響。公告沒有說攻擊怎麼發生，也沒有提到資料有沒有外洩。",
+      "summary": "資安院第39期資安週報整理的公司公告中，建通在4月1日說，公司和蘇州、越南兩家子公司的部分資訊系統遭網路攻擊，已請外部專家協助並追查原因，對營運沒有重大影響。整理的內容沒有寫攻擊怎麼發生，也沒有提到資料有沒有外洩。",
       "viewpoint": "公告列出三家公司都受影響，但沒有說原因。我們的看法是，總公司和據點的網路如果全部互通，一個地方出事，其他地方就可能跟著停。建議請廠商檢查據點之間的連線，只留真的需要的；備份至少一份平常不接在網路上，才不會一起壞掉。",
-      "source": "公開資訊觀測站重大訊息（代號2460）",
-      "url": "https://mops.twse.com.tw/mops/#/web/t05st01",
+      "source": "國家資通安全研究院",
+      "url": "https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/433c4cd5-b496-4445-acbe-3e4daa8418f4/",
       "date": "2026-04-01"
     },
     {
@@ -175,8 +175,8 @@
   ],
   "references": [
     {
-      "title": "公司重大訊息：振樺電（8114）、建通（2460），公開資訊觀測站，查115年4月",
-      "url": "https://mops.twse.com.tw/mops/#/web/t05st01"
+      "title": "資安週報第39期，國家資通安全研究院，115年4月10日",
+      "url": "https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/433c4cd5-b496-4445-acbe-3e4daa8418f4/"
     },
     {
       "title": "資安防護，政府相挺，數位發展部資通安全署，115年3月31日",
@@ -228,7 +228,7 @@
     }
   ],
   "source_notes": [
-    "資安署的資料，依數位發展部的政府網站資料開放宣告使用。JPCERT/CC的資料為引用，文件名和網址列在上面。本刊的內容和建議是坤安科技寫的，不代表引用的公司或機關的立場。",
+    "資安署的資料，依數位發展部的政府網站資料開放宣告使用。資安院和JPCERT/CC的資料為引用，文件名和網址列在上面。本刊的內容和建議是坤安科技寫的，不代表引用的公司或機關的立場。",
     "Contains public sector information licensed under the Open Government Licence v3.0.（英國NCSC）",
     "漏洞編號和說明整理自CVE清單和美國國家漏洞資料庫（NVD）。This product uses data from the NVD API but is not endorsed or certified by the NVD.",
     "CVE is a trademark of The MITRE Corporation. Copyright © 1999-2026, The MITRE Corporation. CVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy."

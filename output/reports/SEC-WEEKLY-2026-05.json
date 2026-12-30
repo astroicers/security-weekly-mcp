@@ -6,31 +6,21 @@
     "end": "2026-02-01"
   },
   "publish_date": "2026-02-02",
-  "intro": "本週有三家公司公告系統遭駭客攻擊，其中五福旅行社有資料外流，後來被罰100萬元。Fortinet、Ivanti和Office也各有漏洞已遭利用。中小企業先做兩件事：請維護廠商確認防火牆的雲端登入功能有沒有開、更新了沒有；還在用Office 2016或2019的電腦，馬上安裝更新。（本期在2026年12月30日重寫，改用公司、機關的公告和漏洞紀錄。文中的版本號是最低要更新到的版本，現在請直接裝原廠最新的版本。）",
+  "intro": "本週五福、柏騰和經典國際三家公司公告系統遭駭客攻擊。Fortinet、Ivanti和Office也各有漏洞已遭利用。中小企業先做兩件事：請維護廠商確認防火牆的雲端登入功能有沒有開、更新了沒有；還在用Office 2016或2019的電腦，馬上安裝更新。（本期在2026年12月30日重寫，改用機關的公告和漏洞紀錄。文中的版本號是最低要更新到的版本，現在請直接裝原廠最新的版本。）",
   "summary": {
-    "total_events": 6,
+    "total_events": 5,
     "total_vulnerabilities": 7,
     "threat_level": "high"
   },
   "events": [
     {
-      "title": "五福旅行社遭駭客攻擊，部分資料外流，後來被交通部罰100萬元",
+      "title": "五福、柏騰和經典國際公告系統遭駭客攻擊",
       "severity": "high",
-      "event_type": "資料外洩",
-      "summary": "五福在1月27日公告，部分資訊系統遭駭客攻擊，系統已經恢復，但有部分資料外流。公告沒有說是哪些資料、影響多少人，只說評估後沒有重大影響。後續：五福在4月13日公告，交通部認為這次事件違反個人資料保護法第27條第1項，罰100萬元。公司說已經加強資安系統，並照主管機關的建議改善。",
-      "viewpoint": "系統修好了，事情還沒結束：主管機關會回頭看公司平常有沒有保護好個資。我們認為有會員或客戶名單的公司，都該先當成自己的事。建議列出存了哪些客人的資料、放在哪裡、誰看得到，過了保存期限又用不到的就刪掉，並留下做過哪些保護的紀錄。出事時，這份紀錄能說明公司平常做了什麼。",
-      "source": "公開資訊觀測站重大訊息（代號2745）",
-      "url": "https://mops.twse.com.tw/mops/#/web/t05st01",
-      "date": "2026-01-27"
-    },
-    {
-      "title": "經典國際和柏騰公告系統遭駭客攻擊，柏騰說沒有資料外洩",
-      "severity": "medium",
       "event_type": "入侵事件",
-      "summary": "德昌在1月26日替子公司經典國際公告，資訊系統遭駭客攻擊，初步評估對營運沒有重大影響，公告沒有提到資料有沒有外洩。柏騰在1月27日公告，資訊系統遭駭客攻擊，已經啟動防禦和復原，目前沒有個資、機密或重要文件外洩。兩家都沒有說明駭客怎麼進來。",
-      "viewpoint": "重大訊息通常很短，公告沒寫到的，外面就還不知道。如果往來的公司公告遭攻擊，我們建議直接問三個問題：有沒有我們的資料、我們在你們系統的帳號要不要換密碼、寄給我們的信有沒有異常。集團裡規模小、沒有專人管資安的子公司，也要一起放進盤點範圍。",
-      "source": "公開資訊觀測站重大訊息（代號5511、3518）",
-      "url": "https://mops.twse.com.tw/mops/#/web/t05st01",
+      "summary": "資安院第30期資安週報整理的公司公告中，五福旅行社和柏騰在1月27日說資訊系統遭駭客攻擊，柏騰說目前沒有資料外洩，五福沒有提到資料有沒有外洩。德昌也在前一天替子公司經典國際公告遭攻擊。三家都說對營運沒有重大影響，也都沒有說明駭客怎麼進來。",
+      "viewpoint": "公司公告通常很短，沒寫到的，外面就還不知道。如果往來的公司公告遭攻擊，我們建議直接問三個問題：有沒有我們的資料、我們在你們系統的帳號要不要換密碼、寄給我們的信有沒有異常。集團裡規模小、沒有專人管資安的子公司，也要一起放進盤點範圍。",
+      "source": "國家資通安全研究院",
+      "url": "https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/a227b252-a530-4dbf-b0b6-6caeeb936f93/",
       "date": "2026-01-27"
     },
     {
@@ -188,8 +178,8 @@
   ],
   "references": [
     {
-      "title": "公司重大訊息：五福（2745）、德昌（5511）、柏騰（3518），公開資訊觀測站，查115年1月；五福的罰款公告查115年4月",
-      "url": "https://mops.twse.com.tw/mops/#/web/t05st01"
+      "title": "資安週報第30期，國家資通安全研究院，115年2月5日",
+      "url": "https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/a227b252-a530-4dbf-b0b6-6caeeb936f93/"
     },
     {
       "title": "「誤設微信升級」假話術！二類電信業者成詐團「隱號」幫兇，內政部警政署刑事警察局",
@@ -237,7 +227,7 @@
     }
   ],
   "source_notes": [
-    "刑事警察局的資料，依該局的政府網站資料開放宣告使用。JPCERT/CC的資料為引用，文件名和網址列在上面。本刊的內容和建議是坤安科技寫的，不代表引用的公司或機關的立場。",
+    "刑事警察局的資料，依該局的政府網站資料開放宣告使用。資安院和JPCERT/CC的資料為引用，文件名和網址列在上面。本刊的內容和建議是坤安科技寫的，不代表引用的公司或機關的立場。",
     "漏洞編號和說明整理自CVE清單和美國國家漏洞資料庫（NVD）。This product uses data from the NVD API but is not endorsed or certified by the NVD.",
     "CVE is a trademark of The MITRE Corporation. Copyright © 1999-2026, The MITRE Corporation. CVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy."
   ]
