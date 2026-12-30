@@ -136,8 +136,8 @@ def _check_events(report: dict, period: tuple | None, errors: list, warnings: li
         problem = _url_problem(event.get("url"))
         if problem:
             errors.append(f"{label} 連結{problem}：{event.get('url')}")
-        # 公開資訊觀測站的單則公告沒有固定網址，幾則都只能連到同一個查詢頁
-        if event.get("url") in seen and urlparse(event["url"]).netloc != "mops.twse.com.tw":
+        # 資安院一期週報會整理好幾家公司的公告，幾則事件可以連到同一期
+        if event.get("url") in seen and "/cybersecuritynews/" not in event["url"]:
             errors.append(f"{label} 連結重複：{event.get('url')}")
         seen.add(event.get("url"))
         try:
