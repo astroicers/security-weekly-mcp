@@ -129,9 +129,9 @@ def test_old_issue_is_not_checked_until_it_is_rewritten():
     assert _errors(change, "SEC-WEEKLY-2026-52") == []
 
 
-def test_company_filings_may_share_one_query_page():
+def test_events_may_share_one_nics_weekly():
     def change(report):
-        url = "https://mops.twse.com.tw/mops/#/web/t05st01"
+        url = "https://www.nics.nat.gov.tw/core_business/cybersecuritynews/example/"
         report["events"][0]["url"] = url
         report["events"].append(copy.deepcopy(report["events"][0]))
         report["summary"]["total_events"] = 2
