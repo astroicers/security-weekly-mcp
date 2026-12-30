@@ -55,7 +55,7 @@ sources:
     checked: 2026-12-30
   - domain: nics.nat.gov.tw
     terms: allowed
-    note: 新聞稿可用，其他內容只限合理範圍內引用並註明出處
+    note: 新聞稿可用。其他內容可為報導、評論在合理範圍內引用並註明出處，沒有寫到商業使用
     terms_url: https://www.nics.nat.gov.tw/copyright/
     checked: 2026-12-30
   - domain: data.gov.tw
@@ -63,10 +63,8 @@ sources:
     note: 政府資料開放授權條款第1版，要照格式標示提供機關
     terms_url: https://data.gov.tw/license
     checked: 2026-12-30
-  - domain: mops.twse.com.tw
-    terms: unstated
-    note: 公開資訊觀測站的公司重大訊息。每日資料集（data.gov.tw 18415、18418）有開放授權，網站本身沒有寫明
-    checked: 2026-12-30
+  # 公開資訊觀測站（mops.twse.com.tw）的公告頁不准程式讀取，2026-12-31 停用。
+  # 公司公告改用資安院週報的整理，或有開放授權的每日資料集。
 
   # 外國機關
   - domain: fbi.gov
