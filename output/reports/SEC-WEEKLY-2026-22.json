@@ -6,414 +6,178 @@
     "end": "2026-05-31"
   },
   "publish_date": "2026-06-01",
+  "intro": "本週企業用的簡訊平台EVERY8D疑似遭駭，數位產業署啟動檢查。數字科技則是自己開發時設定錯誤，把含有身分證字號的測試程式碼傳到外面。中小企業先做兩件事：用簡訊寄驗證碼的，確認廠商的狀況；檢查測試用的資料是不是真的客人資料。（本期在2026年12月30日重寫，改用機關的公告和漏洞紀錄。文中的版本號只代表修好那個漏洞的版本，有些現在已經不夠新，請直接裝原廠最新的版本。）",
   "summary": {
-    "total_events": 13,
-    "total_vulnerabilities": 7,
-    "threat_level": "elevated"
+    "total_events": 5,
+    "total_vulnerabilities": 3,
+    "threat_level": "high"
   },
   "events": [
     {
-      "title": "台灣EVERY8D企業簡訊平台遭駭，F-ISAC啟動黃燈級供應鏈危機應變",
-      "severity": "critical",
+      "title": "簡訊平台EVERY8D疑似遭駭，數位產業署啟動行政檢查",
+      "severity": "high",
       "event_type": "供應鏈攻擊",
-      "summary": "台灣主要企業簡訊平台互動資通（EVERY8D）遭駭客入侵，攻擊者透過簡訊平台滲透多家企業客戶系統，引發國家級供應鏈安全危機。金融資訊分享與分析中心（F-ISAC）發布黃燈級資安事件警訊，啟動緊急應變。此事件顯示第三方服務供應商已成為攻擊重要跳板。",
-      "source": "iThome 資安",
-      "url": "https://www.ithome.com.tw/news/176215",
-      "date": "2026-05-29"
-    },
-    {
-      "title": "UAT-8616駭客組織利用Cisco Catalyst SD-WAN滿分漏洞（CVE-2026-20182，CVSS 10.0）發動攻擊",
-      "severity": "critical",
-      "event_type": "漏洞利用",
-      "summary": "駭客組織UAT-8616積極利用Cisco Catalyst SD-WAN身份驗證繞過漏洞（CVE-2026-20182，CVSS：10.0），允許未經驗證的遠端攻擊者發送特製請求取得高權限帳號管理權限。TWCERT/CC已發布緊急公告，台灣多家使用SD-WAN的企業面臨風險。",
-      "source": "TWCERT/CC 資安新聞",
-      "url": "https://www.twcert.org.tw/",
-      "date": "2026-05-29"
-    },
-    {
-      "title": "Palo Alto PAN-OS GlobalProtect身份驗證繞過漏洞（CVE-2026-0257）遭積極利用並列入CISA KEV",
-      "severity": "critical",
-      "event_type": "漏洞利用",
-      "summary": "Palo Alto Networks警告PAN-OS及Prisma Access的身份驗證繞過漏洞（CVE-2026-0257，CVSS 7.8）已遭野外積極利用。攻擊者可利用此漏洞建立未授權的VPN連線，繞過網路存取控制。CISA已列入KEV清單，要求聯邦機構於2026-06-01前完成修補。",
-      "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/05/pan-os-globalprotect-authentication.html",
+      "summary": "數位產業署在5月30日說明，互動資通的簡訊代發平台EVERY8D疑似遭駭，服務中斷，使用者個資也疑似外洩。數位產業署要求公司提供資料，並安排6月2日到場檢查，也要求公司若有外洩要儘快通知受影響的企業和民眾。說明沒有寫攻擊時間、受影響筆數和原因。政府的111簡訊不經過這個平台。",
+      "viewpoint": "簡訊廠商手上有兩種東西：你客人的電話，和你寄出去的驗證碼。我們建議用簡訊寄驗證碼的公司，現在就問廠商：簡訊內容存多久、誰看得到、出事多久內通知我們。後台的密碼和串接金鑰換一次，並準備第二家廠商或改用驗證App，免得廠商停擺時客人全部登不進來。",
+      "source": "數位發展部數位產業署",
+      "url": "https://moda.gov.tw/ADI/news/latest-news/19820",
       "date": "2026-05-30"
     },
     {
-      "title": "Nx Console及TanStack遭供應鏈攻擊，惡意版本列入CISA KEV",
-      "severity": "critical",
+      "title": "數字科技開發時設定錯誤，把含身分證字號的測試程式碼傳到外部平台",
+      "severity": "high",
+      "event_type": "資料外洩",
+      "summary": "資安院第47期資安週報整理的公司公告中，數字科技在5月26日說，開發內部活動網頁時，程式碼管理設定錯誤，把測試程式碼短暫傳到外部平台，裡面有真實會員的姓名、身分證字號和信箱。公司當天下午2點前下架，更換金鑰並掃描程式碼。整理的內容沒有寫人數。",
+      "viewpoint": "測試時用真的客人資料很方便，也很容易出事。我們建議對自己的開發廠商問兩句：測試機裡放的是真資料還是假資料？程式碼放在哪個平台、誰看得到？答案是真資料的，請他們先換成假的。程式碼庫設成私有，並打開自動檢查密碼和金鑰的功能。",
+      "source": "國家資通安全研究院",
+      "url": "https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/9dba356b-0f64-4c47-93bf-30b437dc57e1/",
+      "date": "2026-05-26"
+    },
+    {
+      "title": "虛擬光碟軟體DAEMON Tools官方安裝檔被放進惡意程式",
+      "severity": "high",
       "event_type": "供應鏈攻擊",
-      "summary": "Nx Console（CVE-2026-48027）與TanStack（CVE-2026-45321）相繼遭供應鏈攻擊，惡意版本被發布至npm套件倉庫，可自磁碟及記憶體中竊取開發者憑證。CISA已將兩者均列入KEV清單，影響全球數百萬開發者環境。",
-      "source": "CISA KEV",
-      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "summary": "CVE-2026-8398記錄的是一起供應鏈攻擊：大約4月8日到5月5日之間，從DAEMON Tools官方網站下載的安裝檔含有惡意程式，而且有原廠真正的簽章。受影響的是12.5.0.2421到12.5.0.2434版。CISA在5月27日列入已遭利用漏洞清單。",
+      "viewpoint": "從官網下載、有簽章，這次還是中招，所以不能只靠「來源正確」。我們建議查一下公司電腦有沒有裝這個軟體，那段時間下載或裝過的，當成已經中毒處理：斷網、重灌、換掉在那台電腦登入過的密碼。Windows已經內建開啟光碟映像檔的功能，多半不需要另外裝。",
+      "source": "NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-8398",
       "date": "2026-05-27"
     },
     {
-      "title": "荷蘭當局瓦解涉及1,700萬台感染設備的殭屍網路，逮捕協助俄羅斯攻擊的主機業者",
-      "severity": "high",
-      "event_type": "執法行動",
-      "summary": "荷蘭當局宣布瓦解一個由逾1,700萬台受感染設備組成的殭屍網路，超過200台命令與控制（C2）伺服器被查扣，並逮捕兩名為俄羅斯網路攻擊提供基礎設施的主機業者。荷蘭國家網路安全中心（NCSC）指出，受感染設備涵蓋電腦、平板、手機及IoT裝置。",
-      "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/05/dutch-authorities-dismantle-botnet.html",
+      "title": "數發部公布四款中製App檢測：都會把資料傳到中國的伺服器",
+      "severity": "medium",
+      "event_type": "隱私",
+      "summary": "數位發展部在5月27日公布高德地圖、嗶哩嗶哩、愛奇藝和BIMOBIMO的檢測結果，共檢查15項。高德地圖有11項有風險的行為，例如關閉後仍然傳送資料、讀取聯絡人。四款都會把資料傳到中國境內的伺服器。公務機關不得安裝，對一般企業是建議。",
+      "viewpoint": "員工手機裡的聯絡人，也是公司的客戶名單。我們建議公司先列出哪些手機會收公司信件或存客戶電話，這些手機上不要裝這類App。沒有配發手機的公司，至少請員工到設定裡看一次：哪些App能讀聯絡人和位置，用不到的關掉，位置改成只在這一次允許。",
+      "source": "數位發展部資通安全署",
+      "url": "https://moda.gov.tw/ACS/press/news/press/19790",
+      "date": "2026-05-27"
+    },
+    {
+      "title": "資安院：多起事件都出在沒人管的刷卡機",
+      "severity": "medium",
+      "event_type": "弱點提醒",
+      "summary": "資安院第47期資安週報（涵蓋5月25日到31日）提到，多起政府機關的事件都出在刷卡機。這些設備大多沒有防火牆保護、沒有檢查和更新，有的還在用FTP（沒有加密的舊式傳檔方式）。機關發現後馬上拔掉設備，結果查不出原因。資安院建議列出這類設備、關掉FTP、限制維護來源並保留紀錄。",
+      "viewpoint": "資安院沒有說這些刷卡機是門禁還是打卡用的。我們建議把打卡機、門禁和監視器都當成小電腦，列進資產清單，改掉出廠密碼，並放在和辦公室電腦分開的網路。發現異常時先拔網路線，不要拔電源，因為關機後紀錄可能就不見了，再請廠商來看。",
+      "source": "國家資通安全研究院",
+      "url": "https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/9dba356b-0f64-4c47-93bf-30b437dc57e1/",
       "date": "2026-05-31"
-    },
-    {
-      "title": "裝置碼釣魚攻擊（Device Code Phishing）成新興威脅，EvilTokens PhaaS平台助長企業組織受害",
-      "severity": "high",
-      "event_type": "網路釣魚",
-      "summary": "攻擊者利用EvilTokens釣魚即服務（PhaaS）平台，結合AI自動化工具針對企業發動裝置碼釣魚攻擊。攻擊者誘騙使用者在官方OAuth頁面輸入惡意裝置碼，完成授權後即可取得存取權杖，有效繞過多因子驗證（MFA），無需竊取密碼即可入侵企業帳號。",
-      "source": "TWCERT/CC 資安新聞",
-      "url": "https://www.twcert.org.tw/",
-      "date": "2026-05-29"
-    },
-    {
-      "title": "ChatGPhish漏洞使ChatGPT網頁摘要功能成為網路釣魚介面",
-      "severity": "high",
-      "event_type": "漏洞揭露",
-      "summary": "資安研究人員揭露ChatGPT中的ChatGPhish漏洞，攻擊者可利用ChatGPT對Markdown連結和圖片的隱式信任，注入惡意內容將其網頁摘要功能轉化為釣魚介面，誘騙使用者點擊惡意連結並洩漏憑證。此漏洞展示生成式AI工具在資安方面的新型攻擊面。",
-      "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/05/chatgphish-vulnerability-turns-chatgpt.html",
-      "date": "2026-05-29"
-    },
-    {
-      "title": "攻擊者在Marimo RCE漏洞（CVE-2026-39987）利用後，首度使用LLM代理執行後滲透行動",
-      "severity": "high",
-      "event_type": "漏洞利用",
-      "summary": "未知威脅行為者在利用Marimo開源Python筆記本框架的遠端程式碼執行漏洞（CVE-2026-39987）後，使用LLM代理（AI Agent）自動執行後滲透行動，包含橫向移動和資料外洩。這是首次觀察到攻擊者在真實環境中使用AI代理進行後滲透自動化，標誌著AI輔助攻擊的新里程碑。",
-      "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/05/attackers-use-llm-agent-for-post.html",
-      "date": "2026-05-29"
-    },
-    {
-      "title": "俄羅斯新型APT組織GREYVIBE以AI驅動的網路攻擊持續鎖定烏克蘭",
-      "severity": "high",
-      "event_type": "APT活動",
-      "summary": "一個此前未有記錄的威脅行為者GREYVIBE被歸因於自2025年8月起持續針對烏克蘭及相關實體的攻擊活動。GREYVIBE的特色在於大規模使用AI工具輔助攻擊，手法包含AI生成的魚叉式網路釣魚、惡意程式部署及關鍵基礎設施攻擊，代表AI在國家級網路作戰中的深度應用。",
-      "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/05/new-russian-linked-greyvibe-targets.html",
-      "date": "2026-05-29"
-    },
-    {
-      "title": "惡意npm套件以依賴混淆攻擊竊取開發者雲端憑證及CI/CD機密",
-      "severity": "high",
-      "event_type": "供應鏈攻擊",
-      "summary": "微軟發現33個惡意npm套件以依賴混淆（Dependency Confusion）手法攻擊開發者環境，竊取雲端憑證和CI/CD管線機密。另有惡意Sicoob NuGet套件假冒巴西合作金融系統SDK，竊取銀行客戶端憑證。攻擊者將開發者環境作為進入企業生產系統的跳板。",
-      "source": "Microsoft Security Blog",
-      "url": "https://www.microsoft.com/en-us/security/blog/",
-      "date": "2026-05-30"
-    },
-    {
-      "title": "北韓Kimsuky部署新型HTTPSpy惡意程式，擴大利用VS Code Tunnels及HelloDoor後門",
-      "severity": "high",
-      "event_type": "APT活動",
-      "summary": "北韓國家支持的APT組織Kimsuky（Velvet Chollima）針對南韓軍事與企業實體發動新一波攻擊，部署新型HTTPSpy惡意程式，並擴大使用VS Code遠端隧道（Tunnels）及HelloDoor後門進行持久化。此手法利用合法開發工具規避端點偵測。",
-      "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/05/kimsuky-deploys-httpspy-expands-arsenal.html",
-      "date": "2026-05-29"
-    },
-    {
-      "title": "CrowdStrike聯合Google及Shadowserver瓦解Glassworm開源供應鏈殭屍網路",
-      "severity": "medium",
-      "event_type": "執法行動",
-      "summary": "CrowdStrike與Google及Shadowserver合作瓦解Glassworm殭屍網路，該網路專門針對開源軟體供應鏈發動攻擊，已感染數百個套件及倉庫。此次行動剝奪了威脅行為者的基礎設施存取，但突顯出開源生態系統面臨的持續安全威脅。",
-      "source": "CyberScoop",
-      "url": "https://cyberscoop.com/crowdstrike-glassworm-botnet-takedown/",
-      "date": "2026-05-27"
-    },
-    {
-      "title": "歐盟《網路韌性法案》（CRA）漏洞通報義務將於2026年9月正式強制執行",
-      "severity": "medium",
-      "event_type": "法規合規",
-      "summary": "歐盟《網路韌性法案》（CRA）第14條「漏洞通報義務」將於2026年9月11日正式強制執行。所有進入歐盟市場的具數位功能產品，若發現被積極利用的漏洞，須強制通報並管理軟體物料清單（SBOM）。全球聯網製造商面臨合規壓力，台灣科技業者亦受波及。",
-      "source": "TWCERT/CC 資安新聞",
-      "url": "https://www.twcert.org.tw/",
-      "date": "2026-05-29"
     }
   ],
   "vulnerabilities": [
     {
-      "cve_id": "CVE-2026-20182",
-      "title": "Cisco Catalyst SD-WAN Manager 身份驗證繞過漏洞",
-      "cvss": 10.0,
-      "severity": "critical",
-      "vendor": "Cisco",
-      "product": "Catalyst SD-WAN Manager",
-      "description": "未經驗證的遠端攻擊者可透過發送特製請求繞過身份驗證機制，取得高權限帳號管理權限。UAT-8616組織已積極利用此滿分漏洞發動攻擊。",
-      "in_kev": true,
-      "kev_due_date": "立即修補",
-      "priority": "P1 — 立即修補"
-    },
-    {
-      "cve_id": "CVE-2026-0257",
-      "title": "Palo Alto Networks PAN-OS GlobalProtect 身份驗證繞過漏洞",
-      "cvss": 7.8,
-      "severity": "high",
-      "vendor": "Palo Alto Networks",
-      "product": "PAN-OS / Prisma Access",
-      "description": "攻擊者可繞過安全限制並建立未授權的 VPN 連線，已遭野外積極利用。CISA KEV 要求聯邦機構於 2026-06-01 前完成修補。",
-      "in_kev": true,
-      "kev_due_date": "2026-06-01",
-      "priority": "P1 — 立即修補"
-    },
-    {
-      "cve_id": "CVE-2026-48027",
-      "title": "Nx Console 嵌入惡意程式碼漏洞（供應鏈攻擊）",
-      "cvss": 9.8,
-      "severity": "critical",
-      "vendor": "Nx",
-      "product": "Nx Console (npm)",
-      "description": "惡意版本的 Nx Console 被發布至 npm，可從磁碟及記憶體中竊取開發者憑證（含 API 金鑰、雲端憑證）。",
-      "in_kev": true,
-      "kev_due_date": "2026-06-10",
-      "priority": "P1 — 立即移除惡意版本"
-    },
-    {
-      "cve_id": "CVE-2026-45321",
-      "title": "TanStack 嵌入惡意程式碼漏洞（供應鏈攻擊）",
-      "cvss": 9.8,
-      "severity": "critical",
-      "vendor": "TanStack",
-      "product": "TanStack (npm)",
-      "description": "惡意版本被發布至 npm 以竊取憑證，允許在受信任身份下發布憑證竊取惡意程式。",
-      "in_kev": true,
-      "kev_due_date": "2026-06-10",
-      "priority": "P1 — 立即移除惡意版本"
-    },
-    {
       "cve_id": "CVE-2026-48172",
-      "title": "LiteSpeed cPanel Plugin 權限提升漏洞",
-      "cvss": 8.8,
-      "severity": "high",
+      "title": "網站主機的LiteSpeed cPanel外掛可能被取得最高權限，已遭利用，請主機商更新到外掛2.4.8、WHM外掛5.3.2.0",
+      "cvss": 9.8,
+      "severity": "critical",
       "vendor": "LiteSpeed",
-      "product": "LiteSpeed cPanel Plugin",
-      "description": "任何 cPanel 使用者帳號均可濫用此漏洞，以 root 權限執行任意腳本。已列入 CISA KEV。",
-      "in_kev": true,
-      "kev_due_date": "2026-05-29",
-      "priority": "P1 — 立即修補"
+      "product": "LiteSpeed cPanel外掛2.4.7之前的版本",
+      "description": "6月又有新的漏洞遭利用，所以要用標題列的版本。網站放在虛擬主機的公司，請問主機商更新了沒有。"
     },
     {
       "cve_id": "CVE-2026-8398",
-      "title": "Daemon Tools Lite 嵌入惡意程式碼漏洞",
-      "cvss": 8.5,
-      "severity": "high",
-      "vendor": "Daemon",
-      "product": "Daemon Tools Lite",
-      "description": "對機密性、完整性及可用性具高度影響的未知漏洞，已被積極利用。已列入 CISA KEV。",
-      "in_kev": true,
-      "kev_due_date": "2026-05-30",
-      "priority": "P1 — 立即修補"
+      "title": "從DAEMON Tools官網下載的安裝檔曾含惡意程式，已遭利用，裝過12.5.0.2421到12.5.0.2434的電腦請重灌",
+      "cvss": 9.8,
+      "severity": "critical",
+      "vendor": "Daemon Tools",
+      "product": "DAEMON Tools Lite 12.5.0.2421到12.5.0.2434（Windows）",
+      "description": "漏洞紀錄沒有寫哪一版是乾淨的。不需要這個軟體的，直接移除。"
     },
     {
-      "cve_id": "CVE-2026-39987",
-      "title": "Marimo Python Notebook 遠端程式碼執行漏洞",
-      "cvss": 9.0,
+      "cve_id": "CVE-2026-0257",
+      "title": "Palo Alto防火牆的VPN可被繞過登入，已有勒索軟體使用，請更新到原廠最新的版本",
+      "cvss": 9.1,
       "severity": "critical",
-      "vendor": "Marimo",
-      "product": "Marimo (Python Notebook Framework)",
-      "description": "攻擊者可在可公開存取的 Marimo 伺服器上執行任意程式碼，已被利用於部署 LLM 代理執行後滲透自動化行動。",
-      "in_kev": false,
-      "priority": "P2 — 儘速修補"
+      "vendor": "Palo Alto Networks",
+      "product": "PAN-OS 10.2到12.1，有開GlobalProtect的防火牆",
+      "description": "9.1分是NVD的評分。5月的更新修好這個漏洞，10月和12月又有新的漏洞遭利用，請維護廠商確認現在該裝哪一版。"
     }
   ],
   "threat_trends": {
-    "summary": "本週威脅態勢以AI輔助攻擊與供應鏈攻擊為核心雙主軸。AI工具不再只是防守工具，已成為攻擊者自動化後滲透、生成釣魚內容、規模化部署攻擊的核心武器。供應鏈攻擊從開源套件（npm/NuGet）擴展到企業服務（EVERY8D），顯示攻擊者正系統性地尋找軟體供應鏈中的薄弱環節。裝置碼釣魚作為MFA繞過的新手法急速升溫，傳統MFA防護效果受到嚴峻挑戰。",
+    "summary": "本週的事件多半不是自己的主機直接被入侵：簡訊廠商、軟體官網和開發流程，都可能讓客人的資料流出去。",
+    "active_actors": [],
     "attack_techniques": [
-      "AI代理後滲透自動化（LLM-powered post-exploitation）",
-      "裝置碼釣魚繞過MFA（Device Code Phishing / OAuth Abuse）",
-      "依賴混淆供應鏈攻擊（Dependency Confusion）",
-      "VS Code Tunnels合法工具濫用（Living off the Land）",
-      "PhaaS平台規模化釣魚攻擊",
-      "滿分漏洞遠端身份驗證繞過（CVSS 10.0 Auth Bypass）"
-    ],
-    "active_actors": [
-      {
-        "name": "UAT-8616",
-        "origin": "未知",
-        "target": "SD-WAN基礎設施",
-        "technique": "CVE-2026-20182 Authentication Bypass"
-      },
-      {
-        "name": "GREYVIBE",
-        "origin": "俄羅斯",
-        "target": "烏克蘭政府與關鍵基礎設施",
-        "technique": "AI驅動APT攻擊、魚叉式網路釣魚"
-      },
-      {
-        "name": "Kimsuky (Velvet Chollima)",
-        "origin": "北韓",
-        "target": "南韓軍事與企業",
-        "technique": "HTTPSpy惡意程式 + VS Code Tunnels + HelloDoor後門"
-      }
+      "簡訊代發平台疑似遭駭，影響使用它的公司",
+      "在官方安裝檔裡放進惡意程式",
+      "攻擊沒有防火牆保護、沒有更新的刷卡機"
     ]
   },
   "action_items": [
     {
       "priority": "high",
-      "action": "【P1】立即套用 Cisco Catalyst SD-WAN（CVE-2026-20182，CVSS 10.0）修補程式，此漏洞已遭積極利用，允許未授權遠端存取，台灣TWCERT/CC已發緊急公告。"
+      "action": "用EVERY8D或其他簡訊平台：確認有沒有受影響，更換後台密碼和串接金鑰。"
     },
     {
       "priority": "high",
-      "action": "【P1】立即套用 Palo Alto PAN-OS GlobalProtect（CVE-2026-0257）修補程式，CISA KEV截止日期為2026-06-01（今日），所有使用PAN-OS的組織應優先處理。"
+      "action": "查公司電腦有沒有裝DAEMON Tools，4月到5月初下載或裝過的先斷網再重灌。"
     },
     {
       "priority": "high",
-      "action": "【P1】稽核 npm/NuGet 依賴項，移除 Nx Console（CVE-2026-48027）及 TanStack（CVE-2026-45321）受感染惡意版本，並立即撤銷可能外洩的雲端憑證及API金鑰。"
-    },
-    {
-      "priority": "high",
-      "action": "【P1】評估台灣業務中使用EVERY8D簡訊平台的系統，立即稽核第三方簡訊服務供應商的存取權限，並依F-ISAC指引啟動事件應變程序。"
+      "action": "使用Palo Alto防火牆：請維護廠商更新到原廠最新的版本，並檢查VPN登入紀錄。"
     },
     {
       "priority": "medium",
-      "action": "【P2】部署條件式存取（Conditional Access）政策，偵測並阻斷裝置碼釣魚（Device Code Phishing）OAuth濫用行為；考慮停用非必要的裝置碼授權流程。"
+      "action": "請開發廠商把測試機裡的真實客戶資料換成假資料，程式碼庫設成私有。"
     },
     {
       "priority": "medium",
-      "action": "【P2】更新 LiteSpeed cPanel Plugin（CVE-2026-48172）及 Daemon Tools Lite（CVE-2026-8398），兩者均已列入CISA KEV且截止日期已過。"
-    },
-    {
-      "priority": "medium",
-      "action": "【P2】強化開發環境安全：實施CI/CD機密掃描（secret scanning）、建立私有套件倉庫並設定優先使用內部套件，防範依賴混淆攻擊。"
-    },
-    {
-      "priority": "low",
-      "action": "【P3】盤點出口歐盟市場的產品清單，啟動SBOM管理流程及漏洞通報機制，為2026年9月CRA第14條漏洞通報義務完成合規準備。"
-    },
-    {
-      "priority": "low",
-      "action": "【P3】訂閱TWCERT/CC及F-ISAC資安警訊，持續監控GREYVIBE及Kimsuky的入侵指標（IoC），並針對VS Code Tunnels異常使用進行監控。"
+      "action": "把刷卡機、門禁和監視器列進清單，改掉出廠密碼，放在獨立的網路。"
     }
   ],
   "terms": [
     {
-      "term": "殭屍網路",
-      "term_en": "Botnet",
-      "term_zh": "殭屍網路",
-      "definition": "由攻擊者控制的大量受感染電腦組成的網路",
-      "id": "botnet",
-      "url": "https://glossary.astroicers.link/glossary/botnet"
-    },
-    {
-      "term": "命令與控制 (C2)",
-      "term_en": "C2",
-      "term_zh": "命令與控制",
-      "definition": "攻擊者用來遠端控制受感染系統的基礎設施",
-      "id": "c2",
-      "url": "https://glossary.astroicers.link/glossary/c2"
-    },
-    {
-      "term": "供應鏈攻擊",
-      "term_en": "Supply Chain Attack",
-      "term_zh": "供應鏈攻擊",
-      "definition": "透過入侵軟體供應商來攻擊最終用戶的手法",
-      "id": "supply_chain_attack",
-      "url": "https://glossary.astroicers.link/glossary/supply_chain_attack"
-    },
-    {
-      "term": "多因子驗證 (MFA)",
-      "term_en": "MFA",
-      "term_zh": "多因子驗證",
-      "definition": "要求使用者提供兩種以上驗證因子的身分驗證方式",
-      "id": "mfa",
-      "url": "https://glossary.astroicers.link/glossary/mfa"
-    },
-    {
-      "term": "已知遭利用漏洞清單 (KEV)",
-      "term_en": "KEV",
-      "term_zh": "已知遭利用漏洞清單",
-      "definition": "CISA 維護的已確認遭實際利用的漏洞清單",
-      "id": "kev",
+      "term": "已遭利用漏洞清單（KEV）",
+      "definition": "美國CISA公布、確認已有人利用的漏洞清單",
       "url": "https://glossary.astroicers.link/glossary/kev"
     },
     {
-      "term": "釣魚即服務 (PhaaS)",
-      "term_en": "PhaaS",
-      "term_zh": "釣魚即服務",
-      "definition": "以訂閱制提供網路釣魚攻擊套件的服務",
-      "id": "phaas",
-      "url": "https://glossary.astroicers.link/glossary/phaas"
+      "term": "供應鏈攻擊（Supply Chain Attack）",
+      "definition": "先入侵供應商，再藉此取得客戶的資料或系統",
+      "url": "https://glossary.astroicers.link/glossary/supply_chain_attack"
     },
     {
-      "term": "裝置碼釣魚攻擊",
-      "term_en": "Device Code Phishing",
-      "term_zh": "裝置碼釣魚攻擊",
-      "definition": "利用OAuth裝置碼流程繞過MFA的釣魚手法",
-      "id": "device_code_phishing",
-      "url": "https://glossary.astroicers.link/glossary/device_code_phishing"
-    },
-    {
-      "term": "依賴混淆攻擊",
-      "term_en": "Dependency Confusion",
-      "term_zh": "依賴混淆攻擊",
-      "definition": "在公開套件庫發布同名套件以取代私有套件",
-      "id": "dependency_confusion",
-      "url": "https://glossary.astroicers.link/glossary/dependency_confusion"
-    },
-    {
-      "term": "軟體物料清單 (SBOM)",
-      "term_en": "SBOM",
-      "term_zh": "軟體物料清單",
-      "definition": "列出軟體所有元件與依賴關係的清冊",
-      "id": "sbom",
-      "url": "https://glossary.astroicers.link/glossary/sbom"
-    },
-    {
-      "term": "Kimsuky",
-      "term_en": "Kimsuky",
-      "term_zh": "Kimsuky",
-      "definition": "北韓針對南韓的網路間諜組織",
-      "id": "kimsuky",
-      "url": "https://glossary.astroicers.link/glossary/kimsuky"
+      "term": "虛擬私人網路（VPN）",
+      "definition": "讓人從外面安全連回公司網路的加密通道",
+      "url": "https://glossary.astroicers.link/glossary/vpn"
     }
   ],
   "references": [
     {
-      "title": "iThome 資安週報 0525~0529：EVERY8D遭駭供應鏈危機",
-      "url": "https://www.ithome.com.tw/news/176215"
+      "title": "簡訊代發平台EVERY8D疑似遭駭 數發部啟動行政檢查，數位發展部數位產業署，115年5月30日",
+      "url": "https://moda.gov.tw/ADI/news/latest-news/19820"
     },
     {
-      "title": "TWCERT/CC：UAT-8616鎖定Cisco Catalyst SD-WAN滿分漏洞",
-      "url": "https://www.twcert.org.tw/"
+      "title": "高德地圖等4款中製App資安檢測結果，數位發展部資通安全署，115年5月27日",
+      "url": "https://moda.gov.tw/ACS/press/news/press/19790"
     },
     {
-      "title": "The Hacker News：PAN-OS GlobalProtect CVE-2026-0257積極利用",
-      "url": "https://thehackernews.com/2026/05/pan-os-globalprotect-authentication.html"
+      "title": "資安週報第47期，國家資通安全研究院，115年6月4日",
+      "url": "https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/9dba356b-0f64-4c47-93bf-30b437dc57e1/"
     },
     {
-      "title": "The Hacker News：Dutch Authorities Dismantle 17M-Device Botnet",
-      "url": "https://thehackernews.com/2026/05/dutch-authorities-dismantle-botnet.html"
+      "title": "CVE-2026-8398 漏洞紀錄，NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-8398"
     },
     {
-      "title": "CISA Known Exploited Vulnerabilities Catalog",
-      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+      "title": "CVE-2026-48172 漏洞紀錄，NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-48172"
     },
     {
-      "title": "Microsoft Security Blog：Malicious npm packages abuse dependency confusion",
-      "url": "https://www.microsoft.com/en-us/security/blog/"
+      "title": "CVE-2026-54420 漏洞紀錄，NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-54420"
     },
     {
-      "title": "The Hacker News：GREYVIBE Russia-Linked AI-Powered Cyberattacks on Ukraine",
-      "url": "https://thehackernews.com/2026/05/new-russian-linked-greyvibe-targets.html"
+      "title": "CVE-2026-0257 漏洞紀錄，NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-0257"
     },
     {
-      "title": "The Hacker News：Kimsuky Deploys HTTPSpy with VS Code Tunnels",
-      "url": "https://thehackernews.com/2026/05/kimsuky-deploys-httpspy-expands-arsenal.html"
-    },
-    {
-      "title": "The Hacker News：LLM Agent Post-Exploitation via Marimo CVE-2026-39987",
-      "url": "https://thehackernews.com/2026/05/attackers-use-llm-agent-for-post.html"
-    },
-    {
-      "title": "The Hacker News：ChatGPhish Vulnerability in ChatGPT",
-      "url": "https://thehackernews.com/2026/05/chatgphish-vulnerability-turns-chatgpt.html"
-    },
-    {
-      "title": "CyberScoop：CrowdStrike Disrupts Glassworm Botnet Targeting Open-Source Supply Chain",
-      "url": "https://cyberscoop.com/crowdstrike-glassworm-botnet-takedown/"
-    },
-    {
-      "title": "TWCERT/CC：歐盟CRA強制合規SBOM管理新挑戰",
-      "url": "https://www.twcert.org.tw/"
+      "title": "CVE-2026-0342 漏洞紀錄，NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-0342"
     }
+  ],
+  "source_notes": [
+    "數位發展部、資安署和數位產業署的資料，依數位發展部的政府網站資料開放宣告使用。資安院的資料為引用，文件名和網址列在上面。本刊的內容和建議是坤安科技寫的，不代表引用的公司或機關的立場。",
+    "漏洞編號和說明整理自CVE清單和美國國家漏洞資料庫（NVD）。This product uses data from the NVD API but is not endorsed or certified by the NVD.",
+    "CVE is a trademark of The MITRE Corporation. Copyright © 1999-2026, The MITRE Corporation. CVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy."
   ]
 }
