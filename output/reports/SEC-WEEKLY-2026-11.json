@@ -1,613 +1,200 @@
 {
-  "title": "資安週報 - 第11週",
+  "title": "資安週報 2026/03/09 - 2026/03/15",
   "report_id": "SEC-WEEKLY-2026-11",
   "period": {
-    "start": "2026-03-10",
-    "end": "2026-03-16"
+    "start": "2026-03-09",
+    "end": "2026-03-15"
   },
   "publish_date": "2026-03-16",
+  "intro": "本週Chrome有兩個漏洞已遭利用，自動化工具n8n去年12月公布的漏洞也被列入已遭利用清單。新美齊公告部分系統遭攻擊。中小企業先做兩件事：全公司把Chrome重新啟動一次；確認公司有沒有人在用n8n，有就更新。（本期在2026年12月30日重寫，改用機關的公告和漏洞紀錄。文中的版本號是最低要更新到的版本，現在請直接裝原廠最新的版本。）",
   "summary": {
-    "total_events": 15,
-    "total_vulnerabilities": 20,
-    "threat_level": "elevated"
+    "total_events": 5,
+    "total_vulnerabilities": 5,
+    "threat_level": "high"
   },
   "events": [
     {
-      "title": "OpenClaw AI Agent Flaws Could Enable Prompt Injection and Data Exfiltration",
-      "summary": "China's National Computer Network Emergency Response Technical Team (CNCERT) has issued a warning about the security stemming from the use of OpenClaw (formerly Clawdbot and Moltbot), an open-source a...",
-      "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/03/openclaw-ai-agent-flaws-could-enable.html",
-      "severity": "medium",
-      "event_type": "security_incident",
-      "affected_industries": [
-        "technology"
-      ],
-      "recommendations": [
-        "持續關注後續發展"
-      ]
-    },
-    {
-      "title": "GlassWorm Supply-Chain Attack Abuses 72 Open VSX Extensions to Target Developers",
-      "summary": "Cybersecurity researchers have flagged a new iteration of the GlassWorm campaign that they say represents a \"significant escalation\" in how it propagates through the Open VSX registry.\n\"Instead of req...",
-      "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/03/glassworm-supply-chain-attack-abuses-72.html",
-      "severity": "medium",
-      "event_type": "security_incident",
-      "affected_industries": [
-        "technology"
-      ],
-      "recommendations": [
-        "持續關注後續發展"
-      ]
-    },
-    {
-      "title": "Chinese Hackers Target Southeast Asian Militaries with AppleChris and MemFun Malware",
-      "summary": "A suspected China-based cyber espionage operation has targeted Southeast Asian military organizations as part of a state-sponsored campaign that dates back to at least 2020.\nPalo Alto Networks Unit 42...",
-      "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/03/chinese-hackers-target-southeast-asian.html",
-      "severity": "medium",
-      "event_type": "security_incident",
-      "affected_industries": [
-        "technology"
-      ],
-      "recommendations": [
-        "持續關注後續發展"
-      ]
-    },
-    {
-      "title": "Iran-Backed Hackers Claim Wiper Attack on Medtech Firm Stryker",
-      "summary": "A hacktivist group with links to Iran's intelligence agencies is claiming responsibility for a data-wiping attack against Stryker, a global medical technology company based in Michigan. News reports o...",
-      "source": "Krebs on Security",
-      "url": "https://krebsonsecurity.com/2026/03/iran-backed-hackers-claim-wiper-attack-on-medtech-firm-stryker/",
-      "severity": "medium",
-      "event_type": "security_incident",
-      "affected_industries": [
-        "technology"
-      ],
-      "recommendations": [
-        "持續關注後續發展"
-      ]
-    },
-    {
-      "title": "Microsoft Patch Tuesday, March 2026 Edition",
-      "summary": "Microsoft Corp. today pushed security updates to fix at least 77 vulnerabilities in its Windows operating systems and other software. There are no pressing \"zero-day\" flaws this month (compared to Feb...",
-      "source": "Krebs on Security",
-      "url": "https://krebsonsecurity.com/2026/03/microsoft-patch-tuesday-march-2026-edition/",
-      "severity": "medium",
-      "event_type": "security_incident",
-      "affected_industries": [
-        "technology"
-      ],
-      "recommendations": [
-        "持續關注後續發展"
-      ]
-    },
-    {
-      "title": "Loblaw Data Breach Impacts Customer Information",
-      "summary": "<p>Personal information such as names, email addresses, and phone numbers was accessed by hackers.</p>\n<p>The post <a href=\"https://www.securityweek.com/loblaw-data-breach-impacts-customer-information...",
-      "source": "SecurityWeek",
-      "url": "https://www.securityweek.com/loblaw-data-breach-impacts-customer-information/",
-      "severity": "medium",
-      "event_type": "security_incident",
-      "affected_industries": [
-        "technology"
-      ],
-      "recommendations": [
-        "持續關注後續發展"
-      ]
-    },
-    {
-      "title": "Critical HPE AOS-CX Vulnerability Allows Admin Password Resets",
-      "summary": "<p>The vulnerability can be exploited remotely, without authentication, to circumvent existing authentication controls.</p>\n<p>The post <a href=\"https://www.securityweek.com/critical-hpe-aos-cx-vulner...",
-      "source": "SecurityWeek",
-      "url": "https://www.securityweek.com/critical-hpe-aos-cx-vulnerability-allows-admin-password-resets/",
+      "title": "Chrome兩個漏洞已遭利用，請更新並重新啟動瀏覽器",
       "severity": "high",
-      "event_type": "security_incident",
-      "affected_industries": [
-        "technology"
-      ],
-      "recommendations": [
-        "持續關注後續發展"
-      ]
+      "event_type": "漏洞利用",
+      "summary": "CVE-2026-3909和CVE-2026-3910都在3月13日公布，評分都是8.8，CISA同一天列入已遭利用漏洞清單。前一個出在畫面繪圖的元件，後一個出在執行網頁程式的元件，兩個都可以用惡意網頁觸發。更新到146.0.7680.80或更新的版本，兩個就都修好。",
+      "viewpoint": "Chrome平常會自己下載更新，但要重新啟動才會換成新版。我們認為小公司最容易漏的就是這一步，因為員工的分頁可能一開就是好幾天。建議約一個時間，請全公司關掉Chrome再打開，並到「關於Google Chrome」看版本。其他瀏覽器也各自檢查一次更新。",
+      "source": "NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-3909",
+      "date": "2026-03-13"
     },
     {
-      "title": "Starbucks Data Breach Impacts Employees",
-      "summary": "<p>Starbucks said the incident involved phishing attacks targeting an employee portal, affecting hundreds.</p>\n<p>The post <a href=\"https://www.securityweek.com/starbucks-data-breach-impacts-employees...",
-      "source": "SecurityWeek",
-      "url": "https://www.securityweek.com/starbucks-data-breach-impacts-employees/",
-      "severity": "medium",
-      "event_type": "security_incident",
-      "affected_industries": [
-        "technology"
-      ],
-      "recommendations": [
-        "持續關注後續發展"
-      ]
+      "title": "自動化工具n8n的漏洞已遭利用，登入的人可能執行任意程式",
+      "severity": "critical",
+      "event_type": "漏洞利用",
+      "summary": "n8n把不同的服務串在一起，自動跑流程。CVE-2025-68613讓已經登入的使用者，透過流程裡的運算式執行程式。這個漏洞在2025年12月公布，1.120.4、1.121.1和1.122.0已修好；CISA在2026年3月11日把它列入已遭利用漏洞清單。GitHub給9.9分，NVD給8.8分。",
+      "viewpoint": "這類工具常存著信箱、雲端硬碟和收款服務的金鑰，我們認為真正的風險是它能打開多少扇門。建議更新後做三件事：登入頁不要開放到網際網路；先把流程轉到現任同事的帳號，再刪掉離職和共用的帳號；重要金鑰一把一把換，換完測試流程有沒有正常跑。不知道公司有沒有用，就問負責自動化或行銷的同事。",
+      "source": "NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-68613",
+      "date": "2026-03-11"
     },
     {
-      "title": "Fake PoCs, Misunderstood Risks Cause Cisco SD-WAN Chaos",
-      "summary": "The excitement around Cisco's latest SD-WAN bugs has inspired some light fraud, misunderstandings, and overlooked risks.",
-      "source": "Dark Reading",
-      "url": "https://www.darkreading.com/vulnerabilities-threats/fake-pocs-risks-cisco-sd-wan",
+      "title": "新美齊部分系統遭網路攻擊，請外部專家協助",
       "severity": "medium",
-      "event_type": "security_incident",
-      "affected_industries": [
-        "technology"
-      ],
-      "recommendations": [
-        "持續關注後續發展"
-      ]
+      "event_type": "入侵事件",
+      "summary": "資安院第36期資安週報整理的公司公告中，新美齊在3月15日說有一部分電腦系統受到攻擊，已啟動防禦和復原，請外部資安專家協助，並會追查原因。公司評估對財務、業務和營運沒有重大影響。整理的內容沒有寫攻擊手法，也沒有提到資料有沒有外洩。",
+      "viewpoint": "3月15日是星期日。我們建議拿這個情境問自己：週末系統全部打不開，先打給誰、星期一怎麼接單和收款？把維護廠商的緊急電話和備份放在哪裡印在紙上，因為到時候電腦可能也打不開。另外找一天實際還原一次備份，確認真的救得回來。",
+      "source": "國家資通安全研究院",
+      "url": "https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/3d2068fd-1257-4cb0-ae3f-5344de6ae9d1/",
+      "date": "2026-03-15"
     },
     {
-      "title": "The Data Gap: Why Nonprofit Cyber Incidents Go Underreported",
-      "summary": "Threat actors target nonprofits due to security gaps and highly coveted information, but a lack of sufficient data makes it difficult to grasp the entire picture.",
-      "source": "Dark Reading",
-      "url": "https://www.darkreading.com/threat-intelligence/data-gap-why-nonprofit-cyber-incidents-go-underreported",
+      "title": "FBI提醒：家裡和小公司的網路，可能被拿去幫罪犯掩護",
       "severity": "medium",
-      "event_type": "security_incident",
-      "affected_industries": [
-        "technology"
-      ],
-      "recommendations": [
-        "持續關注後續發展"
-      ]
+      "event_type": "殭屍網路",
+      "summary": "FBI在3月12日發布公告，說明罪犯會借用一般家庭和小公司的網路位址，讓自己的連線看起來像普通人。網路被借走的原因，包括有些免費VPN（條款裡藏著同意）、宣稱分享網路就能賺錢的App、盜版軟體和影片，也可能是買到之前就被動過手腳的電視盒和連網設備。",
+      "viewpoint": "別人用你的網路做壞事，先被查到的會是你公司的網路位址（IP）。我們認為辦公室最該注意的是沒有人管的東西：會議室的電視盒、來路不明的攝影機、員工自己裝的免費VPN。說不出誰買的、做什麼用的，先拔掉；要留的，更新後放到訪客網路，和公司電腦分開。分開能保護電腦，但擋不住設備被借去連線，所以來路不明的還是別用。",
+      "source": "FBI網路犯罪申訴中心（IC3）",
+      "url": "https://www.ic3.gov/PSA/2026/PSA260312",
+      "date": "2026-03-12"
     },
     {
-      "title": "Cyberattackers Don't Care About Good Causes",
-      "summary": "Sightline Security's founder and advisory board discuss how cybersecurity poses significant problems for nonprofits and suggest ways the industry can help.",
-      "source": "Dark Reading",
-      "url": "https://www.darkreading.com/cyber-risk/cyberattackers-dont-care-about-good-causes",
+      "title": "FBI警告：有人假冒市政府人員，寄信催繳許可規費",
       "severity": "medium",
-      "event_type": "security_incident",
-      "affected_industries": [
-        "technology"
-      ],
-      "recommendations": [
-        "持續關注後續發展"
-      ]
-    },
-    {
-      "title": "Upcoming Speaking Engagements",
-      "summary": "<p>This is a current list of where and when I am scheduled to speak:</p>\n<ul>\n<li>I’m giving the <a href=\"https://www.chu.cam.ac.uk/event/computer-science-lecture-2026/\">Ross Anderson Lecture</a> at t...",
-      "source": "Schneier on Security",
-      "url": "https://www.schneier.com/blog/archives/2026/03/upcoming-speaking-engagements-54.html",
-      "severity": "medium",
-      "event_type": "security_incident",
-      "affected_industries": [
-        "technology"
-      ],
-      "recommendations": [
-        "持續關注後續發展"
-      ]
-    },
-    {
-      "title": "Friday Squid Blogging: Increased Squid Population in the Falklands",
-      "summary": "<p>Some <a href=\"https://www.undercurrentnews.com/2026/02/26/encouraging-scientific-survey-boosts-hopes-for-south-atlantic-squid-fishery/\">good news</a>: squid stocks seem to be recovering in the wate...",
-      "source": "Schneier on Security",
-      "url": "https://www.schneier.com/blog/archives/2026/03/friday-squid-blogging-increased-squid-population-in-the-falklands.html",
-      "severity": "medium",
-      "event_type": "security_incident",
-      "affected_industries": [
-        "technology"
-      ],
-      "recommendations": [
-        "持續關注後續發展"
-      ]
-    },
-    {
-      "title": "Academia and the “AI Brain Drain”",
-      "summary": "<p>In 2025, Google, Amazon, Microsoft and Meta collectively spent US$380 billion on building artificial-intelligence tools. That number is expected to surge still higher this year, to $650 billion, to...",
-      "source": "Schneier on Security",
-      "url": "https://www.schneier.com/blog/archives/2026/03/academia-and-the-ai-brain-drain.html",
-      "severity": "medium",
-      "event_type": "security_incident",
-      "affected_industries": [
-        "technology"
-      ],
-      "recommendations": [
-        "持續關注後續發展"
-      ]
-    },
-    {
-      "title": "Interpol's 'Operation Synergia III' Nets 94 Arrests in Major Cybercrime Sweep",
-      "summary": "A new law enforcement operation against phishing and ransomware operators led to the takedown of 45,000 malicious IP addresses",
-      "source": "Infosecurity Magazine",
-      "url": "https://www.infosecurity-magazine.com/news/interpol-operation-synergia3-94/",
-      "severity": "medium",
-      "event_type": "security_incident",
-      "affected_industries": [
-        "technology"
-      ],
-      "recommendations": [
-        "持續關注後續發展"
-      ]
+      "event_type": "詐騙",
+      "summary": "FBI在3月9日發布公告：美國有人假冒市和郡的承辦人員，寄信給正在申請土地使用許可的人，要求補繳費用。他們先從公開的許可資料查到案件，信裡寫著真的案號、地址和承辦人姓名，再附上帳單，要求用匯款、個人對個人的轉帳App或加密貨幣付款。帳單還要對方用電子郵件問付款方式，不要打電話。",
+      "viewpoint": "這是美國的案例，但做法搬到台灣也行得通：標案、公司登記和工程案件，有些資料同樣公開查得到。我們認為，對方說得出案號，不能當成身分證明。建議會計收到補繳通知時，自己從機關官網查電話打過去問；信裡特別要你別打電話，更要打。",
+      "source": "FBI網路犯罪申訴中心（IC3）",
+      "url": "https://www.ic3.gov/PSA/2026/PSA260309",
+      "date": "2026-03-09"
     }
   ],
   "vulnerabilities": [
     {
-      "cve_id": "CVE-2026-3799",
-      "product": "Unknown",
+      "cve_id": "CVE-2026-3909",
+      "title": "Chrome打開惡意網頁就可能受害，已遭利用，請更新到146.0.7680.80或更新的版本並重新啟動",
       "cvss": 8.8,
-      "description": "A flaw has been found in Tenda i3 1.0.0.6(2204). This impacts the function formSetCfm of the file /goform/setcfm. This manipulation of the argument funcpara1 causes stack-based buffer overflow. Remote exploitation of the attack is possible. The exploit has been published and may be used.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-3799",
-      "in_kev": false,
-      "priority": "high",
-      "status": "active"
-    },
-    {
-      "cve_id": "CVE-2026-3801",
-      "product": "Unknown",
-      "cvss": 8.8,
-      "description": "A vulnerability was found in Tenda i3 1.0.0.6(2204). Affected by this vulnerability is the function formSetAutoPing of the file /goform/setAutoPing. Performing a manipulation of the argument ping1/ping2 results in stack-based buffer overflow. The attack is possible to be carried out remotely. The exploit has been made public and could be used.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-3801",
-      "in_kev": false,
-      "priority": "high",
-      "status": "active"
-    },
-    {
-      "cve_id": "CVE-2026-3802",
-      "product": "Unknown",
-      "cvss": 8.8,
-      "description": "A vulnerability was determined in Tenda i3 1.0.0.6(2204). Affected by this issue is the function formexeCommand of the file /goform/exeCommand. Executing a manipulation of the argument cmdinput can lead to stack-based buffer overflow. The attack may be performed from remote. The exploit has been publicly disclosed and may be utilized.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-3802",
-      "in_kev": false,
-      "priority": "high",
-      "status": "active"
-    },
-    {
-      "cve_id": "CVE-2026-3803",
-      "product": "Unknown",
-      "cvss": 8.8,
-      "description": "A vulnerability was identified in Tenda i3 1.0.0.6(2204). This affects the function formWifiMacFilterGet of the file /goform/WifiMacFilterGet. The manipulation of the argument index leads to stack-based buffer overflow. It is possible to initiate the attack remotely. The exploit is publicly available and might be used.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-3803",
-      "in_kev": false,
-      "priority": "high",
-      "status": "active"
-    },
-    {
-      "cve_id": "CVE-2026-3804",
-      "product": "Unknown",
-      "cvss": 8.8,
-      "description": "A security flaw has been discovered in Tenda i3 1.0.0.6(2204). This vulnerability affects the function formWifiMacFilterSet of the file /goform/WifiMacFilterSet. The manipulation of the argument index results in stack-based buffer overflow. It is possible to launch the attack remotely. The exploit has been released to the public and may be used for attacks.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-3804",
-      "in_kev": false,
-      "priority": "high",
-      "status": "active"
-    },
-    {
-      "cve_id": "CVE-2026-3807",
-      "product": "Unknown",
-      "cvss": 8.8,
-      "description": "A security vulnerability has been detected in Tenda FH1202 1.2.0.14(408). Impacted is the function formWrlsafeset of the file /goform/AdvSetWrlsafeset. Such manipulation of the argument mit_ssid/mit_ssid_index leads to stack-based buffer overflow. The attack can be launched remotely. The exploit has been disclosed publicly and may be used.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-3807",
-      "in_kev": false,
-      "priority": "high",
-      "status": "active"
-    },
-    {
-      "cve_id": "CVE-2026-3808",
-      "product": "Unknown",
-      "cvss": 8.8,
-      "description": "A vulnerability was detected in Tenda FH1202 1.2.0.14(408). The affected element is the function formWebTypeLibrary of the file /goform/webtypelibrary. Performing a manipulation of the argument webSiteId results in stack-based buffer overflow. The attack may be initiated remotely. The exploit is now public and may be used.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-3808",
-      "in_kev": false,
-      "priority": "high",
-      "status": "active"
-    },
-    {
-      "cve_id": "CVE-2026-3809",
-      "product": "Unknown",
-      "cvss": 8.8,
-      "description": "A flaw has been found in Tenda FH1202 1.2.0.14(408). The impacted element is the function fromNatStaticSetting of the file /goform/NatSaticSetting. Executing a manipulation of the argument page can lead to stack-based buffer overflow. The attack may be launched remotely. The exploit has been published and may be used.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-3809",
-      "in_kev": false,
-      "priority": "high",
-      "status": "active"
-    },
-    {
-      "cve_id": "CVE-2026-3810",
-      "product": "Unknown",
-      "cvss": 8.8,
-      "description": "A vulnerability has been found in Tenda FH1202 1.2.0.14(408). This affects the function fromDhcpListClient of the file /goform/DhcpListClient. The manipulation of the argument page leads to stack-based buffer overflow. Remote exploitation of the attack is possible. The exploit has been disclosed to the public and may be used.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-3810",
-      "in_kev": false,
-      "priority": "high",
-      "status": "active"
-    },
-    {
-      "cve_id": "CVE-2025-41756",
-      "product": "Unknown",
-      "cvss": 8.1,
-      "description": "A low-privileged remote attacker can exploit the ubr-editfile method in wwwubr.cgi, an undocumented and unused API endpoint to write arbitrary files on the system.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-41756",
-      "in_kev": false,
-      "priority": "high",
-      "status": "active"
-    },
-    {
-      "cve_id": "CVE-2025-41757",
-      "product": "Unknown",
-      "cvss": 8.8,
-      "description": "A low-privileged remote attacker can abuse the backup restore functionality of UBR (ubr-restore) which runs with elevated privileges and does not validate the contents of the backup archive to create or overwrite arbitrary files anywhere on the system.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-41757",
-      "in_kev": false,
-      "priority": "high",
-      "status": "active"
-    },
-    {
-      "cve_id": "CVE-2025-41758",
-      "product": "Unknown",
-      "cvss": 8.8,
-      "description": "A low-privileged remote attacker can exploit an arbitrary file write vulnerability in the wwupload.cgi endpoint. Due to path traversal this can lead to overwriting arbitrary files on the device and achieving a full system compromise.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-41758",
-      "in_kev": false,
-      "priority": "high",
-      "status": "active"
-    },
-    {
-      "cve_id": "CVE-2025-41761",
-      "product": "Unknown",
-      "cvss": 7.8,
-      "description": "A low‑privileged local attacker who gains access to the UBR service account (e.g., via SSH) can escalate privileges to obtain full system access. This is due to the service account being permitted to execute certain binaries (e.g., tcpdump and ip) with sudo.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-41761",
-      "in_kev": false,
-      "priority": "medium",
-      "status": "active"
-    },
-    {
-      "cve_id": "CVE-2025-41766",
-      "product": "Unknown",
-      "cvss": 8.8,
-      "description": "A low-privileged remote attacker can trigger a stack-based buffer overflow via a crafted HTTP POST request using the ubr-network method resulting in full device compromise.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-41766",
-      "in_kev": false,
-      "priority": "high",
-      "status": "active"
-    },
-    {
-      "cve_id": "CVE-2025-41767",
-      "product": "Unknown",
-      "cvss": 7.2,
-      "description": "A high-privileged remote attacker can fully compromise the device by abusing an update signature bypass vulnerability in the wwwupdate.cgi method in the web interface of UBR.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-41767",
-      "in_kev": false,
-      "priority": "medium",
-      "status": "active"
-    },
-    {
-      "cve_id": "CVE-2025-41772",
-      "product": "Unknown",
-      "cvss": 7.5,
-      "description": "An unauthenticated remote attacker can obtain valid session tokens because they are exposed in plaintext within the URL parameters of the wwwupdate.cgi endpoint in UBR.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-41772",
-      "in_kev": false,
-      "priority": "medium",
-      "status": "active"
-    },
-    {
-      "cve_id": "CVE-2026-3811",
-      "product": "Unknown",
-      "cvss": 8.8,
-      "description": "A vulnerability was found in Tenda FH1202 1.2.0.14(408). This impacts the function fromP2pListFilter of the file /goform/P2pListFilter. The manipulation of the argument page results in stack-based buffer overflow. The attack can be executed remotely. The exploit has been made public and could be used.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-3811",
-      "in_kev": false,
-      "priority": "high",
-      "status": "active"
-    },
-    {
-      "cve_id": "CVE-2026-3814",
-      "product": "Unknown",
-      "cvss": 8.8,
-      "description": "A security flaw has been discovered in UTT HiPER 810G up to 1.7.7-1711. Affected by this issue is the function strcpy of the file /goform/getOneApConfTempEntry. Performing a manipulation results in buffer overflow. It is possible to initiate the attack remotely. The exploit has been released to the public and may be used for attacks.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-3814",
-      "in_kev": false,
-      "priority": "high",
-      "status": "active"
-    },
-    {
-      "cve_id": "CVE-2026-3815",
-      "product": "Unknown",
-      "cvss": 8.8,
-      "description": "A weakness has been identified in UTT HiPER 810G up to 1.7.7-1711. This affects the function strcpy of the file /goform/formApMail. Executing a manipulation can lead to buffer overflow. It is possible to launch the attack remotely. The exploit has been made available to the public and could be used for attacks.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-3815",
-      "in_kev": false,
-      "priority": "high",
-      "status": "active"
+      "severity": "high",
+      "vendor": "Google",
+      "product": "Chrome（繪圖元件Skia）",
+      "description": "漏洞紀錄裡有146.0.7680.75和146.0.7680.80兩個版本號，請以較新的146.0.7680.80為準。"
     },
     {
       "cve_id": "CVE-2026-3910",
-      "product": "Google/Chromium V8",
-      "cvss": 0.0,
-      "description": "Google Chromium V8 contains an improper restriction of operations within the bounds of a memory buffer vulnerability that could allow a remote attacker to execute arbitrary code inside a sandbox via a crafted HTML page. This vulnerability could affect multiple web browsers that utilize Chromium, including, but not limited to, Google Chrome, Microsoft Edge, and Opera.",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-3910",
-      "in_kev": true,
-      "priority": "critical",
-      "status": "active",
-      "kev_due_date": "2026-03-27"
+      "title": "Chrome打開惡意網頁就可能被執行程式，已遭利用，和上一個一起更新就好",
+      "cvss": 8.8,
+      "severity": "high",
+      "vendor": "Google",
+      "product": "Chrome 146.0.7680.75之前的版本（V8）",
+      "description": "程式會先被限制在瀏覽器的隔離區裡執行。CISA在3月13日列入已遭利用漏洞清單。"
+    },
+    {
+      "cve_id": "CVE-2025-68613",
+      "title": "自動化工具n8n登入後可執行任意程式，已遭利用，請更新到1.120.4、1.121.1、1.122.0或更新的版本",
+      "cvss": 9.9,
+      "severity": "critical",
+      "vendor": "n8n",
+      "product": "n8n 0.211.0到1.120.4之前的版本，和1.121.0",
+      "description": "CISA在3月11日列入已遭利用漏洞清單。9.9分是GitHub評的，NVD評8.8分。"
+    },
+    {
+      "cve_id": "CVE-2026-23813",
+      "title": "HPE Aruba交換器的管理網頁可能不用帳號就能登入，有時還能重設管理員密碼，請更新韌體",
+      "cvss": 9.8,
+      "severity": "critical",
+      "vendor": "HPE",
+      "product": "Aruba AOS-CX系統的交換器",
+      "description": "修好的版本是10.10.1180、10.13.1161、10.16.1030和10.17.1001。還沒更新前，管理網頁只開放給管理用的電腦。"
+    },
+    {
+      "cve_id": "CVE-2026-1603",
+      "title": "電腦管理系統Ivanti Endpoint Manager可能被偷走存在裡面的部分帳號密碼，已遭利用，請更新到2024 SU5",
+      "cvss": 8.6,
+      "severity": "high",
+      "vendor": "Ivanti",
+      "product": "Endpoint Manager 2024 SU5之前的版本",
+      "description": "這是管理電腦的版本，和管理手機的EPMM是不同產品。CISA在3月9日列入已遭利用漏洞清單。8.6分是Ivanti評的，NVD評7.5分。"
     }
   ],
   "threat_trends": {
-    "summary": "本週觀察到多個高風險漏洞和資安事件，建議企業加強監控和防護措施。",
-    "active_actors": [
-      {
-        "name": "APT 組織",
-        "activity": "持續針對關鍵基礎設施進行攻擊"
-      },
-      {
-        "name": "勒索軟體集團",
-        "activity": "攻擊手法日趨精進，要求贖金攀升"
-      }
-    ],
+    "summary": "本週列入已遭利用清單的，有每天在用的瀏覽器，也有去年12月就能修的n8n。詐騙信則開始引用公開紀錄裡的真實案號，看起來更像真的。",
+    "active_actors": [],
     "attack_techniques": [
-      "零日漏洞利用",
-      "供應鏈攻擊",
-      "社交工程",
-      "勒索軟體",
-      "AI 輔助攻擊"
+      "用惡意網頁攻擊沒有更新的瀏覽器",
+      "利用自動化工具的漏洞執行程式",
+      "用公開紀錄裡的真實案號，假冒承辦人員催款"
     ]
   },
   "action_items": [
     {
-      "action": "檢查並更新所有系統安全補丁",
       "priority": "high",
-      "owner": "資安團隊",
-      "deadline": "2026-03-23"
+      "action": "全公司把Chrome關掉再打開，到「關於Google Chrome」確認已經是最新版。"
     },
     {
-      "action": "檢視和強化網路監控措施",
-      "priority": "medium",
-      "owner": "SOC 團隊",
-      "deadline": "2026-03-30"
+      "priority": "high",
+      "action": "使用n8n：更新到最新版，登入頁不要開放到網際網路。流程轉到現任同事的帳號後，再刪掉不用的帳號，並逐一更換存在裡面的重要金鑰。"
     },
     {
-      "action": "進行員工資安意識訓練",
+      "priority": "high",
+      "action": "使用HPE Aruba AOS-CX交換器或Ivanti Endpoint Manager：請維護廠商更新，管理頁面只讓管理用的電腦連得到。"
+    },
+    {
       "priority": "medium",
-      "owner": "HR 部門",
-      "deadline": "2026-04-06"
+      "action": "檢查辦公室有哪些電視盒、攝影機和其他連網設備，沒有人說得出用途的先拔掉，要留的更新後放到訪客網路。"
+    },
+    {
+      "priority": "medium",
+      "action": "收到補繳規費或改匯款帳號的信，從官網查電話打過去確認，不用信裡的電話。"
+    },
+    {
+      "priority": "medium",
+      "action": "找一天實際還原一次備份，並把維護廠商的緊急電話印在紙上。"
     }
   ],
   "terms": [
     {
-      "term": "資料外洩",
-      "term_en": "Data Exfiltration",
-      "term_zh": "資料外洩",
-      "definition": "攻擊者將竊取的資料傳送出目標網路",
-      "id": "data_exfiltration",
-      "url": "https://glossary.astroicers.link/glossary/data_exfiltration"
+      "term": "已遭利用漏洞清單（KEV）",
+      "definition": "美國CISA公布、確認已有人利用的漏洞清單",
+      "url": "https://glossary.astroicers.link/glossary/kev"
     },
     {
-      "term": "網路安全",
-      "term_en": "Cybersecurity",
-      "term_zh": "網路安全",
-      "definition": "保護資訊系統免受網路攻擊的實務與技術",
-      "id": "cybersecurity",
-      "url": "https://glossary.astroicers.link/glossary/cybersecurity"
-    },
-    {
-      "term": "惡意程式",
-      "term_en": "Malware",
-      "term_zh": "惡意程式",
-      "definition": "設計用來損害系統或竊取資料的軟體總稱",
-      "id": "malware",
-      "url": "https://glossary.astroicers.link/glossary/malware"
-    },
-    {
-      "term": "網路間諜活動",
-      "term_en": "Cyber Espionage",
-      "term_zh": "網路間諜活動",
-      "definition": "透過網路入侵竊取機密資訊的活動",
-      "id": "cyber_espionage",
-      "url": "https://glossary.astroicers.link/glossary/cyber_espionage"
-    },
-    {
-      "term": "國家支持的",
-      "term_en": "State-Sponsored",
-      "term_zh": "國家支持的",
-      "definition": "由國家政府資助或指揮的網路行動",
-      "id": "state_sponsored",
-      "url": "https://glossary.astroicers.link/glossary/state_sponsored"
-    },
-    {
-      "term": "資料抹除程式",
-      "term_en": "Wiper",
-      "term_zh": "資料抹除程式",
-      "definition": "專門破壞或刪除資料的惡意程式",
-      "id": "wiper",
-      "url": "https://glossary.astroicers.link/glossary/wiper"
-    },
-    {
-      "term": "駭客行動主義者",
-      "term_en": "Hacktivist",
-      "term_zh": "駭客行動主義者",
-      "definition": "基於政治或社會理念進行網路攻擊的駭客",
-      "id": "hacktivist",
-      "url": "https://glossary.astroicers.link/glossary/hacktivist"
-    },
-    {
-      "term": "零日漏洞",
-      "term_en": "Zero-Day",
-      "term_zh": "零日漏洞",
-      "definition": "尚未有修補程式的漏洞",
-      "id": "zero_day",
-      "url": "https://glossary.astroicers.link/glossary/zero_day"
-    },
-    {
-      "term": "資料外洩事件",
-      "term_en": "Data Breach",
-      "term_zh": "資料外洩事件",
-      "definition": "敏感資料被未授權存取或洩露的安全事件",
-      "id": "data_breach",
-      "url": "https://glossary.astroicers.link/glossary/data_breach"
-    },
-    {
-      "term": "安全超文字傳輸協定",
-      "term_en": "HTTPS",
-      "term_zh": "安全超文字傳輸協定",
-      "definition": "使用 TLS 加密的安全網頁傳輸協定",
-      "id": "https",
-      "url": "https://glossary.astroicers.link/glossary/https"
-    },
-    {
-      "term": "漏洞",
-      "term_en": "Vulnerability",
-      "term_zh": "漏洞",
-      "definition": "系統或軟體中可被利用的安全弱點",
-      "id": "vulnerability",
-      "url": "https://glossary.astroicers.link/glossary/vulnerability"
-    },
-    {
-      "term": "身分驗證",
-      "term_en": "Authentication",
-      "term_zh": "身分驗證",
-      "definition": "驗證使用者或系統身分的過程",
-      "id": "authentication",
-      "url": "https://glossary.astroicers.link/glossary/authentication"
-    },
-    {
-      "term": "網路釣魚",
-      "term_en": "Phishing",
-      "term_zh": "網路釣魚",
-      "definition": "透過偽造信件或網站騙取敏感資訊的攻擊手法",
-      "id": "phishing",
+      "term": "網路釣魚（Phishing）",
+      "definition": "用假的信件、訊息或網站，騙人交出帳號、密碼或金錢",
       "url": "https://glossary.astroicers.link/glossary/phishing"
-    },
-    {
-      "term": "勒索軟體",
-      "term_en": "Ransomware",
-      "term_zh": "勒索軟體",
-      "definition": "加密受害者資料並要求贖金的惡意程式",
-      "id": "ransomware",
-      "url": "https://glossary.astroicers.link/glossary/ransomware"
-    },
-    {
-      "term": "緩衝區溢位",
-      "term_en": "Buffer Overflow",
-      "term_zh": "緩衝區溢位",
-      "definition": "程式寫入資料超過緩衝區大小的漏洞",
-      "id": "buffer_overflow",
-      "url": "https://glossary.astroicers.link/glossary/buffer_overflow"
     }
   ],
   "references": [
     {
-      "title": "OpenClaw AI Agent Flaws Could Enable Prompt Injection and Data Exfiltration",
-      "url": "https://thehackernews.com/2026/03/openclaw-ai-agent-flaws-could-enable.html"
+      "title": "資安週報第36期，國家資通安全研究院，115年3月19日",
+      "url": "https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/3d2068fd-1257-4cb0-ae3f-5344de6ae9d1/"
     },
     {
-      "title": "GlassWorm Supply-Chain Attack Abuses 72 Open VSX Extensions to Target Developers",
-      "url": "https://thehackernews.com/2026/03/glassworm-supply-chain-attack-abuses-72.html"
+      "title": "PSA260312，關於住宅代理網路的公告，FBI IC3",
+      "url": "https://www.ic3.gov/PSA/2026/PSA260312"
     },
     {
-      "title": "Chinese Hackers Target Southeast Asian Militaries with AppleChris and MemFun Malware",
-      "url": "https://thehackernews.com/2026/03/chinese-hackers-target-southeast-asian.html"
+      "title": "PSA260309，關於假冒市和郡人員詐騙的公告，FBI IC3",
+      "url": "https://www.ic3.gov/PSA/2026/PSA260309"
     },
     {
-      "title": "Iran-Backed Hackers Claim Wiper Attack on Medtech Firm Stryker",
-      "url": "https://krebsonsecurity.com/2026/03/iran-backed-hackers-claim-wiper-attack-on-medtech-firm-stryker/"
+      "title": "CVE-2026-3909 漏洞紀錄，NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-3909"
     },
     {
-      "title": "Microsoft Patch Tuesday, March 2026 Edition",
-      "url": "https://krebsonsecurity.com/2026/03/microsoft-patch-tuesday-march-2026-edition/"
+      "title": "CVE-2026-3910 漏洞紀錄，NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-3910"
+    },
+    {
+      "title": "CVE-2025-68613 漏洞紀錄，NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-68613"
+    },
+    {
+      "title": "CVE-2026-23813 漏洞紀錄，NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-23813"
+    },
+    {
+      "title": "CVE-2026-1603 漏洞紀錄，NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-1603"
     }
+  ],
+  "source_notes": [
+    "資安院的資料為引用，文件名和網址列在上面。本刊的內容和建議是坤安科技寫的，不代表引用的公司或機關的立場。引用FBI的公告，不代表FBI為本刊背書。",
+    "漏洞編號和說明整理自CVE清單和美國國家漏洞資料庫（NVD）。This product uses data from the NVD API but is not endorsed or certified by the NVD.",
+    "CVE is a trademark of The MITRE Corporation. Copyright © 1999-2026, The MITRE Corporation. CVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy."
   ]
 }

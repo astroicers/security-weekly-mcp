@@ -1,137 +1,139 @@
 {
-  "title": "資安週報 2026/01/01 - 2026/01/05",
+  "title": "資安週報 2025/12/29 - 2026/01/04",
   "report_id": "SEC-WEEKLY-2026-01",
   "period": {
-    "start": "2026-01-01",
-    "end": "2026-01-05"
+    "start": "2025-12-29",
+    "end": "2026-01-04"
   },
-  "publish_date": "2026-01-06",
+  "publish_date": "2026-01-05",
+  "intro": "新年第一週，榮成公告遭勒索軟體攻擊。刑事局也公布一起案件，一個集團專找缺錢的公司借帳戶洗錢。中小企業先做兩件事：檢查幫你管網站的廠商，有沒有在每個客戶都用同一組密碼；不管多缺錢，都不要把公司帳戶和金流服務交給別人。（本期在2026年12月30日重寫，改用機關的公告和漏洞紀錄。文中的版本號只代表修好那個漏洞的版本，有些現在已經不夠新，請直接裝原廠最新的版本。）",
   "summary": {
-    "total_events": 5,
-    "total_vulnerabilities": 4,
-    "threat_level": "normal"
+    "total_events": 4,
+    "total_vulnerabilities": 1,
+    "threat_level": "elevated"
   },
   "events": [
     {
-      "title": "2026 年資安威脅趨勢展望：AI 驅動攻擊成主流",
+      "title": "榮成公告發現遭勒索軟體攻擊",
       "severity": "high",
-      "event_type": "威脅趨勢",
-      "summary": "資安專家預測 2026 年 AI 自動化釣魚郵件點擊率高達 54%，比傳統釣魚攻擊的 12% 高出 4.5 倍。企業需加強 AI 相關風險管控。",
-      "source": "Dark Reading",
-      "url": "https://www.darkreading.com/threat-intelligence/cybersecurity-predictions-for-2026-navigating-the-future-of-digital-threats",
+      "event_type": "勒索攻擊",
+      "summary": "資安院第26期資安週報整理的公司公告中，榮成在1月2日說發現遭勒索軟體攻擊，初步評估對營運沒有重大影響。飛宏在12月31日也公告，代管它網站的廠商遭大量連線攻擊，沒有影響營運。整理的內容沒有寫榮成哪些系統受影響，也沒有提到資料有沒有外洩。",
+      "viewpoint": "整理的內容沒有寫攻擊是哪一天開始的。不過農曆年快到了，假期沒有人看著電腦，出事比較晚才會發現。我們建議放假前做三件事：確認備份有一份不接在網路上；關掉用不到的遠端連線；排好一個假期中會看警示的人，並把維護廠商的緊急電話存在手機裡。",
+      "source": "國家資通安全研究院",
+      "url": "https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/699c0a48-e89f-40b5-8b28-63a0e1f82cca/",
       "date": "2026-01-02"
     },
     {
-      "title": "台灣每天遭受 263 萬次網路攻擊",
+      "title": "專找缺錢的公司借帳戶，企業主變成洗錢集團的一員",
       "severity": "high",
-      "event_type": "威脅態勢",
-      "summary": "根據統計，台灣平均每週遭受 3,993 次攻擊，位居亞太地區之首。受攻擊次數最多的產業為硬體供應商、政府與軍事機構、製造業。",
-      "source": "TechNews",
-      "url": "https://infosecu.technews.tw/2026/01/19/cyberattack-tw/",
-      "date": "2026-01-03"
+      "event_type": "詐騙",
+      "summary": "刑事局在1月2日說明，一個集團假冒貸款業者，主動聯絡資金週轉困難的中小企業，要企業主交出公司帳戶，並和第三方支付業者簽約，再把收款代碼拿給假投資和賭博網站用。2025年4月到11月經手的金額超過25億元，共查獲23人，搜索是2025年10月和11月的事。",
+      "viewpoint": "帳戶是用公司名義開的，出事時第一個被找的就是老闆。我們建議記一條規則：正常的貸款不需要你交出存摺、網銀密碼、公司大小章，或替別人申請收款服務。已經交出去的，馬上聯絡銀行和支付業者停用，並打165。週轉有困難，先問往來銀行或政府的中小企業貸款窗口。",
+      "source": "內政部警政署刑事警察局",
+      "url": "https://www.cib.npa.gov.tw/ch/app/news/view?module=news&id=1885&serno=a48f5933-8905-475e-8ceb-9915d879bb89",
+      "date": "2026-01-02"
     },
     {
-      "title": "CISA 新增兩個已知被利用漏洞至 KEV 清單",
-      "severity": "medium",
-      "event_type": "漏洞公告",
-      "summary": "CISA 於 1 月 7 日新增兩個已被駭客積極利用的漏洞至已知被利用漏洞目錄，要求聯邦機構限期修補。",
-      "source": "CISA",
-      "url": "https://www.cisa.gov/news-events/alerts/2026/01/07/cisa-adds-two-known-exploited-vulnerabilities-catalog",
-      "date": "2026-01-05"
-    },
-    {
-      "title": "2026 年首週資料外洩事件彙整",
-      "severity": "medium",
-      "event_type": "資料外洩",
-      "summary": "新年首週全球發生多起資料外洩事件，涵蓋醫療、金融、科技等產業。HealthBridge Chiropractic 遭 Qilin 勒索軟體攻擊。",
-      "source": "Privacy Guides",
-      "url": "https://www.privacyguides.org/news/2026/01/09/data-breach-roundup-jan-2-jan-8-2026/",
-      "date": "2026-01-05"
-    },
-    {
-      "title": "第三方資安事件激增：供應鏈攻擊風險升高",
-      "severity": "medium",
-      "event_type": "威脅趨勢",
-      "summary": "2025 年全球供應鏈資安事故攀升，第三方風險管理成為企業資安重點議題，預計 2026 年此趨勢將持續。",
-      "source": "資安人",
-      "url": "https://www.informationsecurity.com.tw/article/article_detail.aspx?aid=11783",
+      "title": "資安院：同一家廠商管的兩個網站異常登入，帳號疑似用了相似的密碼",
+      "severity": "high",
+      "event_type": "帳號攻擊",
+      "summary": "資安院第26期資安週報（涵蓋12月29日到1月4日）舉出一個例子：一個機關有兩個網站在很短的時間內出現異常登入，兩個都由同一家廠商維護，帳號疑似用了相同或相似的密碼。資安院建議廠商每個系統用不同的帳號，加上多因素驗證，並限制可以登入的來源。",
+      "viewpoint": "廠商管理很多客戶，為了好記，密碼常有規則。我們建議直接寫信問廠商：我們網站的管理密碼，和你們其他客戶一樣嗎？有沒有開兩步驟驗證？請對方回覆日期。一個客戶出事時，也要請廠商主動檢查它管的其他網站，這一條可以寫進合約。",
+      "source": "國家資通安全研究院",
+      "url": "https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/699c0a48-e89f-40b5-8b28-63a0e1f82cca/",
       "date": "2026-01-04"
+    },
+    {
+      "title": "一週確認6,426則詐騙訊息，常用「搶購、免運」吸引人",
+      "severity": "medium",
+      "event_type": "詐騙",
+      "summary": "數位產業署在12月31日公布，12月21日到27日民眾通報的可疑訊息有12,385則，確認是詐騙的有6,426則，近九成出現在Meta的平台。常見的字眼是搶購、免運、年終和團購，也有假網站冒用台灣美津濃的名稱。",
+      "viewpoint": "有做檔期的店家，客人可能先看到假的你。我們建議檔期開始前，用自己的店名和商品名搜尋一次，看有沒有陌生的廣告或網站；看到就截圖，並向平台和165檢舉。官網和粉專也要置頂寫清楚：只有哪一個網址、哪幾種付款方式是真的。",
+      "source": "數位發展部數位產業署",
+      "url": "https://moda.gov.tw/ADI/news/latest-news/18592",
+      "date": "2025-12-31"
     }
   ],
   "vulnerabilities": [
     {
-      "cve_id": "CVE-2026-24061",
-      "title": "GNU InetUtils 參數注入漏洞",
+      "cve_id": "CVE-2025-14847",
+      "title": "資料庫MongoDB可被外人讀到記憶體裡的資料，已遭利用，請更新到9.0.9、8.3.18、8.0.40、7.0.50或更新的版本",
+      "cvss": 8.7,
       "severity": "high",
-      "cvss": 8.1,
-      "description": "GNU InetUtils 存在參數注入漏洞，已被列入 CISA KEV 清單。",
-      "affected_products": ["GNU InetUtils"],
-      "patch_available": true
-    },
-    {
-      "cve_id": "CVE-2026-20700",
-      "title": "Apple 多重緩衝區溢位漏洞",
-      "severity": "critical",
-      "cvss": 9.8,
-      "description": "Apple 產品存在多重緩衝區溢位漏洞，可能導致任意程式碼執行。",
-      "affected_products": ["Apple iOS", "macOS"],
-      "patch_available": true
-    },
-    {
-      "cve_id": "CVE-2026-21513",
-      "title": "SmarterTools SmarterMail 驗證繞過漏洞",
-      "severity": "critical",
-      "cvss": 9.1,
-      "description": "SmarterMail ConnectToHub API 缺少關鍵功能驗證，可導致命令執行。此漏洞已知被用於勒索軟體攻擊。",
-      "affected_products": ["SmarterTools SmarterMail"],
-      "patch_available": true
-    },
-    {
-      "cve_id": "CVE-2026-1731",
-      "title": "BeyondTrust 安全控制繞過漏洞",
-      "severity": "high",
-      "cvss": 8.5,
-      "description": "SolarWinds Web Help Desk 存在安全控制繞過漏洞，未經驗證的攻擊者可存取受限功能。",
-      "affected_products": ["SolarWinds Web Help Desk"],
-      "patch_available": true
+      "vendor": "MongoDB",
+      "product": "MongoDB Server",
+      "description": "8.7分是CVSS 4.0版。CISA在12月29日列入已遭利用漏洞清單。4.4、5.0、6.0和8.2版沒有看到更新的修正版本，請換到還在維護的版本。網站或系統是廠商做的，請廠商確認有沒有用。"
     }
   ],
   "threat_trends": {
-    "summary": "2026 年開年資安態勢嚴峻，AI 驅動的攻擊成為新興威脅，供應鏈攻擊風險持續升高。台灣仍是亞太地區受攻擊最頻繁的國家之一。",
-    "key_trends": [
-      "AI 自動化釣魚攻擊效果顯著提升",
-      "供應鏈與第三方風險持續增加",
-      "勒索軟體攻擊維持高頻率",
-      "台灣企業面臨持續性網路威脅"
+    "summary": "本週的兩個提醒都和「交給別人」有關：網站交給廠商管，密碼不能共用；公司帳戶則根本不能交出去。",
+    "active_actors": [],
+    "attack_techniques": [
+      "用勒索軟體攻擊公司系統",
+      "利用同一家廠商管的多個網站，密碼疑似相同或相似",
+      "以貸款為理由，取得公司帳戶和收款服務"
     ]
   },
   "action_items": [
     {
       "priority": "high",
-      "action": "檢視並更新 AI 相關應用的安全控管措施"
+      "action": "問網站廠商：管理密碼是不是每個客戶都不同，有沒有開兩步驟驗證。"
     },
     {
       "priority": "high",
-      "action": "確認所有系統已套用 CISA KEV 清單中的漏洞修補"
+      "action": "用MongoDB的系統：請廠商更新，並確認資料庫從外面連不到。"
     },
     {
       "priority": "medium",
-      "action": "評估第三方供應商的資安風險管理機制"
+      "action": "排好農曆年假期間看警示的人，並把維護廠商的緊急電話存在手機裡。"
     },
     {
       "priority": "medium",
-      "action": "加強員工對 AI 驅動釣魚攻擊的警覺性訓練"
+      "action": "用自己的店名搜尋一次，看有沒有假的廣告和網站。"
     }
   ],
-  "terms": [],
-  "references": [
+  "terms": [
     {
-      "title": "CISA Known Exploited Vulnerabilities Catalog",
-      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+      "term": "已遭利用漏洞清單（KEV）",
+      "definition": "美國CISA公布、確認已有人利用的漏洞清單",
+      "url": "https://glossary.astroicers.link/glossary/kev"
     },
     {
-      "title": "2026 Data Breaches List - SharkStriker",
-      "url": "https://sharkstriker.com/blog/data-breaches-in-january-2026/"
+      "term": "多因素驗證（MFA）",
+      "definition": "登入時除了密碼，再用另一種方式確認是本人",
+      "url": "https://glossary.astroicers.link/glossary/mfa"
+    },
+    {
+      "term": "備份（Backup）",
+      "definition": "把資料另外存一份，原本的壞掉或被加密時可以救回來",
+      "url": "https://glossary.astroicers.link/glossary/backup"
     }
+  ],
+  "references": [
+    {
+      "title": "資安週報第26期，國家資通安全研究院，115年1月8日",
+      "url": "https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/699c0a48-e89f-40b5-8b28-63a0e1f82cca/"
+    },
+    {
+      "title": "鎖定缺錢公司借殼運作的洗錢集團，內政部警政署刑事警察局，115年1月2日",
+      "url": "https://www.cib.npa.gov.tw/ch/app/news/view?module=news&id=1885&serno=a48f5933-8905-475e-8ceb-9915d879bb89"
+    },
+    {
+      "title": "網路詐騙通報資料（12月21日到27日），數位發展部數位產業署，114年12月31日",
+      "url": "https://moda.gov.tw/ADI/news/latest-news/18592"
+    },
+    {
+      "title": "CVE-2025-14847 漏洞紀錄，NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-14847"
+    },
+    {
+      "title": "CVE-2026-141618 漏洞紀錄，NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-141618"
+    }
+  ],
+  "source_notes": [
+    "數位發展部、資安署和數位產業署的資料，依數位發展部的政府網站資料開放宣告使用。刑事警察局的資料，依該局的政府網站資料開放宣告使用。資安院的資料為引用，文件名和網址列在上面。本刊的內容和建議是坤安科技寫的，不代表引用的公司或機關的立場。",
+    "漏洞編號和說明整理自CVE清單和美國國家漏洞資料庫（NVD）。This product uses data from the NVD API but is not endorsed or certified by the NVD.",
+    "CVE is a trademark of The MITRE Corporation. Copyright © 1999-2026, The MITRE Corporation. CVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy."
   ]
 }

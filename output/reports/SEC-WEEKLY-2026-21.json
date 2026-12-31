@@ -6,492 +6,195 @@
     "end": "2026-05-24"
   },
   "publish_date": "2026-05-25",
+  "intro": "本週弘塑公布4月遭勒索軟體攻擊的損失，約2,200萬。FBI提醒，有人叫你在真的微軟頁面輸入一組代碼，輸入後信箱就交給對方。中小企業先做兩件事：告訴員工，別人給的登入代碼和要你貼上的指令都不要用；防毒軟體的主機和每台電腦都要更新。（本期在2026年12月30日重寫，改用機關的公告和漏洞紀錄。文中的版本號只代表修好那個漏洞的版本，有些現在已經不夠新，請直接裝原廠最新的版本。）",
   "summary": {
-    "total_events": 15,
-    "total_vulnerabilities": 10,
-    "threat_level": "elevated"
+    "total_events": 5,
+    "total_vulnerabilities": 4,
+    "threat_level": "high"
   },
   "events": [
     {
-      "title": "GitHub 內部儲存庫遭 TeamPCP 竊取近 4,000 個",
-      "severity": "critical",
-      "event_type": "資料外洩",
-      "summary": "駭客團體 TeamPCP 利用惡意 Nx Console VS Code 延伸套件感染 GitHub 員工裝置，竊取近 3,800 個內部儲存庫原始碼，並開出 5 萬美元底價兜售。Grafana 亦確認因 TanStack 供應鏈攻擊波及，程式碼庫與相關資料遭竊。起因為開發人員安裝了遭入侵的惡意延伸套件版本，竊資軟體於開發環境中蒐集多種憑證與權杖。",
-      "source": "Infosecurity Magazine",
-      "url": "https://www.infosecurity-magazine.com/news/github-confirms-breach-vs-code/",
-      "date": "2026-05-20"
+      "title": "弘塑公布勒索軟體攻擊的損失，約2,200萬",
+      "severity": "high",
+      "event_type": "勒索攻擊",
+      "summary": "資安院第46期資安週報整理的公司公告中，弘塑在5月21日說明4月10日的勒索軟體攻擊：舊系統全面停用，損失約2,200萬，包括報廢和修復設備、請外部團隊和救資料的費用。公司說對生產沒有重大影響，目前沒有發現資料外洩。建德工業在5月20日也公告疑似遭攻擊。",
+      "viewpoint": "這個數字可以拿來和防護的預算比。我們建議老闆問自己：如果所有電腦明天都不能用，重買、重裝、請人要多少錢？再看看每年花多少在備份和更新上。舊系統最難救，因為常常找不到安裝檔和廠商，現在就先把安裝檔、授權和設定存一份離線的。",
+      "source": "國家資通安全研究院",
+      "url": "https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/1fafc5f5-45f1-4ca4-9ef7-cf247c5fb316/",
+      "date": "2026-05-21"
     },
     {
-      "title": "Drupal Core SQL 注入漏洞（CVE-2026-9082）遭積極利用，CISA 列入 KEV",
+      "title": "FBI：在真的微軟頁面輸入別人給的代碼，等於把信箱交出去",
+      "severity": "critical",
+      "event_type": "釣魚攻擊",
+      "summary": "FBI在5月21日提醒，一套叫Kali365的釣魚工具從4月開始出現。它寄出假的檔案分享信，附一組代碼，要人到真的微軟頁面輸入。輸入之後，攻擊者的裝置就能看你的Outlook、Teams和OneDrive，不需要密碼，也不會再要求多因素驗證。FBI建議管理員限制這種用代碼登入的方式。",
+      "viewpoint": "頁面和網址都是真的，所以「檢查網址」這招沒有用。我們建議記一條規則：代碼只能輸入自己剛剛在另一台裝置上看到的，別人寄來的一律不輸入。用Microsoft 365的公司，請管理員用「條件式存取」（設定誰能用什麼方式登入的功能，有些方案沒有）關掉用代碼登入，會議室電視這類需要的再個別放行。",
+      "source": "FBI網路犯罪申訴中心（IC3）",
+      "url": "https://www.ic3.gov/PSA/2026/PSA260521",
+      "date": "2026-05-21"
+    },
+    {
+      "title": "防毒主機Apex One有漏洞已遭利用，可能把惡意程式派送到每台電腦",
       "severity": "high",
       "event_type": "漏洞利用",
-      "summary": "Drupal Core 的 SQL 注入漏洞 CVE-2026-9082（CVSS 6.5，KEV）遭積極利用，CISA 緊急列入 KEV 目錄，截止修補期限為 2026-05-27。漏洞可導致透過資料庫抽象化 API 構造的特製請求觸發權限提升與遠端程式碼執行，已有數千個 Drupal 網站遭到攻擊。",
-      "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/05/drupal-core-sql-injection-bug-actively.html",
-      "date": "2026-05-23"
+      "summary": "日本的資安通報機構JPCERT/CC在5月21日提醒，趨勢科技的Apex One有漏洞CVE-2026-34926，原廠確認已遭利用。攻擊者取得主機的管理權限後，可以改掉資料，把惡意程式派送到受保護的電腦。只有自己架主機的版本會被這樣攻擊，主機和每台電腦上的程式都要更新。",
+      "viewpoint": "防毒主機能對全公司的電腦下指令，被拿走就變成最好用的攻擊工具。我們建議三件事：管理頁面只留給資訊人員的電腦連、管理帳號不要和其他系統共用密碼並加上多因素驗證、更新後看一次派送紀錄，有沒有不是自己人派的東西。主機由廠商代管的，請廠商回覆更新日期。",
+      "source": "JPCERT/CC",
+      "url": "https://www.jpcert.or.jp/at/2026/at260014.html",
+      "date": "2026-05-21"
     },
     {
-      "title": "CISA 承包商外洩 AWS GovCloud 憑證至公開 GitHub",
-      "severity": "critical",
-      "event_type": "憑證外洩",
-      "summary": "CISA 承包商將高度特權的 AWS GovCloud 帳戶憑證及大量內部系統配置資料上傳至公開 GitHub 儲存庫，其中包含 CISA 如何構建、測試及部署內部軟體的詳細文件。資安專家稱此為近年最嚴重的政府資料外洩之一，CISA 仍在進行事故應變並撤銷外洩憑證，國會兩院議員已要求說明。",
-      "source": "Krebs on Security",
-      "url": "https://krebsonsecurity.com/2026/05/cisa-admin-leaked-aws-govcloud-keys-on-github/",
-      "date": "2026-05-18"
-    },
-    {
-      "title": "LiteSpeed cPanel 外掛 CVE-2026-48172（CVSS 10.0）遭利用執行 root 腳本",
-      "severity": "critical",
-      "event_type": "漏洞利用",
-      "summary": "LiteSpeed cPanel 外掛的最高危漏洞 CVE-2026-48172（CVSS 10.0）遭積極利用，屬於不正確的權限指派問題。任何 cPanel 帳戶（包括遭入侵帳戶）均可濫用此漏洞以 root 權限執行任意腳本，影響所有受影響版本的 Web 主機服務，危及整個伺服器環境安全。",
-      "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/05/litespeed-cpanel-plugin-cve-2026-48172.html",
-      "date": "2026-05-23"
-    },
-    {
-      "title": "Cisco Secure Workload REST API 最高危漏洞（CVE-2026-20223，CVSS 10.0）已修補",
-      "severity": "critical",
-      "event_type": "漏洞修補",
-      "summary": "Cisco 修補 Secure Workload 的 REST API 漏洞 CVE-2026-20223（CVSS 10.0），未驗證遠端攻擊者可存取敏感資料並取得 Site Admin 最高權限。漏洞源於 REST API 端點對請求缺乏充分驗證與身份認證控制，成功利用後攻擊者可完全控制 Secure Workload 環境。",
-      "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/05/cisco-patches-cvss-100-secure-workload.html",
-      "date": "2026-05-22"
-    },
-    {
-      "title": "Langflow 原始驗證錯誤漏洞（CVE-2025-34291，CVSS 9.4）CISA 列入 KEV",
-      "severity": "critical",
-      "event_type": "漏洞利用",
-      "summary": "Langflow AI 工作流程平台的高危漏洞 CVE-2025-34291（CVSS 9.4，KEV）遭積極利用，截止修補期限為 2026-06-04。寬鬆的 CORS 配置配合 SameSite=None 的 refresh token Cookie，允許攻擊者自惡意網頁執行跨來源請求呼叫 refresh 端點，進而取得權杖存取已驗證端點並執行任意程式碼，可導致系統完全淪陷。",
-      "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/05/cisa-adds-exploited-langflow-and-trend.html",
-      "date": "2026-05-22"
-    },
-    {
-      "title": "Trend Micro Apex One 目錄穿越零時差漏洞（CVE-2026-34926）CISA 列入 KEV",
+      "title": "資安院：要你複製貼上指令的「我不是機器人」頁面，是假的",
       "severity": "high",
-      "event_type": "漏洞利用",
-      "summary": "Trend Micro Apex One（On-Premise）的目錄穿越零時差漏洞 CVE-2026-34926 遭積極利用，CISA 列入 KEV，截止修補期限為 2026-06-04。前置驗證本機攻擊者可修改伺服器金鑰資料表並植入惡意程式碼，進而將惡意酬載部署至所有受管理的代理端裝置，危及整個端點管理環境。",
-      "source": "SecurityWeek",
-      "url": "https://www.securityweek.com/trendai-patches-apex-one-zero-day-exploited-in-the-wild/",
-      "date": "2026-05-22"
+      "event_type": "釣魚攻擊",
+      "summary": "資安院第46期資安週報（涵蓋5月18日到24日）提到，有設備連到可疑網域，和假的人機驗證頁面有關。這種頁面會要你打開PowerShell或貼上一段指令，指令會下載惡意程式。資安院建議，任何要你複製貼上指令的頁面都當成可疑，並限制PowerShell的使用。",
+      "viewpoint": "真的人機驗證只會要你勾選或選圖片，不會要你離開瀏覽器。我們建議把這句話貼在公司公告：「網頁叫你按Win+R或貼指令，就關掉。」已經照做的人，馬上拔掉網路線、不要關機，打電話找資訊人員，再用另一台乾淨的電腦換掉登入過的密碼。一般同事用不到PowerShell的，可以請資訊人員限制。",
+      "source": "國家資通安全研究院",
+      "url": "https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/1fafc5f5-45f1-4ca4-9ef7-cf247c5fb316/",
+      "date": "2026-05-24"
     },
     {
-      "title": "Microsoft Defender 兩個零時差漏洞（CVE-2026-41091、CVE-2026-45498）已遭利用，CISA 列入 KEV",
-      "severity": "high",
-      "event_type": "漏洞利用",
-      "summary": "微軟修補 Defender 的兩個零時差漏洞：CVE-2026-41091（連結跟隨本機權限提升）與 CVE-2026-45498（阻斷服務），均在揭露前已遭利用，即資安社群所稱 RedSun 與 UnDefend 漏洞，細節已提前公開。CISA 列入 KEV 要求聯邦機構在 2026-06-03 前完成修補。",
-      "source": "iThome",
-      "url": "https://www.ithome.com.tw/news/176053",
-      "date": "2026-05-22"
-    },
-    {
-      "title": "大規模供應鏈攻擊浪潮：Mini Shai-Hulud、Packagist Laravel-Lang、Megalodon",
-      "severity": "high",
-      "event_type": "供應鏈攻擊",
-      "summary": "本週供應鏈攻擊呈現多路並發態勢：Mini Shai-Hulud 蠕蟲感染阿里巴巴 AntV npm 生態系 600+ 套件，竊取 GitHub、AWS、Kubernetes 等 CI/CD 憑證；Packagist 上 8 個 Laravel-Lang PHP 套件被植入跨平台憑證竊取框架；Megalodon 自動化攻擊以偽造身份向 5,561 個 GitHub 儲存庫推送含 base64 編碼酬載的惡意 CI/CD 工作流程，6 小時內共推送 5,718 個惡意提交。",
-      "source": "Microsoft Security Blog",
-      "url": "https://www.microsoft.com/en-us/security/blog/2026/05/20/mini-shai-hulud-compromised-antv-npm-packages-enable-ci-cd-credential-theft/",
-      "date": "2026-05-20"
-    },
-    {
-      "title": "Kimwolf IoT 殭屍網路運營者於加拿大被捕，面臨美加兩國起訴",
-      "severity": "high",
-      "event_type": "執法行動",
-      "summary": "23 歲加拿大渥太華人 Jacob Butler（網路代號 Dort）因操作 Kimwolf IoT 殭屍網路（AISURU 變種）被捕，面臨美加兩國起訴，最高刑期 10 年。Kimwolf 過去 6 個月感染數百萬台物聯網設備，用於大規模 DDoS 攻擊，曾針對資安研究員發動 DDoS、人肉搜索及電話滋擾攻擊。",
-      "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/05/kimwolf-ddos-botnet-operator-arrested.html",
-      "date": "2026-05-22"
-    },
-    {
-      "title": "Operation Saffron：國際執法行動瓦解 First VPN 犯罪服務",
-      "severity": "high",
-      "event_type": "執法行動",
-      "summary": "法國、荷蘭及北美多國執法機關聯合行動（代號 Operation Saffron）瓦解 First VPN 犯罪服務，管理員遭逮捕，伺服器與域名遭查封。First VPN 曾被 25 個以上勒索軟體組織用於隱藏攻擊來源、進行網路偵察與入侵，幾乎出現在近期每個重大網路犯罪調查中。",
-      "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/05/first-vpn-dismantled-in-global-takedown.html",
-      "date": "2026-05-22"
-    },
-    {
-      "title": "Ghostwriter（UAC-0057）以 Prometheus 釣魚惡意程式針對烏克蘭政府",
-      "severity": "high",
-      "event_type": "APT 攻擊",
-      "summary": "白俄羅斯對齊威脅行為者 Ghostwriter（UAC-0057/UNC1151）利用遭入侵帳戶發送釣魚電子郵件，以烏克蘭線上學習平台 Prometheus 為誘餌，針對烏克蘭政府組織部署 Prometheus 釣魚惡意程式。烏克蘭電腦緊急應變小組（CERT-UA）已確認此活動並發出警告。",
-      "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/05/ghostwriter-targets-ukraine-government.html",
-      "date": "2026-05-22"
-    },
-    {
-      "title": "中國 Webworm APT 擴展攻擊歐盟政府，利用 Discord 與 Microsoft Graph 作為 C2",
-      "severity": "high",
-      "event_type": "APT 攻擊",
-      "summary": "ESET 研究發現中國關聯 APT 組織 Webworm 擴展攻擊目標至歐盟政府組織，運用新技術和工具，利用 Discord 與 Microsoft Graph API 作為指揮控制（C2）管道，藉由 SOCKS 代理（如 SoftEther VPN）進行中間人隱匿，對通訊提供商及政府機關展開網路間諜活動。",
-      "source": "Dark Reading",
-      "url": "https://www.darkreading.com/endpoint-security/chinas-webworm-discord-microsoft-graphs",
-      "date": "2026-05-22"
-    },
-    {
-      "title": "Fox Tempest 惡意程式簽署即服務（MSaaS）犯罪基礎設施遭微軟數位犯罪部門瓦解",
-      "severity": "high",
-      "event_type": "執法行動",
-      "summary": "微軟數位犯罪部門（DCU）瓦解 Fox Tempest 的惡意程式簽署即服務（MSaaS）基礎設施。Fox Tempest 是具財務動機的威脅行為者，為 Vanilla Tempest 等多個勒索軟體組織提供惡意程式數位簽章服務，使惡意程式繞過安全防禦偵測，更有效地散布包含勒索軟體在內的惡意程式碼。",
-      "source": "Microsoft Security Blog",
-      "url": "https://www.microsoft.com/en-us/security/blog/2026/05/19/exposing-fox-tempest-a-malware-signing-service-operation/",
-      "date": "2026-05-19"
-    },
-    {
-      "title": "Verizon 2026 DBIR：漏洞利用首次超越憑證盜取，成為資料外洩首要進入向量",
+      "title": "資安署月報：外包人員用自己的筆電裝套件，電腦連到惡意主機",
       "severity": "medium",
-      "event_type": "產業報告",
-      "summary": "Verizon 2026 年資料外洩調查報告（DBIR）顯示，軟體漏洞利用佔資料外洩進入點的 31%，首次超越憑證盜取成為首要存取向量。醫療業社交工程攻擊顯著增加，AI 驅動的攻擊趨勢對供應鏈安全構成新威脅。報告強調 AI 工具加速漏洞發現，企業無藉口忽視修補管理。",
-      "source": "Infosecurity Magazine",
-      "url": "https://www.infosecurity-magazine.com/news/verizon-dbir-exploits-top-access/",
-      "date": "2026-05-20"
+      "event_type": "供應鏈攻擊",
+      "summary": "資安署5月18日公布4月月報，舉出一個政府機關的案例：駐點的委外人員用個人筆電安裝第三方套件，那個套件的官方版本先被人動過手腳，電腦因此連到惡意主機。因為人剛到職，研判程式碼和金鑰沒有外流。資安署建議把委外人員的設備納入管理，放在獨立的網路。",
+      "viewpoint": "外包的人帶自己的筆電進公司，接上網路就和你的伺服器在同一個房間。我們建議準備一個獨立的無線網路給外包和訪客，只能上網，連不到內部系統。需要碰內部系統的，由公司提供電腦或走有紀錄的遠端連線，專案結束當天停用帳號。",
+      "source": "數位發展部資通安全署",
+      "url": "https://moda.gov.tw/ACS/press/report/19704",
+      "date": "2026-05-18"
     }
   ],
   "vulnerabilities": [
     {
       "cve_id": "CVE-2026-9082",
-      "title": "Drupal Core SQL Injection Vulnerability（⚠️ CISA KEV）",
-      "cvss": 6.5,
-      "severity": "medium",
+      "title": "Drupal網站可被外人直接操作資料庫，已遭利用，請更新到10.6.24、11.4.15、11.5.1或12.0.1以上",
+      "cvss": 9.8,
+      "severity": "critical",
       "vendor": "Drupal",
-      "product": "Drupal Core",
-      "description": "Drupal Core 包含 SQL 注入漏洞，可透過資料庫抽象化 API 的特製請求觸發，導致權限提升與遠端程式碼執行。已被 CISA 列入 KEV 目錄，截止修補期限 2026-05-27，已有數千個網站遭到積極攻擊。"
-    },
-    {
-      "cve_id": "CVE-2025-34291",
-      "title": "Langflow Origin Validation Error Vulnerability（⚠️ CISA KEV）",
-      "cvss": 9.4,
-      "severity": "critical",
-      "vendor": "Langflow Inc.",
-      "product": "Langflow",
-      "description": "Langflow 中過於寬鬆的 CORS 配置結合 SameSite=None 的 refresh token Cookie，允許攻擊者自惡意網頁執行跨來源請求呼叫 refresh 端點，取得有效存取權杖後可呼叫已驗證端點執行任意程式碼，導致系統完全淪陷。CISA KEV 截止修補期限 2026-06-04。"
-    },
-    {
-      "cve_id": "CVE-2026-34926",
-      "title": "Trend Micro Apex One Directory Traversal Vulnerability（⚠️ CISA KEV）",
-      "cvss": 8.8,
-      "severity": "high",
-      "vendor": "Trend Micro",
-      "product": "Apex One (On-Premise)",
-      "description": "Trend Micro Apex One 本機版包含目錄穿越漏洞，前置驗證本機攻擊者可修改伺服器金鑰資料表，植入惡意程式碼並部署至所有受管理的代理端裝置。此為零時差漏洞，已遭積極利用。CISA KEV 截止修補期限 2026-06-04。"
-    },
-    {
-      "cve_id": "CVE-2026-48172",
-      "title": "LiteSpeed cPanel Plugin Incorrect Privilege Assignment（積極利用中）",
-      "cvss": 10.0,
-      "severity": "critical",
-      "vendor": "LiteSpeed Technologies",
-      "product": "LiteSpeed User-End cPanel Plugin",
-      "description": "LiteSpeed cPanel 外掛中存在不正確的權限指派漏洞，任何 cPanel 用戶（包含遭入侵帳戶）均可利用此漏洞以 root 提升權限執行任意腳本，危及整個伺服器環境。CVSS 10.0 最高危等級，已遭積極利用。"
-    },
-    {
-      "cve_id": "CVE-2026-20223",
-      "title": "Cisco Secure Workload REST API Authentication Bypass（已修補）",
-      "cvss": 10.0,
-      "severity": "critical",
-      "vendor": "Cisco",
-      "product": "Cisco Secure Workload",
-      "description": "Cisco Secure Workload 的 REST API 端點缺乏充分的請求驗證與身份認證，未驗證遠端攻擊者可存取敏感資料並取得 Site Admin 最高管理員權限，完全控制 Secure Workload 環境。CVSS 10.0，Cisco 已發布修補。"
+      "product": "Drupal 8.9以後的版本",
+      "description": "這個漏洞在5月的更新修好，11月和12月又有三個漏洞遭利用，10.5、11.3等舊分支沒有新的修正，要換到標題列的版本。"
     },
     {
       "cve_id": "CVE-2026-41091",
-      "title": "Microsoft Defender Link Following Privilege Escalation（⚠️ CISA KEV）",
+      "title": "Microsoft Defender的引擎可讓已進入電腦的人取得更高權限，已遭利用，請確認引擎是1.1.26080.3或更新的版本",
       "cvss": 7.8,
       "severity": "high",
       "vendor": "Microsoft",
-      "product": "Microsoft Defender",
-      "description": "Microsoft Defender 包含連結跟隨漏洞（即 RedSun 漏洞），允許本機授權攻擊者在本機提升權限。此漏洞細節在揭露前已提前公開，且已遭實際利用。CISA KEV 截止修補期限 2026-06-03。"
+      "product": "Microsoft Defender惡意程式碼防護引擎",
+      "description": "這個漏洞在1.1.26040.8修好，8月又修補另一個。Defender通常會自己更新，請到「Windows安全性」確認更新日期。"
     },
     {
       "cve_id": "CVE-2026-45498",
-      "title": "Microsoft Defender Denial of Service Vulnerability（⚠️ CISA KEV）",
-      "cvss": 7.1,
+      "title": "Microsoft Defender的平台元件可能停止運作，已遭利用，請確認平台版本是4.18.26040.7或更新的版本",
+      "cvss": 7.5,
       "severity": "high",
       "vendor": "Microsoft",
-      "product": "Microsoft Defender",
-      "description": "Microsoft Defender 包含阻斷服務漏洞（即 UnDefend 漏洞），攻擊者可利用此漏洞造成 Defender 服務中斷，削弱端點防護能力。此漏洞細節在揭露前已提前公開，且已遭實際利用。CISA KEV 截止修補期限 2026-06-03。"
+      "product": "Microsoft Defender Antimalware Platform",
+      "description": "7.5分是NVD的評分，微軟評4.0分。漏洞紀錄沒有寫是哪個功能會停止。這個版本號和引擎版本號不同，兩個都要看。"
     },
     {
-      "cve_id": "CVE-2026-43618",
-      "title": "Rsync Integer Overflow Memory Disclosure（已修補）",
-      "cvss": 8.1,
-      "severity": "high",
-      "vendor": "rsync",
-      "product": "rsync",
-      "description": "rsync 3.4.2 及以前版本的壓縮 token 解碼器中，32 位元有號計數器未進行溢位檢查，惡意傳送端可觸發整數溢位，使接收端讀取並回傳預期緩衝區外的資料，可能洩露環境變數、密碼、堆疊記憶體及程式庫指標等敏感資訊。"
-    },
-    {
-      "cve_id": "CVE-2026-8775",
-      "title": "Edimax BR-6428NS L2TP Buffer Overflow（廠商未回應）",
-      "cvss": 8.8,
-      "severity": "high",
-      "vendor": "Edimax",
-      "product": "BR-6428NS 1.10",
-      "description": "Edimax BR-6428NS 路由器的 formL2TPSetup 函數在處理 POST 請求的 L2TPUserName 參數時存在緩衝區溢位漏洞，遠端攻擊者可透過構造特製請求觸發溢位並執行任意程式碼。漏洞利用程式已公開，廠商未回應揭露。"
-    },
-    {
-      "cve_id": "CVE-2026-47107",
-      "title": "Windmill Sandbox /etc Mount Privilege Escalation（已修補）",
-      "cvss": 8.1,
-      "severity": "high",
-      "vendor": "Windmill Labs",
-      "product": "Windmill",
-      "description": "Windmill 1.703.2 以前版本的 nsjail 沙箱配置錯誤，將 /etc 目錄以可讀寫方式掛載，允許已驗證用戶在腳本執行沙箱中修改 /etc/hosts、/etc/resolv.conf 等檔案，可持久化跨執行環境的 DNS 重定向攻擊。Windmill 1.703.2 已修補。"
+      "cve_id": "CVE-2026-34926",
+      "title": "自己架的Apex One主機被取得管理權限後，可能派送惡意程式到每台電腦，已遭利用，請更新主機和用戶端",
+      "cvss": 6.7,
+      "severity": "medium",
+      "vendor": "Trend Micro",
+      "product": "Apex One（自己架主機的版本）14.0.0.17079之前的版本",
+      "description": "主機更新到14.0.0.17079或更新的版本，每台電腦上的程式也要更新。用雲端版的公司，也要更新每台電腦上的程式。"
     }
   ],
   "threat_trends": {
-    "summary": "本週威脅態勢以供應鏈攻擊與高危漏洞積極利用為核心，整體威脅等級評估為「elevated（偏高）」。多個國家級 APT 組織持續活躍（中國 Webworm 攻歐、白俄羅斯 Ghostwriter 攻烏、伊朗 Screening Serpens 攻科技業），AI 輔助漏洞發掘加速修補壓力，Verizon DBIR 顯示漏洞利用已超越憑證盜取。同時多起執法行動成功瓦解犯罪基礎設施（First VPN、Fox Tempest、Kimwolf）。CISA KEV 目錄本週新增 10 筆條目，除現行漏洞外亦包含 2008-2010 年的遺留漏洞，顯示老舊系統仍被積極利用。",
+    "summary": "這週的手法都在繞過大家學過的防範：頁面是真的、軟體是官方的，但指令和代碼是別人給的。",
+    "active_actors": [],
     "attack_techniques": [
-      "供應鏈攻擊（惡意 npm/Composer 套件、VS Code 延伸套件植入、CI/CD 工作流程注入）",
-      "SQL 注入（Drupal CVE-2026-9082，積極利用中）",
-      "目錄穿越（Trend Micro Apex One CVE-2026-34926，零時差）",
-      "CORS 跨來源請求偽造（Langflow CVE-2025-34291）",
-      "域名前置（Underminr 漏洞，影響約 8,800 萬個網域）",
-      "CI/CD 管道憑證竊取（Mini Shai-Hulud、Megalodon 自動化攻擊）",
-      "不當權限指派利用（LiteSpeed CVE-2026-48172，CVSS 10.0）",
-      "遺留漏洞積極利用（CVE-2008-4250 Windows、CVE-2009-3459 Adobe 等）",
-      "使用合法雲端平台作為 C2 通道（Discord、Microsoft Graph API）"
-    ],
-    "active_actors": [
-      {
-        "name": "TeamPCP",
-        "type": "犯罪組織",
-        "region": "不明",
-        "activity": "GitHub 內部儲存庫竊取、npm 供應鏈攻擊（Mini Shai-Hulud）"
-      },
-      {
-        "name": "Ghostwriter / UAC-0057",
-        "type": "國家級威脅行為者",
-        "region": "白俄羅斯",
-        "activity": "利用 Prometheus 釣魚惡意程式針對烏克蘭政府的魚叉式釣魚攻擊"
-      },
-      {
-        "name": "Webworm",
-        "type": "進階持續性威脅（APT）",
-        "region": "中國",
-        "activity": "擴展攻擊至歐盟政府，利用 Discord/Microsoft Graph 作為 C2 通道"
-      },
-      {
-        "name": "Screening Serpens",
-        "type": "進階持續性威脅（APT）",
-        "region": "伊朗",
-        "activity": "利用 AppDomainManager 劫持技術及新型 RAT 變種針對科技與國防業展開間諜活動"
-      },
-      {
-        "name": "Fox Tempest",
-        "type": "犯罪組織（已瓦解）",
-        "region": "不明",
-        "activity": "惡意程式簽署即服務（MSaaS），為勒索軟體組織提供繞過偵測的數位簽章"
-      },
-      {
-        "name": "Kimwolf / Jacob Butler",
-        "type": "犯罪個人（已逮捕）",
-        "region": "加拿大",
-        "activity": "操作 IoT DDoS 殭屍網路（AISURU 變種），感染數百萬裝置"
-      }
+      "騙使用者在正牌頁面輸入登入代碼",
+      "用假的人機驗證頁面，騙人貼上惡意指令",
+      "控制防毒主機，再派送惡意程式"
     ]
   },
   "action_items": [
     {
       "priority": "high",
-      "action": "【緊急，2026-05-27 前】修補 Drupal Core CVE-2026-9082，此為 CISA KEV 強制截止日，數千個網站已遭積極攻擊，並建議部署 WAF 規則攔截 SQL 注入嘗試。"
+      "action": "用Microsoft 365的公司：請管理員關掉裝置代碼登入，真的需要的裝置再個別放行。"
     },
     {
       "priority": "high",
-      "action": "【緊急，立即執行】更新 LiteSpeed cPanel 外掛至修補版本（CVE-2026-48172，CVSS 10.0），此漏洞正在被積極利用，任何 cPanel 帳戶均可用來取得 root 權限。"
+      "action": "使用Apex One：主機和每台電腦都更新，管理頁面只留給資訊人員。"
     },
     {
       "priority": "high",
-      "action": "【緊急，立即執行】套用 Cisco Secure Workload 安全更新（CVE-2026-20223，CVSS 10.0），未驗證攻擊者可取得最高管理員權限，應同時限制 REST API 端點的網路存取。"
-    },
-    {
-      "priority": "high",
-      "action": "【2026-06-04 前】修補 Langflow（CVE-2025-34291，CVSS 9.4，KEV）及 Trend Micro Apex One（CVE-2026-34926，KEV）並輪換相關 API 金鑰。"
-    },
-    {
-      "priority": "high",
-      "action": "確認 Microsoft 2026 年 5 月 Patch Tuesday 已完整部署，優先確保 Defender 零時差漏洞（CVE-2026-41091、CVE-2026-45498）已修補，CISA KEV 截止 2026-06-03。"
+      "action": "公告給全公司：網頁叫你按Win+R或貼上指令，就關掉並回報。"
     },
     {
       "priority": "medium",
-      "action": "全面稽核開發環境中已安裝的 VS Code 延伸套件，特別是近期安裝的套件（如 Nx Console），移除可疑或未通過驗證的版本；輪換開發環境中的所有存取憑證。"
+      "action": "把舊系統的安裝檔、授權和設定存一份離線的，並估算全部重裝要花多少錢。"
     },
     {
       "priority": "medium",
-      "action": "稽核 npm 與 Composer 套件依賴，識別並移除受 Mini Shai-Hulud（AntV 生態系）或 Packagist Laravel-Lang 供應鏈攻擊影響的套件，並立即輪換 CI/CD 管道憑證。"
-    },
-    {
-      "priority": "medium",
-      "action": "檢查 GitHub Actions 工作流程，識別未經授權新增的惡意 workflow 檔案（Megalodon 式攻擊），並啟用 Actions 工作流程的審核審批流程。"
-    },
-    {
-      "priority": "low",
-      "action": "為 npm 套件發布啟用分段發布（Staged Publishing）與 2FA 驗證功能，參考 GitHub 最新推出的安全強化機制，降低套件維護者帳戶遭入侵後的供應鏈風險。"
-    },
-    {
-      "priority": "low",
-      "action": "評估 Underminr 域名前置漏洞對組織 DNS 過濾策略的影響（約 8,800 萬個網域受波及），並部署行為偵測工具識別利用 Discord/Microsoft Graph 進行 C2 通訊的異常流量（防範 Webworm）。"
+      "action": "外包和訪客使用獨立的無線網路，連不到內部系統。"
     }
   ],
   "terms": [
     {
-      "term": "通用漏洞揭露 (CVE)",
-      "term_en": "CVE",
-      "term_zh": "通用漏洞揭露",
-      "definition": "公開已知漏洞的統一編號系統",
-      "id": "cve",
-      "url": "https://glossary.astroicers.link/glossary/cve"
-    },
-    {
-      "term": "已知遭利用漏洞清單 (KEV)",
-      "term_en": "KEV",
-      "term_zh": "已知遭利用漏洞清單",
-      "definition": "CISA 維護的已確認遭實際利用的漏洞清單",
-      "id": "kev",
+      "term": "已遭利用漏洞清單（KEV）",
+      "definition": "美國CISA公布、確認已有人利用的漏洞清單",
       "url": "https://glossary.astroicers.link/glossary/kev"
     },
     {
-      "term": "通用漏洞評分系統 (CVSS)",
-      "term_en": "CVSS",
-      "term_zh": "通用漏洞評分系統",
-      "definition": "評估漏洞嚴重程度的標準化計分系統",
-      "id": "cvss",
-      "url": "https://glossary.astroicers.link/glossary/cvss"
+      "term": "網路釣魚（Phishing）",
+      "definition": "用假的信件、訊息或網站，騙人交出帳號、密碼或金錢",
+      "url": "https://glossary.astroicers.link/glossary/phishing"
     },
     {
-      "term": "進階持續性威脅 (APT)",
-      "term_en": "APT",
-      "term_zh": "進階持續性威脅",
-      "definition": "國家級駭客組織發動的長期網路攻擊",
-      "id": "apt",
-      "url": "https://glossary.astroicers.link/glossary/apt"
-    },
-    {
-      "term": "殭屍網路 (Botnet)",
-      "term_en": "Botnet",
-      "term_zh": "殭屍網路",
-      "definition": "由攻擊者控制的大量受感染電腦組成的網路",
-      "id": "botnet",
-      "url": "https://glossary.astroicers.link/glossary/botnet"
-    },
-    {
-      "term": "分散式阻斷服務攻擊 (DDoS)",
-      "term_en": "DDoS",
-      "term_zh": "分散式阻斷服務攻擊",
-      "definition": "利用大量流量癱瘓目標服務的攻擊",
-      "id": "ddos",
-      "url": "https://glossary.astroicers.link/glossary/ddos"
-    },
-    {
-      "term": "虛擬私人網路 (VPN)",
-      "term_en": "VPN",
-      "term_zh": "虛擬私人網路",
-      "definition": "透過加密通道在公共網路上建立私密連線",
-      "id": "vpn",
-      "url": "https://glossary.astroicers.link/glossary/vpn"
-    },
-    {
-      "term": "權限提升 (Privilege Escalation)",
-      "term_en": "Privilege Escalation",
-      "term_zh": "權限提升",
-      "definition": "攻擊者取得更高系統權限的技術",
-      "id": "privilege_escalation",
-      "url": "https://glossary.astroicers.link/glossary/privilege_escalation"
-    },
-    {
-      "term": "域名前置 (Domain Fronting)",
-      "term_en": "Domain Fronting",
-      "term_zh": "域名前置",
-      "definition": "利用受信任域名隱藏惡意連線的技術",
-      "id": "domain_fronting",
-      "url": "https://glossary.astroicers.link/glossary/domain_fronting"
-    },
-    {
-      "term": "惡意程式簽署即服務 (MSaaS)",
-      "term_en": "Malware Signing as a Service",
-      "term_zh": "惡意程式簽署即服務",
-      "definition": "提供惡意程式合法簽章的犯罪服務",
-      "id": "malware_signing_as_a_service",
-      "url": "https://glossary.astroicers.link/glossary/malware_signing_as_a_service"
+      "term": "多因素驗證（MFA）",
+      "definition": "登入時除了密碼，再用另一種方式確認是本人",
+      "url": "https://glossary.astroicers.link/glossary/mfa"
     }
   ],
   "references": [
     {
-      "title": "GitHub Confirms Breach of Internal Repositories Via Malicious VS Code Extension",
-      "url": "https://www.infosecurity-magazine.com/news/github-confirms-breach-vs-code/"
+      "title": "Kali365釣魚工具的提醒（I-052126-PSA），FBI網路犯罪申訴中心（IC3），2026年5月21日",
+      "url": "https://www.ic3.gov/PSA/2026/PSA260521"
     },
     {
-      "title": "Drupal Core SQL Injection Bug Actively Exploited, Added to CISA KEV",
-      "url": "https://thehackernews.com/2026/05/drupal-core-sql-injection-bug-actively.html"
+      "title": "Trend Micro Apex One的漏洞（CVE-2026-34926）警示，JPCERT/CC",
+      "url": "https://www.jpcert.or.jp/at/2026/at260014.html"
     },
     {
-      "title": "CISA Admin Leaked AWS GovCloud Keys on Github",
-      "url": "https://krebsonsecurity.com/2026/05/cisa-admin-leaked-aws-govcloud-keys-on-github/"
+      "title": "資安週報第46期，國家資通安全研究院，115年5月28日",
+      "url": "https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/1fafc5f5-45f1-4ca4-9ef7-cf247c5fb316/"
     },
     {
-      "title": "LiteSpeed cPanel Plugin CVE-2026-48172 Exploited to Run Scripts as Root",
-      "url": "https://thehackernews.com/2026/05/litespeed-cpanel-plugin-cve-2026-48172.html"
+      "title": "資通安全網路月報（115年4月），數位發展部資通安全署",
+      "url": "https://moda.gov.tw/ACS/press/report/19704"
     },
     {
-      "title": "Cisco Patches CVSS 10.0 Secure Workload REST API Flaw Enabling Data Access",
-      "url": "https://thehackernews.com/2026/05/cisco-patches-cvss-100-secure-workload.html"
+      "title": "CVE-2026-34926 漏洞紀錄，NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-34926"
     },
     {
-      "title": "CISA Adds Exploited Langflow and Trend Micro Apex One Vulnerabilities to KEV",
-      "url": "https://thehackernews.com/2026/05/cisa-adds-exploited-langflow-and-trend.html"
+      "title": "CVE-2026-9082 漏洞紀錄，NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-9082"
     },
     {
-      "title": "TrendAI Patches Apex One Zero-Day Exploited in the Wild",
-      "url": "https://www.securityweek.com/trendai-patches-apex-one-zero-day-exploited-in-the-wild/"
+      "title": "CVE-2026-154269 漏洞紀錄，NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-154269"
     },
     {
-      "title": "First VPN Dismantled in Global Takedown Over Use by 25 Ransomware Groups",
-      "url": "https://thehackernews.com/2026/05/first-vpn-dismantled-in-global-takedown.html"
+      "title": "CVE-2026-41091 漏洞紀錄，NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-41091"
     },
     {
-      "title": "Megalodon GitHub Attack Targets 5,561 Repos with Malicious CI/CD Workflows",
-      "url": "https://thehackernews.com/2026/05/megalodon-github-attack-targets-5561.html"
+      "title": "CVE-2026-69414 漏洞紀錄，NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-69414"
     },
     {
-      "title": "Mini Shai Hulud: Compromised @antv npm packages enable CI/CD credential theft",
-      "url": "https://www.microsoft.com/en-us/security/blog/2026/05/20/mini-shai-hulud-compromised-antv-npm-packages-enable-ci-cd-credential-theft/"
-    },
-    {
-      "title": "Packagist Supply Chain Attack Infects 8 Packages Using GitHub-Hosted Linux Malware",
-      "url": "https://thehackernews.com/2026/05/packagist-supply-chain-attack-infects-8.html"
-    },
-    {
-      "title": "Kimwolf DDoS Botnet Operator Arrested in Canada Over DDoS-for-Hire Attacks",
-      "url": "https://thehackernews.com/2026/05/kimwolf-ddos-botnet-operator-arrested.html"
-    },
-    {
-      "title": "China's Webworm Uses Discord, Microsoft Graphs to Hack EU Governments",
-      "url": "https://www.darkreading.com/endpoint-security/chinas-webworm-discord-microsoft-graphs"
-    },
-    {
-      "title": "Ghostwriter Targets Ukraine Government Entities with Prometheus Phishing Malware",
-      "url": "https://thehackernews.com/2026/05/ghostwriter-targets-ukraine-government.html"
-    },
-    {
-      "title": "Exposing Fox Tempest: A malware-signing service operation",
-      "url": "https://www.microsoft.com/en-us/security/blog/2026/05/19/exposing-fox-tempest-a-malware-signing-service-operation/"
-    },
-    {
-      "title": "Verizon DBIR: Vulnerability Exploits Overtake Credentials as Top Access Vector",
-      "url": "https://www.infosecurity-magazine.com/news/verizon-dbir-exploits-top-access/"
-    },
-    {
-      "title": "'Underminr' Vulnerability Lets Attackers Hide Malicious Connections Behind Trusted Domains",
-      "url": "https://www.securityweek.com/underminr-vulnerability-lets-attackers-hide-malicious-connections-behind-trusted-domains/"
-    },
-    {
-      "title": "npm Adds 2FA-Gated Publishing and Package Install Controls Against Supply Chain Attacks",
-      "url": "https://thehackernews.com/2026/05/npm-adds-2fa-gated-publishing-and.html"
-    },
-    {
-      "title": "CISA Known Exploited Vulnerabilities Catalog",
-      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+      "title": "CVE-2026-45498 漏洞紀錄，NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-45498"
     }
+  ],
+  "source_notes": [
+    "數位發展部、資安署和數位產業署的資料，依數位發展部的政府網站資料開放宣告使用。資安院的資料為引用，文件名和網址列在上面。JPCERT/CC的資料為引用，文件名和網址列在上面。FBI和IC3的資料可以散布和複製，不代表FBI為本刊背書。本刊的內容和建議是坤安科技寫的，不代表引用的公司或機關的立場。",
+    "漏洞編號和說明整理自CVE清單和美國國家漏洞資料庫（NVD）。This product uses data from the NVD API but is not endorsed or certified by the NVD.",
+    "CVE is a trademark of The MITRE Corporation. Copyright © 1999-2026, The MITRE Corporation. CVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy."
   ]
 }

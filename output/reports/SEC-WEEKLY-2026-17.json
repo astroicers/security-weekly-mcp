@@ -5,229 +5,229 @@
     "start": "2026-04-20",
     "end": "2026-04-26"
   },
-  "publish_date": "2026-04-26",
+  "publish_date": "2026-04-27",
+  "intro": "JPCERT/CC本週提醒，30個以上的WordPress外掛在正常的更新裡被放進惡意程式。資安院也提到，演練時發現好幾個機關的監視器還在用出廠密碼。中小企業先做兩件事：檢查WordPress網站有沒有陌生的檔案；今天就改掉監視器的密碼。（本期在2026年12月30日重寫，改用機關的公告和漏洞紀錄。文中的版本號只代表修好那個漏洞的版本，有些現在已經不夠新，請直接裝原廠最新的版本。）",
   "summary": {
-    "total_events": 12,
-    "total_vulnerabilities": 6,
-    "threat_level": "critical"
+    "total_events": 4,
+    "total_vulnerabilities": 7,
+    "threat_level": "high"
   },
   "events": [
     {
-      "title": "Oracle 4 月 CPU：修補 241 個 CVE，28 個產品家族 481 項更新",
+      "title": "30個以上WordPress外掛，在正常更新裡被放進惡意程式",
       "severity": "critical",
-      "event_type": "patch",
-      "summary": "Oracle 於 4 月 21 日發布 2026 年第二季例行安全更新，修補 241 個 CVE，共 481 項安全更新涵蓋 28 個產品家族。Oracle Communications 占 28.9%（139 項），Fusion Middleware 含 CVSS 9.8/9.1 危急漏洞，MySQL CVE-2025-15467（CVSS 9.8）為最高危漏洞。",
-      "source": "Tenable",
-      "url": "https://www.tenable.com/blog/oracle-april-2026-critical-patch-update-addresses-241-cves",
-      "date": "2026-04-21"
-    },
-    {
-      "title": "CISA 新增 8 個 KEV：Cisco SD-WAN 限期聯邦機構 4 天完成修補",
-      "severity": "critical",
-      "event_type": "vulnerability",
-      "summary": "CISA 於 4 月 20 日新增 8 個漏洞至 KEV，其中 3 個 Cisco Catalyst SD-WAN Manager 漏洞（CVE-2026-20122/20128/20133）設定 4 月 23 日截止——僅 3 天修補窗口，為近期最緊迫的 KEV 時限之一。",
-      "source": "The Hacker News",
-      "url": "https://thehackernews.com/2026/04/cisa-adds-8-exploited-flaws-to-kev-sets.html",
-      "date": "2026-04-20"
-    },
-    {
-      "title": "Microsoft Defender 三個零時差（BlueHammer/RedSun/UnDefend）均已用於攻擊",
-      "severity": "critical",
-      "event_type": "vulnerability",
-      "summary": "本週揭露第三個 Microsoft Defender 零時差漏洞（命名 UnDefend），與前兩個（BlueHammer、RedSun）合計三個 Defender 零時差均已確認在野利用，攻擊者持續針對企業端點防護軟體發動攻擊。",
-      "source": "iThome",
-      "url": "https://www.ithome.com.tw/news/175284",
+      "event_type": "供應鏈攻擊",
+      "summary": "JPCERT/CC在4月22日的週報說明，原本由EssentialPlugin提供的30多個WordPress外掛，在正常更新中被放進惡意程式。WordPress官方已關閉這些外掛，並強制安裝安全更新。部分網站的設定檔wp-config.php被改過，所以要另外檢查有沒有後門和被改過的檔案。",
+      "viewpoint": "「有更新就按」是對的，這次還是可能中招，所以要多一步檢查。我們建議問網站廠商：我們有沒有用過EssentialPlugin的外掛？wp-config.php最近一次修改是什麼時候？時間和你們的維護紀錄對不起來，就當成被入侵處理，用乾淨的備份還原，並換掉資料庫和後台密碼。",
+      "source": "JPCERT/CC",
+      "url": "https://www.jpcert.or.jp/wr/2026/wr260422.html",
       "date": "2026-04-22"
     },
     {
-      "title": "Checkmarx KICS 容器映像與 VS Code 擴充套件遭供應鏈攻擊",
-      "severity": "critical",
-      "event_type": "supply_chain",
-      "summary": "代碼安全掃描平台 Checkmarx 的 KICS（保持基礎設施合規工具）容器映像與 VS Code 擴充套件遭供應鏈攻擊淪陷，影響全球大量使用 Checkmarx 的 DevSecOps 流水線。",
-      "source": "iThome",
-      "url": "https://www.ithome.com.tw/news/175284",
-      "date": "2026-04-22"
-    },
-    {
-      "title": "Python 資料分析工具 Marimo CVE-2026-39987：半個月內多個威脅組織積極利用",
+      "title": "資安院：演練發現好幾個機關的監視器，還在用出廠密碼",
       "severity": "high",
-      "event_type": "vulnerability",
-      "summary": "Python 資料分析工具 Marimo 被揭露 CVE-2026-39987 危急漏洞後，近半個月內即遭多個威脅組織積極利用，包含 DDoS 惡意程式 NKAbuse 的散布組織，顯示漏洞武器化速度持續加快。",
-      "source": "HackMD 資安事件新聞週報",
-      "url": "https://hackmd.io/@9dCJrgb6QHGd8dRfgHO0zg/rJiZjCu6Wg",
-      "date": "2026-04-21"
+      "event_type": "弱點提醒",
+      "summary": "資安院第42期資安週報（涵蓋4月20日到26日）提到，年度攻防演練的人員進入好幾個機關的監視器，因為出廠密碼還沒有改，而且從網路上用型號就找得到。資安院建議列出所有攝影機、改密碼、管理頁面不要對外開放，並關掉不需要的功能。",
+      "viewpoint": "監視器裝在收銀台上方，拍得到客人、金額，有時還拍得到密碼鍵盤。我們建議今天做一件事：打開監視器的App，看密碼是不是12345或admin，是的話馬上改。再看有哪些帳號能看畫面，把離職員工和當初安裝的人移除。",
+      "source": "國家資通安全研究院",
+      "url": "https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/58718d23-9202-45e4-ac45-13055b80e12f/",
+      "date": "2026-04-26"
     },
     {
-      "title": "Cisco ISE 網路存取控制漏洞：PoC 已出現，恐將用於實際攻擊",
-      "severity": "high",
-      "event_type": "vulnerability",
-      "summary": "Cisco 修補網路存取控制平台 ISE 重大漏洞，並確認 PoC 概念證明程式碼已公開，可能遭利用執行遠端任意程式碼攻擊，企業須優先評估 ISE 環境風險。",
-      "source": "iThome",
-      "url": "https://www.ithome.com.tw/news/173256",
-      "date": "2026-04-20"
-    },
-    {
-      "title": "BePrime 資安公司遭入侵後續：Iberdrola、Whirlpool 等客戶設備被控",
-      "severity": "high",
-      "event_type": "data_breach",
-      "summary": "BePrime 資安事件後續揭露，被控的 1858 台網路設備中包含 Iberdrola（西班牙大型能源商）、Whirlpool 與 Alsea（拉美餐飲集團）等企業的設備，顯示資安供應鏈攻擊的連鎖影響規模。",
-      "source": "SharkStriker",
-      "url": "https://sharkstriker.com/blog/april-2026-data-breaches/",
-      "date": "2026-04-20"
-    },
-    {
-      "title": "NIST 正式宣布漏洞分析量能不足：不再全面分析，轉向風險優先策略",
+      "title": "假投資騙完再介紹貸款，地政士抽一成",
       "severity": "medium",
-      "event_type": "threat_intelligence",
-      "summary": "NIST 正式宣布 NVD 漏洞分析速度已無法負荷過去五年暴增 263% 的漏洞通報數量，未來僅優先分析已被利用或涉及關鍵系統的高風險漏洞。此政策轉向將迫使企業自行建立漏洞優先化機制。",
-      "source": "iThome",
-      "url": "https://www.ithome.com.tw/news/175284",
-      "date": "2026-04-24"
-    },
-    {
-      "title": "Juniper Junos OS 修補多個漏洞：最嚴重可能遠端接管設備",
-      "severity": "high",
-      "event_type": "patch",
-      "summary": "Juniper Networks 發布 Junos OS 安全更新，修補多個漏洞，最嚴重者可能允許攻擊者遠端接管設備，影響廣泛部署的企業網路設備。",
-      "source": "HackMD 資安事件新聞週報",
-      "url": "https://hackmd.io/@9dCJrgb6QHGd8dRfgHO0zg/rJiZjCu6Wg",
-      "date": "2026-04-22"
-    },
-    {
-      "title": "Autovista 勒索軟體後續：29GB 資料外洩含 1300 萬筆記錄",
-      "severity": "high",
-      "event_type": "ransomware",
-      "summary": "Autovista 勒索軟體攻擊後續確認外洩超過 29GB 資料，含 1300 萬筆記錄（包含個人身份資訊及企業資料），影響歐洲及澳洲汽車估價市場。",
-      "source": "SharkStriker",
-      "url": "https://sharkstriker.com/blog/april-2026-data-breaches/",
+      "event_type": "詐騙",
+      "summary": "刑事局在4月21日說明，有人先用假股票平台騙錢，再由「貸款專員」介紹被害人拿房子貸款，扣掉利息、手續費和假的稅金後，被害人拿到不到八成，又交給詐騙集團。配合的地政士抽一成。共查獲31人，至少10人受害，金額1億2千萬元。",
+      "viewpoint": "公司的不動產也可能被拿去貸款。我們建議老闆和家人先講好：任何要用房子、店面或廠房貸款的事，至少要兩個家人知道，並由自己找的地政士看過。對方幫你找好銀行、代書和專員，全部都是同一邊的人時，就要停下來。",
+      "source": "內政部警政署刑事警察局",
+      "url": "https://www.cib.npa.gov.tw/ch/app/news/view?module=news&id=1885&serno=7c19d874-7cfc-44b4-84f2-1649d5c80a58",
       "date": "2026-04-21"
     },
     {
-      "title": "美國地方政府資安改善報告：財政短缺與人才缺口仍是最大瓶頸",
+      "title": "維熹和台寶生醫公告遭攻擊，台寶用每天的備份復原",
       "severity": "low",
-      "event_type": "threat_intelligence",
-      "summary": "ITIF 發布地方政府資安改善報告（4 月 27 日），指出美國州與地方政府面臨的最大資安障礙為預算不足與資安人才短缺，建議聯邦政府加大補助並建立共享資安服務。",
-      "source": "ITIF",
-      "url": "https://itif.org/publications/2026/04/27/improving-state-local-government-cybersecurity/",
-      "date": "2026-04-27"
-    },
-    {
-      "title": "台灣新竹物流攻擊後續：兩天服務中斷影響大量消費者，成資安典型案例",
-      "severity": "high",
-      "event_type": "ransomware",
-      "summary": "台灣新竹物流遭攻擊後續持續發酵，服務中斷兩天引發大量消費者投訴，被資安業界列為台灣物流業資安防護不足的典型案例，凸顯關鍵物流基礎設施資安投資的迫切性。",
-      "source": "iThome",
-      "url": "https://www.ithome.com.tw/security",
-      "date": "2026-04-21"
+      "event_type": "入侵事件",
+      "summary": "資安院第42期資安週報整理的公司公告中，維熹在4月20日說遭網路攻擊，沒有資料外洩。台寶生醫在4月26日說部分系統遭攻擊，全面掃描後用每天的備份復原。兩家都說對營運沒有重大影響。整理的內容沒有寫攻擊方式。",
+      "viewpoint": "「先掃描、再用備份復原」是正確的順序，也需要事先準備。我們建議問一題：如果今天要還原，誰會做、東西放在哪裡、要花幾個小時？找一個檔案實際還原一次，把時間寫下來。知道要六小時，和以為只要十分鐘，出事那天的決定會完全不同。",
+      "source": "國家資通安全研究院",
+      "url": "https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/58718d23-9202-45e4-ac45-13055b80e12f/",
+      "date": "2026-04-26"
     }
   ],
   "vulnerabilities": [
     {
-      "cve_id": "CVE-2025-15467",
-      "title": "Oracle MySQL Enterprise Backup 危急漏洞",
-      "cvss": 9.8,
+      "cve_id": "CVE-2025-32975",
+      "title": "管理公司電腦的Quest KACE可讓外人冒充管理員，已遭利用，請更新到14.1.101、14.0.341、13.2.183或更新的版本",
+      "cvss": 10.0,
       "severity": "critical",
-      "vendor": "Oracle",
-      "product": "MySQL Enterprise Backup",
-      "description": "Oracle 4 月 CPU 中 MySQL 最高危漏洞，存在於 Enterprise Backup 元件。"
+      "vendor": "Quest",
+      "product": "KACE Systems Management Appliance（SMA）",
+      "description": "2025年的漏洞，CISA在4月20日列入清單。13.1版要13.1.81，13.0版要13.0.385。"
     },
     {
-      "cve_id": "CVE-2026-20122",
-      "title": "Cisco Catalyst SD-WAN Manager 特權 API 濫用（截止 4/23）",
-      "cvss": 8.5,
+      "cve_id": "CVE-2024-57726",
+      "title": "遠端支援工具SimpleHelp可讓低權限的人變成管理員，已有勒索軟體使用，請更新到5.5.16或更新的版本",
+      "cvss": 9.9,
+      "severity": "critical",
+      "vendor": "SimpleHelp",
+      "product": "SimpleHelp 5.5.7和更早的版本",
+      "description": "這個漏洞在5.5.8修好，6月又有新的漏洞遭利用，所以列5.5.16。請問電腦維護廠商用不用這一套。"
+    },
+    {
+      "cve_id": "CVE-2024-7399",
+      "title": "廣告螢幕管理軟體MagicINFO可被寫入檔案，已遭利用，請更新到21.1050或更新的版本",
+      "cvss": 8.8,
       "severity": "high",
-      "vendor": "Cisco",
-      "product": "Catalyst SD-WAN Manager",
-      "description": "CISA KEV，聯邦修補截止日 4 月 23 日，僅 3 天窗口。"
+      "vendor": "Samsung",
+      "product": "MagicINFO 9 Server 21.1050之前的版本",
+      "description": "有電子看板的店家，請問安裝廠商。主機不要對外開放。"
     },
     {
-      "cve_id": "CVE-2026-20133",
-      "title": "Cisco Catalyst SD-WAN Manager 敏感資訊洩漏（截止 4/23）",
-      "cvss": 7.5,
+      "cve_id": "CVE-2023-27351",
+      "title": "列印管理系統PaperCut可被繞過登入，已有勒索軟體使用，請更新到26.0.8、25.0.15或更新的版本",
+      "cvss": 8.2,
       "severity": "high",
-      "vendor": "Cisco",
-      "product": "Catalyst SD-WAN Manager",
-      "description": "CISA KEV，聯邦修補截止日 4 月 23 日。"
+      "vendor": "PaperCut",
+      "product": "PaperCut NG、MF 15.0以後的舊版",
+      "description": "2023年的漏洞，CISA在4月20日列入清單。12月29日又修補新的漏洞，所以列現在的版本。24版以前，或伺服器是macOS、Linux的，請裝26.0.8。"
     },
     {
-      "cve_id": "CVE-2026-39987",
-      "title": "Python Marimo 資料分析工具危急漏洞",
-      "cvss": 9.0,
-      "severity": "critical",
-      "vendor": "Marimo",
-      "product": "Marimo",
-      "description": "揭露後半個月內即遭多個威脅組織積極利用，包含 NKAbuse DDoS 惡意程式散布組織。"
-    },
-    {
-      "cve_id": "CVE-2026-32201",
-      "title": "Microsoft SharePoint 零時差（修補截止日 4/28）",
-      "cvss": 6.5,
-      "severity": "medium",
+      "cve_id": "CVE-2026-33825",
+      "title": "Microsoft Defender可讓已進入電腦的人取得更高權限，已有勒索軟體使用，請確認平台版本是4.18.26040.7或更新的版本",
+      "cvss": 7.8,
+      "severity": "high",
       "vendor": "Microsoft",
-      "product": "SharePoint Server",
-      "description": "CISA KEV 聯邦修補截止日 4 月 28 日，仍有未完成修補環境持續暴露。"
+      "product": "Microsoft Defender Antimalware Platform",
+      "description": "這個漏洞在4.18.26030.3011修好，5月又有新的漏洞遭利用。Defender通常會自己更新，請確認更新日期。"
     },
     {
-      "cve_id": "CVE-2026-33824",
-      "title": "Windows IKE Service Extensions RCE（CVSS 9.8，持續利用）",
-      "cvss": 9.8,
-      "severity": "critical",
-      "vendor": "Microsoft",
-      "product": "Windows IKE Service Extensions",
-      "description": "4 月 Patch Tuesday 最高危漏洞，本週仍有積極利用報告。"
+      "cve_id": "CVE-2024-27199",
+      "title": "程式建置主機TeamCity可被外人做部分管理動作，已有勒索軟體使用，請更新到2026.3、2026.2.3或2026.1.7",
+      "cvss": 7.3,
+      "severity": "high",
+      "vendor": "JetBrains",
+      "product": "TeamCity 2023.11.4之前的版本",
+      "description": "2024年的漏洞。8月和12月又有新的漏洞遭利用，請用標題列的版本。"
+    },
+    {
+      "cve_id": "CVE-2025-29635",
+      "title": "D-Link的路由器DIR-823X可被執行指令，已遭利用，漏洞紀錄沒有修正版，請換掉",
+      "cvss": 7.2,
+      "severity": "high",
+      "vendor": "D-Link",
+      "product": "DIR-823X 韌體240126、240802",
+      "description": "要先有管理權限，所以出廠密碼沒改的風險最高。CISA在4月24日列入清單。"
     }
   ],
   "threat_trends": {
-    "summary": "本週進入 4 月下旬，呈現「修補追不上漏洞」的系統性危機：Oracle CPU 修補 241 個 CVE、NIST 宣布放棄全面漏洞分析、Cisco SD-WAN 要求 3 天完成修補。Microsoft Defender 三個零時差同時遭利用顯示攻擊者策略性針對端點防護軟體。Checkmarx 第二次供應鏈攻擊（KICS + VS Code 擴充套件）顯示 DevSecOps 工具鏈已成高價值目標。",
-    "top_attack_vectors": ["端點防護軟體零時差", "DevSecOps 工具鏈供應鏈攻擊", "Python 資料工具漏洞", "網路基礎設施漏洞利用"],
-    "active_threat_actors": ["NKAbuse DDoS 組織", "Checkmarx 攻擊者", "Marimo 漏洞利用組織"],
-    "targeted_sectors": ["企業端點（Defender）", "DevSecOps 工具鏈", "資料科學/分析環境", "能源與公用事業（BePrime 後續）"]
+    "summary": "本週WordPress的例子說明，更新本身也可能被動手腳，所以更新之外還要會檢查。監視器則相反，問題簡單到只是密碼沒有改。",
+    "active_actors": [],
+    "attack_techniques": [
+      "在外掛的正常更新裡放進惡意程式",
+      "用出廠密碼登入監視器",
+      "用好幾年前的漏洞攻擊遠端支援和列印系統"
+    ]
   },
   "action_items": [
     {
       "priority": "high",
-      "action": "立即套用 Oracle 4 月 CPU，優先處理 Fusion Middleware（CVSS 9.8/9.1）與 MySQL CVE-2025-15467"
+      "action": "用WordPress的網站：請廠商檢查有沒有EssentialPlugin的外掛、陌生的檔案和被改過的設定檔。"
     },
     {
       "priority": "high",
-      "action": "Microsoft SharePoint 環境於 4 月 28 日前完成 CVE-2026-32201 修補，否則將違反 CISA 聯邦合規要求"
+      "action": "改掉監視器的出廠密碼，移除離職員工和安裝人員的帳號。"
     },
     {
       "priority": "high",
-      "action": "更新 Microsoft Defender 至最新版本，修補三個在野利用的零時差漏洞（BlueHammer/RedSun/UnDefend）"
-    },
-    {
-      "priority": "high",
-      "action": "稽核所有使用 Checkmarx KICS 與 VS Code 擴充套件的 CI/CD 環境，驗證映像完整性"
-    },
-    {
-      "priority": "high",
-      "action": "Python 資料分析環境立即更新 Marimo 至修補版本，CVE-2026-39987 已遭多組織積極利用"
+      "action": "問電腦維護廠商有沒有用SimpleHelp或KACE、更新了沒有。"
     },
     {
       "priority": "medium",
-      "action": "建立自主漏洞優先化機制（CVSS + EPSS + CISA KEV 交叉比對），NIST NVD 不再全面分析需自主判斷"
+      "action": "實際還原一個檔案，記下花了多少時間。"
+    },
+    {
+      "priority": "medium",
+      "action": "用PaperCut、MagicINFO或D-Link DIR-823X的，更新或換掉。"
     }
   ],
   "terms": [
-    "zero_day",
-    "supply_chain_attack",
-    "ransomware",
-    "cve",
-    "kev",
-    "rce",
-    "apt"
+    {
+      "term": "已遭利用漏洞清單（KEV）",
+      "definition": "美國CISA公布、確認已有人利用的漏洞清單",
+      "url": "https://glossary.astroicers.link/glossary/kev"
+    },
+    {
+      "term": "供應鏈攻擊（Supply Chain Attack）",
+      "definition": "先入侵供應商，再藉此取得客戶的資料或系統",
+      "url": "https://glossary.astroicers.link/glossary/supply_chain_attack"
+    },
+    {
+      "term": "備份（Backup）",
+      "definition": "把資料另外存一份，原本的壞掉或被加密時可以救回來",
+      "url": "https://glossary.astroicers.link/glossary/backup"
+    }
   ],
   "references": [
-    {"title": "Oracle April 2026 CPU Tenable", "url": "https://www.tenable.com/blog/oracle-april-2026-critical-patch-update-addresses-241-cves"},
-    {"title": "Oracle CPU Oracle Official", "url": "https://www.oracle.com/security-alerts/cpuapr2026.html"},
-    {"title": "CISA 8 KEV April 20 THN", "url": "https://thehackernews.com/2026/04/cisa-adds-8-exploited-flaws-to-kev-sets.html"},
-    {"title": "iThome 資安週報 0420~0424", "url": "https://www.ithome.com.tw/news/175284"},
-    {"title": "資安事件新聞週報 2026/4/20 HackMD", "url": "https://hackmd.io/@9dCJrgb6QHGd8dRfgHO0zg/rJiZjCu6Wg"},
-    {"title": "April 2026 Data Breaches SharkStriker", "url": "https://sharkstriker.com/blog/april-2026-data-breaches/"},
-    {"title": "Cisco ISE PoC iThome", "url": "https://www.ithome.com.tw/news/173256"},
-    {"title": "ITIF Local Government Cybersecurity", "url": "https://itif.org/publications/2026/04/27/improving-state-local-government-cybersecurity/"},
-    {"title": "CISA KEV Catalog", "url": "https://www.cisa.gov/news-events/alerts/2026/04/20/cisa-adds-eight-known-exploited-vulnerabilities-catalog"},
-    {"title": "Qualys Oracle April CPU", "url": "https://blog.qualys.com/vulnerabilities-threat-research/2026/04/22/oracle-critical-patch-update-april-2026-security-update-review"}
+    {
+      "title": "Weekly Report 2026年4月22日，JPCERT/CC",
+      "url": "https://www.jpcert.or.jp/wr/2026/wr260422.html"
+    },
+    {
+      "title": "資安週報第42期，國家資通安全研究院，115年4月30日",
+      "url": "https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/58718d23-9202-45e4-ac45-13055b80e12f/"
+    },
+    {
+      "title": "詐團勾結地政士的案件，內政部警政署刑事警察局，115年4月21日",
+      "url": "https://www.cib.npa.gov.tw/ch/app/news/view?module=news&id=1885&serno=7c19d874-7cfc-44b4-84f2-1649d5c80a58"
+    },
+    {
+      "title": "CVE-2025-32975 漏洞紀錄，NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-32975"
+    },
+    {
+      "title": "CVE-2024-57726 漏洞紀錄，NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-57726"
+    },
+    {
+      "title": "CVE-2026-48558 漏洞紀錄，NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-48558"
+    },
+    {
+      "title": "CVE-2024-7399 漏洞紀錄，NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-7399"
+    },
+    {
+      "title": "CVE-2023-27351 漏洞紀錄，NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-27351"
+    },
+    {
+      "title": "CVE-2026-160619 漏洞紀錄，NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160619"
+    },
+    {
+      "title": "CVE-2026-33825 漏洞紀錄，NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-33825"
+    },
+    {
+      "title": "CVE-2026-45498 漏洞紀錄，NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-45498"
+    },
+    {
+      "title": "CVE-2024-27199 漏洞紀錄，NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-27199"
+    },
+    {
+      "title": "CVE-2026-136858 漏洞紀錄，NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136858"
+    },
+    {
+      "title": "CVE-2025-29635 漏洞紀錄，NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-29635"
+    }
+  ],
+  "source_notes": [
+    "刑事警察局的資料，依該局的政府網站資料開放宣告使用。資安院的資料為引用，文件名和網址列在上面。JPCERT/CC的資料為引用，文件名和網址列在上面。本刊的內容和建議是坤安科技寫的，不代表引用的公司或機關的立場。",
+    "漏洞編號和說明整理自CVE清單和美國國家漏洞資料庫（NVD）。This product uses data from the NVD API but is not endorsed or certified by the NVD.",
+    "CVE is a trademark of The MITRE Corporation. Copyright © 1999-2026, The MITRE Corporation. CVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy."
   ]
 }

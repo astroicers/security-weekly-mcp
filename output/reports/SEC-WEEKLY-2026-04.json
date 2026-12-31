@@ -1,146 +1,172 @@
 {
-  "title": "資安週報 2026/01/20 - 2026/01/26",
+  "title": "資安週報 2026/01/19 - 2026/01/25",
   "report_id": "SEC-WEEKLY-2026-04",
   "period": {
-    "start": "2026-01-20",
-    "end": "2026-01-26"
+    "start": "2026-01-19",
+    "end": "2026-01-25"
   },
-  "publish_date": "2026-01-27",
+  "publish_date": "2026-01-26",
+  "intro": "資安院在1月29日的週報舉出一個例子：主機中毒後，每天自動同步把有問題的檔案也複製到備援主機。永擎則公告外包廠商的帳號密碼外流，影響網站素材和測試程式。中小企業先做兩件事：問清楚備份能不能回到三天前；停用已經結束合作的廠商帳號。（本期在2026年12月30日重寫，改用機關的公告和漏洞紀錄。文中的版本號只代表修好那個漏洞的版本，有些現在已經不夠新，請直接裝原廠最新的版本。）",
   "summary": {
-    "total_events": 7,
+    "total_events": 4,
     "total_vulnerabilities": 3,
-    "threat_level": "elevated"
+    "threat_level": "high"
   },
   "events": [
     {
-      "title": "Everest 勒索軟體同時攻擊三家台灣企業",
-      "severity": "critical",
-      "event_type": "勒索軟體",
-      "summary": "俄羅斯關聯勒索軟體組織 Everest 同時在暗網洩密網站點名三家台灣企業：和碩旗下永擎電子（ASRock Rack）、吉興工程顧問及萬機鋼鐵。永擎遭宣稱竊取 509GB 資料，包含技術文件、韌體、BIOS 等。",
-      "source": "Yahoo Stock",
-      "url": "https://tw.stock.yahoo.com/news/%E7%8D%A8%E5%AE%B6-%E9%A7%AD%E5%AE%A2%E7%8D%B5%E6%AE%BA%E5%8F%B0%E4%BC%81-1%E5%A4%A93%E5%A4%A7%E5%BB%A0%E9%81%AD%E5%8B%92%E7%B4%A2-%E5%92%8C%E7%A2%A9%E9%87%91%E9%9B%9E%E6%B0%B8%E6%93%8E%E9%A9%9A%E5%82%B3509gb%E8%B3%87%E6%96%99%E5%A4%96%E6%B4%A9-090301788.html",
-      "date": "2026-01-21"
-    },
-    {
-      "title": "Nike 遭 WorldLeaks 竊取 1.4TB 內部資料",
-      "severity": "critical",
-      "event_type": "資料外洩",
-      "summary": "WorldLeaks 勒索集團宣稱竊取 Nike 1.4TB 內部資料並公開。外洩資料包含近 189,000 份檔案，涵蓋產品設計、製造、定價、材料和工廠稽核等機密資訊。Jordan Brand 未來產品設計也在其中。",
-      "source": "PYMNTS",
-      "url": "https://www.pymnts.com/cybersecurity/2026/nike-investigates-ransomware-groups-claims-of-data-breach/",
-      "date": "2026-01-26"
-    },
-    {
-      "title": "Nissan 遭 Everest 勒索軟體攻擊竊取 900GB 資料",
+      "title": "資安院：自動同步把惡意程式也複製過去，備援主機一起中標",
       "severity": "high",
-      "event_type": "勒索軟體",
-      "summary": "Everest 勒索軟體集團宣稱對日產汽車發動攻擊，竊取約 900GB 內部資料並在暗網洩密網站發布截圖佐證。",
-      "source": "CyberNewsCenter",
-      "url": "https://www.cybernewscentre.com/16th-january-2026-cyber-update-nissan-hit-by-everest-ransomware-900gb-data-stolen/",
-      "date": "2026-01-20"
+      "event_type": "備份失效",
+      "summary": "資安院第29期資安週報（涵蓋1月23日到29日）舉出一個例子：主要的主機中了惡意程式，每天的自動同步把受感染的檔案複製到另一個地點的備援主機，結果兩邊都中標。資安院建議同步前先掃描，保留多個版本或不能更改的備份，兩邊的帳號和網路分開，並測試能不能還原。",
+      "viewpoint": "同步不是備份，這句話值得貼在牆上。檔案被加密或刪掉，同步會很忠實地把錯誤也複製過去。我們建議問資訊人員一題：如果星期五才發現檔案星期二就壞了，我們拿得回星期一的版本嗎？雲端硬碟也一樣，先去設定裡看能保留幾天的舊版本。",
+      "source": "國家資通安全研究院",
+      "url": "https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/3a05b275-fccd-45e8-af95-c63c5fa47852/",
+      "date": "2026-01-25"
     },
     {
-      "title": "Iron Mountain 遭 Everest 竊取 1.4TB 資料",
-      "severity": "high",
-      "event_type": "勒索軟體",
-      "summary": "資料管理和儲存公司 Iron Mountain 遭 Everest 勒索軟體攻擊，超過 1.4TB 資料被竊取。",
-      "source": "Cybersecurity Insiders",
-      "url": "https://www.cybersecurity-insiders.com/everest-ransomware-breaches-iron-mountain-only-to-exfiltrate-data/",
-      "date": "2026-01-24"
-    },
-    {
-      "title": "Under Armour 7270 萬客戶資料外洩",
-      "severity": "high",
-      "event_type": "資料外洩",
-      "summary": "運動品牌 Under Armour 因拒絕支付贖金，遭攻擊者在駭客論壇公開 7270 萬客戶電子郵件及購買紀錄。此事件與 11 月 Everest 勒索軟體攻擊有關。",
-      "source": "Bright Defense",
-      "url": "https://www.brightdefense.com/resources/recent-data-breaches/",
-      "date": "2026-01-21"
-    },
-    {
-      "title": "智利能源集團 Copec 遭 Anubis 勒索軟體攻擊",
+      "title": "永擎：外包廠商的帳號密碼外流，影響網站素材和測試程式",
       "severity": "medium",
-      "event_type": "勒索軟體",
-      "summary": "智利能源和燃料集團 Copec S.A. 遭 Anubis 勒索軟體攻擊，系統被加密且資料遭竊取，被迫將受影響基礎設施離線。",
-      "source": "DIESEC",
-      "url": "https://diesec.com/2026/02/january-2026-cybersecurity-round-up/",
+      "event_type": "供應鏈攻擊",
+      "summary": "資安院第29期資安週報整理的公司公告中，永擎在1月22日說，一家外包廠商的帳號密碼外流，影響範圍限於網站素材、公開檔案和測試程式，沒有客戶和員工資料。億光在1月19日也替子公司億力光電說，部分系統遭攻擊，全面掃描後才復原。",
+      "viewpoint": "廠商的帳號外流時，權限越小，損失就越小。我們建議給廠商的帳號只開它工作需要的資料夾，設定到期日，專案結束當天停用。現在就把帳號清單印出來，看有沒有兩年前合作的廠商還留在上面。",
+      "source": "國家資通安全研究院",
+      "url": "https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/3a05b275-fccd-45e8-af95-c63c5fa47852/",
       "date": "2026-01-22"
     },
     {
-      "title": "德國德勒斯登國家藝術收藏館遭網路攻擊",
+      "title": "「刷卡換現金」叫被害人刷卡買禮券，再轉賣",
       "severity": "medium",
-      "event_type": "網路攻擊",
-      "summary": "管理約 15 座博物館的德勒斯登國家藝術收藏館遭網路攻擊，數位系統中斷，線上售票和商店服務暫停。",
-      "source": "CM Alliance",
-      "url": "https://www.cm-alliance.com/cybersecurity-blog/major-cyber-attacks-data-breaches-ransomware-attacks-in-january-2026",
-      "date": "2026-01-23"
+      "event_type": "詐騙",
+      "summary": "刑事局在1月22日說明，假投資的被害人沒有錢時，被介紹去找「刷卡換現金」的人，對方叫他們刷卡買餐券和禮券，再轉賣換現金。共查獲4人，至少50人受害，查扣的資產估計超過1億7千萬元，搜索從2025年9月開始。",
+      "viewpoint": "賣禮券、餐券的店家，可能在不知情時成為其中一環。我們建議給櫃台三個訊號：同一個人短時間刷好幾張卡、一次買大量面額最高的禮券、有人在旁邊指示他怎麼買。遇到時先請主管來，設定每人每天的購買上限，並保留簽單和監視器畫面。",
+      "source": "內政部警政署刑事警察局",
+      "url": "https://www.cib.npa.gov.tw/ch/app/news/view?module=news&id=1885&serno=5811a7b6-2c6b-4c0c-a799-30acc2b1a225",
+      "date": "2026-01-22"
+    },
+    {
+      "title": "佳能小型辦公室印表機和TOA攝影機，要更新韌體",
+      "severity": "medium",
+      "event_type": "弱點提醒",
+      "summary": "JPCERT/CC在1月21日的週報提到，佳能的小型辦公室多功能事務機和雷射印表機，以及TOA的TRIFORA 3網路攝影機有多個漏洞，更新韌體就能修好。頁面沒有列出型號，也沒有提到已經有人利用。",
+      "viewpoint": "印表機裡存著最近印過、掃過的文件，還有寄信用的帳號密碼，卻很少有人更新它。我們建議下次事務機廠商來換碳粉時，請他順便做三件事：更新韌體、改掉管理頁面的出廠密碼、清掉通訊錄裡離職的人。租約到期還機器前，也要請廠商清除硬碟並給證明。",
+      "source": "JPCERT/CC",
+      "url": "https://www.jpcert.or.jp/wr/2026/wr260121.html",
+      "date": "2026-01-21"
     }
   ],
   "vulnerabilities": [
     {
-      "cve_id": "CVE-2026-1861",
-      "title": "關鍵軟體元件漏洞",
-      "severity": "high",
-      "cvss": 8.0,
-      "description": "NVD 公布之關鍵漏洞，影響多個系統。建議盡速評估並修補。",
-      "affected_products": ["Multiple"],
-      "patch_available": true
-    },
-    {
-      "cve_id": "CVE-2026-1998",
-      "title": "MicroPython 記憶體損壞漏洞",
-      "severity": "medium",
-      "cvss": 6.5,
-      "description": "MicroPython 1.27.0 以下版本的 py/runtime.c 中 mp_import_all 函數存在記憶體損壞漏洞，需本機存取才能利用。",
-      "affected_products": ["MicroPython <= 1.27.0"],
-      "patch_available": true
-    },
-    {
-      "cve_id": "CVE-2026-CISA-KEV",
-      "title": "CISA 新增五個已知被利用漏洞",
+      "cve_id": "CVE-2024-37079",
+      "title": "虛擬主機管理系統vCenter可被外人執行程式，已遭利用，請更新到9.1.2.0100、9.0.2.0300或8.0 U3n以上",
+      "cvss": 9.8,
       "severity": "critical",
-      "cvss": 9.0,
-      "description": "CISA 於 1 月 26 日新增五個已知被利用漏洞至 KEV 清單，要求聯邦機構限期修補。",
-      "affected_products": ["Multiple"],
-      "patch_available": true
+      "vendor": "VMware",
+      "product": "vCenter Server、Cloud Foundation",
+      "description": "2024年的漏洞，CISA在1月23日列入已遭利用漏洞清單。之後又有三個漏洞遭利用，7.0版已經沒有新的修正，9.0版也還沒有看到12月新漏洞的修正，請向原廠確認。"
+    },
+    {
+      "cve_id": "CVE-2025-68645",
+      "title": "Zimbra信箱的舊版網頁信箱可被外人讀到伺服器的檔案，已遭利用，請更新到比10.1.21更新的版本",
+      "cvss": 8.8,
+      "severity": "high",
+      "vendor": "Synacor",
+      "product": "Zimbra Collaboration 10.0、10.1",
+      "description": "1月的修正是10.0.18和10.1.13，12月又公布新的漏洞，影響到10.1.21，漏洞紀錄沒有列出修好的版本，請向原廠確認。"
+    },
+    {
+      "cve_id": "CVE-2026-20045",
+      "title": "Cisco電話系統的管理頁面可被外人執行指令，已遭利用，請向原廠確認現在的修正版",
+      "cvss": 8.2,
+      "severity": "high",
+      "vendor": "Cisco",
+      "product": "Unified Communications Manager、Unity Connection等 12.5、14、15版",
+      "description": "1月時14版的修正是14SU5，6月和10月又有新的漏洞公布，14版沒有新的修正版本可列。管理頁面不要對外開放。"
     }
   ],
   "threat_trends": {
-    "summary": "本週威脅等級升高。Everest 勒索軟體集團大規模活動，同時鎖定台灣、日本、美國企業。WorldLeaks 採用純資料竊取勒索策略，不再加密檔案。消費品牌成為主要攻擊目標。",
-    "key_trends": [
-      "Everest 勒索軟體集團活動激增，橫跨多國多產業",
-      "攻擊者轉向純資料竊取勒索，放棄檔案加密",
-      "消費品牌和零售業成為高價值目標",
-      "台灣科技製造業持續遭受針對性攻擊"
+    "summary": "資安院的例子提醒，備援和備份是兩件事。備援讓系統不停，備份讓你回到出事之前，兩樣都要有。",
+    "active_actors": [],
+    "attack_techniques": [
+      "受感染的檔案跟著自動同步到備援主機",
+      "用刷卡買禮券的方式洗錢"
     ]
   },
   "action_items": [
     {
       "priority": "high",
-      "action": "台灣科技製造業加強勒索軟體防護，特別是韌體和技術文件保護"
+      "action": "確認備份可以回到好幾天前的版本，並實際還原一個檔案。"
     },
     {
       "priority": "high",
-      "action": "檢視資料外洩防護機制，防範純資料竊取型攻擊"
+      "action": "停用已結束合作的廠商帳號，其他的設定到期日。"
     },
     {
       "priority": "high",
-      "action": "確認所有系統已套用 CISA KEV 清單中的漏洞修補"
+      "action": "使用vCenter或Zimbra：請維護廠商更新，管理頁面不要對外開放。"
     },
     {
       "priority": "medium",
-      "action": "評估供應鏈安全，確保第三方合作夥伴符合安全標準"
+      "action": "請事務機廠商更新印表機韌體並改掉出廠密碼。"
     }
   ],
-  "terms": [],
-  "references": [
+  "terms": [
     {
-      "title": "Ransomware Roundup January 2026 - Comparitech",
-      "url": "https://www.comparitech.com/news/ransomware-roundup-january-2026/"
+      "term": "已遭利用漏洞清單（KEV）",
+      "definition": "美國CISA公布、確認已有人利用的漏洞清單",
+      "url": "https://glossary.astroicers.link/glossary/kev"
     },
     {
-      "title": "CISA Adds Five KEV - January 26",
-      "url": "https://www.cisa.gov/news-events/alerts/2026/01/26/cisa-adds-five-known-exploited-vulnerabilities-catalog"
+      "term": "備份（Backup）",
+      "definition": "把資料另外存一份，原本的壞掉或被加密時可以救回來",
+      "url": "https://glossary.astroicers.link/glossary/backup"
+    },
+    {
+      "term": "供應鏈攻擊（Supply Chain Attack）",
+      "definition": "先入侵供應商，再藉此取得客戶的資料或系統",
+      "url": "https://glossary.astroicers.link/glossary/supply_chain_attack"
     }
+  ],
+  "references": [
+    {
+      "title": "資安週報第29期，國家資通安全研究院，115年1月29日",
+      "url": "https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/3a05b275-fccd-45e8-af95-c63c5fa47852/"
+    },
+    {
+      "title": "假投資結合刷卡換現金的案件，內政部警政署刑事警察局，115年1月22日",
+      "url": "https://www.cib.npa.gov.tw/ch/app/news/view?module=news&id=1885&serno=5811a7b6-2c6b-4c0c-a799-30acc2b1a225"
+    },
+    {
+      "title": "Weekly Report 2026年1月21日，JPCERT/CC",
+      "url": "https://www.jpcert.or.jp/wr/2026/wr260121.html"
+    },
+    {
+      "title": "CVE-2024-37079 漏洞紀錄，NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-37079"
+    },
+    {
+      "title": "CVE-2026-59310 漏洞紀錄，NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-59310"
+    },
+    {
+      "title": "CVE-2026-123903 漏洞紀錄，NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-123903"
+    },
+    {
+      "title": "CVE-2025-68645 漏洞紀錄，NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-68645"
+    },
+    {
+      "title": "CVE-2026-20045 漏洞紀錄，NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-20045"
+    },
+    {
+      "title": "CVE-2026-20230 漏洞紀錄，NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-20230"
+    }
+  ],
+  "source_notes": [
+    "刑事警察局的資料，依該局的政府網站資料開放宣告使用。資安院的資料為引用，文件名和網址列在上面。JPCERT/CC的資料為引用，文件名和網址列在上面。本刊的內容和建議是坤安科技寫的，不代表引用的公司或機關的立場。",
+    "漏洞編號和說明整理自CVE清單和美國國家漏洞資料庫（NVD）。This product uses data from the NVD API but is not endorsed or certified by the NVD.",
+    "CVE is a trademark of The MITRE Corporation. Copyright © 1999-2026, The MITRE Corporation. CVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy."
   ]
 }

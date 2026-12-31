@@ -1,182 +1,189 @@
 {
-  "title": "資安週報 2026/02/03 - 2026/02/09",
+  "title": "資安週報 2026/02/02 - 2026/02/08",
   "report_id": "SEC-WEEKLY-2026-06",
   "period": {
-    "start": "2026-02-03",
-    "end": "2026-02-09"
+    "start": "2026-02-02",
+    "end": "2026-02-08"
   },
-  "publish_date": "2026-02-10",
+  "publish_date": "2026-02-09",
+  "intro": "本週資安署公布，中小企業可以找經濟部的「馬上辦服務中心」問基本的資安問題。網路電話系統FreePBX和郵件伺服器SmarterMail都有漏洞已遭利用。中小企業先做兩件事：用Google搜尋自己的公司名稱，看有沒有奇怪的廣告；問電話廠商，總機的管理頁面有沒有對外開放。（本期在2026年12月30日重寫，改用機關的公告和漏洞紀錄。文中的版本號只代表修好那個漏洞的版本，有些現在已經不夠新，請直接裝原廠最新的版本。）",
   "summary": {
-    "total_events": 6,
-    "total_vulnerabilities": 8,
-    "threat_level": "elevated"
+    "total_events": 4,
+    "total_vulnerabilities": 5,
+    "threat_level": "high"
   },
   "events": [
     {
-      "title": "微軟 2 月 Patch Tuesday 修補 6 個零時差漏洞",
-      "severity": "critical",
-      "event_type": "漏洞公告",
-      "summary": "微軟發布 2026 年 2 月 Patch Tuesday，修補 58 個漏洞，包含 6 個已被積極利用的零時差漏洞。CISA 已將所有六個漏洞加入 KEV 清單，要求聯邦機構於 3 月 3 日前完成修補。",
-      "source": "BleepingComputer",
-      "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-february-2026-patch-tuesday-fixes-6-zero-days-58-flaws/",
-      "date": "2026-02-09"
+      "title": "中小企業可以找馬上辦服務中心，問基本的資安問題",
+      "severity": "low",
+      "event_type": "政策資源",
+      "summary": "資安署在2月2日說明，和經濟部中小及新創企業署、資安院合作，讓中小企業透過「馬上辦服務中心」的線上客服或電話，詢問基本的資安建議。另外提供分成五個主題的教學影片，以及5本《資安星際指南》，放在網路大學校。",
+      "viewpoint": "第一次問不知道從哪裡開始，很正常。我們建議先問這三題：我們公司最該先保護的是什麼、備份這樣做夠不夠、收到可疑的信該轉給誰看。教學影片可以在月會時大家一起看一支，比要每個人自己看有用。看完請一位同事說出一件明天就要改的事。",
+      "source": "數位發展部資通安全署",
+      "url": "https://moda.gov.tw/ACS/press/news/press/18810",
+      "date": "2026-02-02"
     },
     {
-      "title": "超過 13.5 萬個 OpenClaw AI 實例暴露於網路",
-      "severity": "critical",
-      "event_type": "漏洞公告",
-      "summary": "SecurityScorecard STRIKE 團隊發現超過 135,000 個 OpenClaw AI 助理平台實例暴露於網路，其中超過 12,812 個存在已知 RCE 漏洞。這代表開源 AI 代理空間的系統性安全失敗。",
-      "source": "The Register",
-      "url": "https://www.theregister.com/2026/02/09/openclaw_instances_exposed_vibe_code/",
-      "date": "2026-02-09"
+      "title": "資安院：搜尋機關名稱卻出現廣告，網站其實沒有被改",
+      "severity": "medium",
+      "event_type": "網站安全",
+      "summary": "資安院第31期資安週報（涵蓋2月6日到12日）舉出一個例子：在Google搜尋某機關，結果出現廣告文字。網站沒有被改，是外人對網站的搜尋頁大量送出要求，讓Google把那些文字收進機關的網址底下。資安院建議設定不讓搜尋引擎收錄這類頁面，並限制要求的次數。",
+      "viewpoint": "客人看到「某某公司 線上博弈」，不會知道網站沒被駭，只會覺得這家公司怪怪的。我們建議每個月用Google搜尋一次「site:」加上自己的網址，看有沒有不認得的標題。有的話，先請網站廠商確認網站有沒有被改；沒有被改，再把站內搜尋頁設成不收錄，再到Google Search Console申請移除。",
+      "source": "國家資通安全研究院",
+      "url": "https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/7d426167-f843-4c02-a735-dc67b764eb28/",
+      "date": "2026-02-08"
     },
     {
-      "title": "NGINX 網路流量劫持攻擊活動",
-      "severity": "high",
-      "event_type": "威脅情報",
-      "summary": "研究人員揭露針對 NGINX 安裝和管理面板（如寶塔 Baota/BT）的活躍網路流量劫持攻擊活動，將流量路由至攻擊者控制的基礎設施。",
-      "source": "The Hacker News",
-      "url": "https://thehackernews.com/",
-      "date": "2026-02-05"
+      "title": "驊陞和勝德公告資安事件，都說沒有重大影響",
+      "severity": "low",
+      "event_type": "入侵事件",
+      "summary": "資安院第31期資安週報整理的公司公告中，驊陞在2月2日說系統出現異常警示，沒有資料遺失；勝德在2月3日說部分系統遭攻擊。兩家都說對營運沒有重大影響。整理的內容沒有寫攻擊方式，也沒有寫是哪些系統。",
+      "viewpoint": "「沒有重大影響」是公司第一時間的判斷，往來的廠商還是可以做自己的準備。我們建議收到合作公司出事的消息時，不用急著斷線，先做兩件小事：和對方共用的帳號改密碼；一個月內收到對方要求改匯款帳號的信，一律打原本的電話確認。",
+      "source": "國家資通安全研究院",
+      "url": "https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/7d426167-f843-4c02-a735-dc67b764eb28/",
+      "date": "2026-02-03"
     },
     {
-      "title": "Allianz UK 遭 Clop 勒索軟體攻擊",
-      "severity": "high",
-      "event_type": "勒索軟體",
-      "summary": "安聯英國確認遭受 Clop 勒索軟體集團攻擊，攻擊者利用 CVE-2025-61882 Oracle E-Business Suite 漏洞（CVSS 9.8）。受影響系統涵蓋家庭、汽車、寵物和旅遊保險保單管理。",
-      "source": "Bright Defense",
-      "url": "https://www.brightdefense.com/resources/recent-data-breaches/",
+      "title": "IG賣仿冒服飾，警方查扣4,607件",
+      "severity": "medium",
+      "event_type": "法規與政策",
+      "summary": "刑事局在2月6日說明，兩組人在Instagram賣仿冒服飾，用TikTok帶流量，每個月營業額超過400萬元，查扣4,607件仿冒品，共15人涉案，查扣是2025年6月的事。",
+      "viewpoint": "小店家進貨時也可能買到仿冒品，賣出去就有法律責任。我們建議進名牌貨前，請供應商提供授權文件或進貨證明，並把對話和單據留著；價格低得不合理就不要進。自己的商品圖被盜用時，先截圖存下網址和日期，再向平台檢舉。",
+      "source": "內政部警政署刑事警察局",
+      "url": "https://www.cib.npa.gov.tw/ch/app/news/view?module=news&id=1885&serno=407096b3-7ed5-48fe-965e-86fe71a9f589",
       "date": "2026-02-06"
-    },
-    {
-      "title": "Ivanti EPMM 漏洞遭大規模利用",
-      "severity": "high",
-      "event_type": "漏洞利用",
-      "summary": "針對新揭露的 Ivanti EPMM 安全漏洞的利用嘗試大部分來自防彈主機上的單一 IP。GreyNoise 記錄到 2 月 1 日至 9 日間來自 8 個獨立 IP 的 417 次利用會話。",
-      "source": "IT Security News",
-      "url": "https://www.itsecuritynews.info/it-security-news-daily-summary-2026-02-09/",
-      "date": "2026-02-07"
-    },
-    {
-      "title": "n8n 工作流程自動化平台重大漏洞",
-      "severity": "critical",
-      "event_type": "漏洞公告",
-      "summary": "n8n 工作流程自動化平台揭露重大安全漏洞 CVE-2026-25049（CVSS 9.4），可導致任意系統命令執行。此漏洞源於對先前 CVE-2025-68613 修補措施的繞過。",
-      "source": "BlackFog",
-      "url": "https://www.blackfog.com/the-state-of-ransomware-2026/",
-      "date": "2026-02-05"
     }
   ],
   "vulnerabilities": [
     {
-      "cve_id": "CVE-2026-21510",
-      "title": "Windows Shell 安全功能繞過漏洞（已被利用）",
-      "severity": "critical",
-      "cvss": 8.8,
-      "description": "Windows Shell 存在安全功能繞過漏洞，單擊惡意連結即可繞過 Windows 保護並執行攻擊者控制的內容。影響所有目前支援的 Windows 版本。",
-      "affected_products": ["Windows"],
-      "patch_available": true
-    },
-    {
-      "cve_id": "CVE-2026-21513",
-      "title": "MSHTML 安全繞過漏洞（已被利用）",
-      "severity": "high",
-      "cvss": 7.8,
-      "description": "MSHTML 引擎存在安全繞過漏洞，影響 Windows 預設瀏覽器引擎。",
-      "affected_products": ["Windows"],
-      "patch_available": true
-    },
-    {
-      "cve_id": "CVE-2026-21514",
-      "title": "Microsoft Word 安全功能繞過漏洞（已被利用）",
-      "severity": "high",
-      "cvss": 7.8,
-      "description": "Microsoft Word 存在安全功能繞過漏洞，攻擊者需誘使用戶開啟特製 Office 檔案。",
-      "affected_products": ["Microsoft Word"],
-      "patch_available": true
-    },
-    {
-      "cve_id": "CVE-2026-21519",
-      "title": "Windows DWM 類型混淆提權漏洞（已被利用）",
-      "severity": "high",
-      "cvss": 7.8,
-      "description": "Windows Desktop Window Manager 存在類型混淆漏洞，允許經授權的攻擊者本機提升權限。",
-      "affected_products": ["Windows"],
-      "patch_available": true
-    },
-    {
-      "cve_id": "CVE-2026-21533",
-      "title": "Windows RDS 本機提權漏洞（已被利用）",
-      "severity": "high",
-      "cvss": 7.8,
-      "description": "Windows 遠端桌面服務存在漏洞，允許本機攻擊者將權限提升至 SYSTEM 等級，可新增用戶至管理員群組。",
-      "affected_products": ["Windows Remote Desktop Services"],
-      "patch_available": true
-    },
-    {
-      "cve_id": "CVE-2026-21525",
-      "title": "Windows VPN 連線管理員 DoS 漏洞（已被利用）",
-      "severity": "medium",
-      "cvss": 6.5,
-      "description": "Windows Remote Access Connection Manager 存在阻斷服務漏洞，可能影響企業 VPN 連線。",
-      "affected_products": ["Windows"],
-      "patch_available": true
-    },
-    {
-      "cve_id": "CVE-2026-25049",
-      "title": "n8n 任意命令執行漏洞",
-      "severity": "critical",
-      "cvss": 9.4,
-      "description": "n8n 工作流程自動化平台存在嚴重漏洞，可導致任意系統命令執行。為先前修補 CVE-2025-68613 的繞過。",
-      "affected_products": ["n8n"],
-      "patch_available": true
-    },
-    {
-      "cve_id": "CVE-2026-OpenClaw",
-      "title": "OpenClaw AI 平台 RCE 漏洞",
-      "severity": "critical",
+      "cve_id": "CVE-2025-40551",
+      "title": "客服工單系統SolarWinds Web Help Desk不用登入就能被執行程式，已遭利用，請更新到比2026.2.1更新的版本",
       "cvss": 9.8,
-      "description": "OpenClaw AI 助理平台存在已知遠端程式碼執行漏洞，超過 12,000 個暴露實例受影響。",
-      "affected_products": ["OpenClaw"],
-      "patch_available": true
+      "severity": "critical",
+      "vendor": "SolarWinds",
+      "product": "Web Help Desk 12.8.8 HF1和更早的版本",
+      "description": "這個漏洞在2026.1修好，12月又公布影響到2026.2.1的漏洞，漏洞紀錄沒有列出修好的版本，請向原廠確認。"
+    },
+    {
+      "cve_id": "CVE-2019-19006",
+      "title": "網路電話系統FreePBX的管理登入可被繞過，2019年的漏洞又遭利用，請更新所有模組",
+      "cvss": 9.8,
+      "severity": "critical",
+      "vendor": "Sangoma",
+      "product": "FreePBX 13、14、15的舊版",
+      "description": "漏洞紀錄沒有寫修正版本。FreePBX每個模組的版本號不同，請廠商全部更新到最新。總機被入侵可能被拿去打高額國際電話。"
+    },
+    {
+      "cve_id": "CVE-2026-24423",
+      "title": "郵件伺服器SmarterMail不用登入就能被執行指令，已有勒索軟體使用，請更新到組建9777或更新的版本",
+      "cvss": 9.3,
+      "severity": "critical",
+      "vendor": "SmarterTools",
+      "product": "SmarterMail 100.0.9511之前的版本",
+      "description": "9.3分是CVSS 4.0版。這個漏洞在9511修好，10月又公布新的漏洞，所以列9777。11月的漏洞沒有寫修正版本，請直接裝最新版。"
+    },
+    {
+      "cve_id": "CVE-2025-64328",
+      "title": "FreePBX的端點管理模組可讓登入的人執行系統指令，已遭利用，請更新所有模組",
+      "cvss": 8.6,
+      "severity": "high",
+      "vendor": "Sangoma",
+      "product": "FreePBX Endpoint Manager 17.0.2.36到17.0.3之前",
+      "description": "8.6分是CVSS 4.0版。這個漏洞在17.0.3修好，9月又公布新的漏洞，請更新所有模組。"
+    },
+    {
+      "cve_id": "CVE-2021-39935",
+      "title": "自己架的GitLab可被外人拿來連到內部系統，已遭利用，請更新到19.4.12、19.5.10、19.6.3或更新的版本",
+      "cvss": 7.5,
+      "severity": "high",
+      "vendor": "GitLab",
+      "product": "GitLab CE、EE",
+      "description": "2021年的漏洞，CISA在2月3日列入已遭利用漏洞清單。9月和10月又有新的漏洞遭利用，所以列現在的版本。"
     }
   ],
   "threat_trends": {
-    "summary": "本週威脅等級升高。微軟修補大量零時差漏洞凸顯 Windows 生態系統風險。AI 平台安全問題浮現，OpenClaw 大規模暴露顯示開源 AI 工具的安全管理不足。勒索軟體集團持續利用已知漏洞發動攻擊。",
-    "key_trends": [
-      "Windows 零時差漏洞數量創新高，6 個同時被利用",
-      "AI 和自動化平台成為新興攻擊面",
-      "Oracle 和 Ivanti 企業軟體漏洞持續被利用",
-      "流量劫持攻擊鎖定 NGINX 和管理面板"
+    "summary": "本週列入已遭利用清單的，有2019年和2021年的漏洞。舊漏洞還有人用，是因為還有很多系統沒有更新。",
+    "active_actors": [],
+    "attack_techniques": [
+      "利用好幾年前的漏洞，攻擊沒有更新的系統",
+      "大量送出要求，讓搜尋結果出現廣告文字",
+      "攻擊自己架的郵件伺服器和電話總機"
     ]
   },
   "action_items": [
     {
       "priority": "high",
-      "action": "立即套用微軟 2026 年 2 月安全更新，優先處理 6 個零時差漏洞"
-    },
-    {
-      "priority": "high",
-      "action": "盤點並保護暴露於網路的 AI 和自動化平台實例"
-    },
-    {
-      "priority": "high",
-      "action": "檢視 NGINX 和網頁伺服器管理面板安全設定"
+      "action": "自己架郵件伺服器、電話總機或GitLab的：請廠商更新，管理頁面不要對外開放。"
     },
     {
       "priority": "medium",
-      "action": "更新 n8n 自動化平台至最新版本，修補 CVE-2026-25049"
-    }
-  ],
-  "terms": [],
-  "references": [
-    {
-      "title": "Microsoft February 2026 Patch Tuesday - Krebs on Security",
-      "url": "https://krebsonsecurity.com/2026/02/patch-tuesday-february-2026-edition/"
+      "action": "搜尋「site:」加上自己的網址，看有沒有不認得的內容。"
     },
     {
-      "title": "Zero Day Initiative February 2026 Security Update Review",
-      "url": "https://www.zerodayinitiative.com/blog/2026/2/10/the-february-2026-security-update-review"
+      "priority": "medium",
+      "action": "請電信業者關掉用不到的國際電話，或設定上限。"
+    },
+    {
+      "priority": "medium",
+      "action": "月會時一起看一支資安教學影片，並決定一件要改的事。"
     }
+  ],
+  "terms": [
+    {
+      "term": "已遭利用漏洞清單（KEV）",
+      "definition": "美國CISA公布、確認已有人利用的漏洞清單",
+      "url": "https://glossary.astroicers.link/glossary/kev"
+    }
+  ],
+  "references": [
+    {
+      "title": "打造中小企業資安防護體系，數位發展部資通安全署，115年2月2日",
+      "url": "https://moda.gov.tw/ACS/press/news/press/18810"
+    },
+    {
+      "title": "資安週報第31期，國家資通安全研究院，115年2月12日",
+      "url": "https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/7d426167-f843-4c02-a735-dc67b764eb28/"
+    },
+    {
+      "title": "社群平台販售仿冒服飾的案件，內政部警政署刑事警察局，115年2月6日",
+      "url": "https://www.cib.npa.gov.tw/ch/app/news/view?module=news&id=1885&serno=407096b3-7ed5-48fe-965e-86fe71a9f589"
+    },
+    {
+      "title": "CVE-2026-24423 漏洞紀錄，NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-24423"
+    },
+    {
+      "title": "CVE-2026-104082 漏洞紀錄，NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-104082"
+    },
+    {
+      "title": "CVE-2025-40551 漏洞紀錄，NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-40551"
+    },
+    {
+      "title": "CVE-2026-28333 漏洞紀錄，NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-28333"
+    },
+    {
+      "title": "CVE-2019-19006 漏洞紀錄，NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2019-19006"
+    },
+    {
+      "title": "CVE-2025-64328 漏洞紀錄，NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-64328"
+    },
+    {
+      "title": "CVE-2021-39935 漏洞紀錄，NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-39935"
+    },
+    {
+      "title": "CVE-2026-97229 漏洞紀錄，NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-97229"
+    }
+  ],
+  "source_notes": [
+    "數位發展部、資安署和數位產業署的資料，依數位發展部的政府網站資料開放宣告使用。刑事警察局的資料，依該局的政府網站資料開放宣告使用。資安院的資料為引用，文件名和網址列在上面。本刊的內容和建議是坤安科技寫的，不代表引用的公司或機關的立場。",
+    "漏洞編號和說明整理自CVE清單和美國國家漏洞資料庫（NVD）。This product uses data from the NVD API but is not endorsed or certified by the NVD.",
+    "CVE is a trademark of The MITRE Corporation. Copyright © 1999-2026, The MITRE Corporation. CVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy."
   ]
 }
