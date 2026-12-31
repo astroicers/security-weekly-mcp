@@ -1,250 +1,234 @@
 {
-  "title": "資安週報 2026/01/27 - 2026/02/03",
+  "title": "資安週報 2026/01/26 - 2026/02/01",
   "report_id": "SEC-WEEKLY-2026-05",
   "period": {
-    "start": "2026-01-27",
-    "end": "2026-02-03"
+    "start": "2026-01-26",
+    "end": "2026-02-01"
   },
-  "publish_date": "2026-02-03",
+  "publish_date": "2026-02-02",
+  "intro": "本週五福、柏騰和經典國際三家公司公告系統遭駭客攻擊。Fortinet、Ivanti和Office也各有漏洞已遭利用。中小企業先做兩件事：請維護廠商確認防火牆的雲端登入功能有沒有開、更新了沒有；還在用Office 2016或2019的電腦，馬上安裝更新。（本期在2026年12月30日重寫，改用機關的公告和漏洞紀錄。文中的版本號是最低要更新到的版本，現在請直接裝原廠最新的版本。）",
   "summary": {
-    "total_events": 15,
-    "total_vulnerabilities": 10,
-    "threat_level": "normal"
+    "total_events": 5,
+    "total_vulnerabilities": 7,
+    "threat_level": "high"
   },
   "events": [
     {
-      "title": "Notepad++ Hosting Breach Attributed to China-Linked Lotus Blossom Hacking Group",
-      "severity": "medium",
-      "event_type": "資安新聞",
-      "summary": "A China-linked threat actor known as Lotus Blossom has been attributed with medium confidence to the recently discovered compromise of the infrastructure hosting Notepad++.\nThe attack enabled the stat",
-      "source": "The Hacker News",
-      "date": "2026-02-03T04:55:00",
-      "url": "https://thehackernews.com/2026/02/notepad-hosting-breach-attributed-to.html"
+      "title": "五福、柏騰和德昌的子公司經典國際遭駭客攻擊",
+      "severity": "high",
+      "event_type": "入侵事件",
+      "summary": "資安院第30期資安週報整理的公司公告中，五福旅行社和柏騰在1月27日說資訊系統遭駭客攻擊，柏騰說目前沒有資料外洩，五福沒有提到資料有沒有外洩。德昌也在前一天替子公司經典國際公告遭攻擊。三家都說對營運沒有重大影響，也都沒有說明駭客怎麼進來。",
+      "viewpoint": "公司公告通常很短，沒寫到的，外面就還不知道。如果往來的公司公告遭攻擊，我們建議直接問三個問題：有沒有我們的資料、我們在你們系統的帳號要不要換密碼、寄給我們的信有沒有異常。集團裡規模小、沒有專人管資安的子公司，也要一起放進盤點範圍。",
+      "source": "國家資通安全研究院",
+      "url": "https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/a227b252-a530-4dbf-b0b6-6caeeb936f93/",
+      "date": "2026-01-27"
     },
     {
-      "title": "Researchers Find 341 Malicious ClawHub Skills Stealing Data from OpenClaw Users",
-      "severity": "medium",
-      "event_type": "資安新聞",
-      "summary": "A security audit of 2,857 skills on ClawHub has found 341 malicious skills across multiple campaigns, according to new findings from Koi Security, exposing users to new supply chain risks.\nClawHub is ",
-      "source": "The Hacker News",
-      "date": "2026-02-02T17:49:00",
-      "url": "https://thehackernews.com/2026/02/researchers-find-341-malicious-clawhub.html"
+      "title": "Fortinet設備的雲端登入功能有漏洞，別人可能登入你的設備，已遭利用",
+      "severity": "critical",
+      "event_type": "漏洞利用",
+      "summary": "CVE-2026-24858影響FortiOS（FortiGate防火牆的系統）、FortiManager、FortiAnalyzer、FortiProxy和FortiWeb等產品，評分9.8。設備開啟FortiCloud單一登入時，任何有FortiCloud帳號、也註冊過一台設備的人，都可能登入別人名下的設備。美國CISA在1月27日把它列入已遭利用漏洞清單。",
+      "viewpoint": "防火牆被別人登入，等於公司大門的鑰匙被拿走。我們建議今天就請維護廠商確認：FortiCloud單一登入有沒有開、管理頁面能不能從外面連到。用不到就關掉，但先確認有一組能用的本機管理帳號，免得自己也登不進去。更新後還要檢查有沒有陌生的管理帳號和被改過的設定，因為更新趕不走已經進來的人。",
+      "source": "NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-24858",
+      "date": "2026-01-27"
     },
     {
-      "title": "OpenClaw Bug Enables One-Click Remote Code Execution via Malicious Link",
-      "severity": "medium",
-      "event_type": "資安新聞",
-      "summary": "A high-severity security flaw has been disclosed in OpenClaw (formerly referred to as Clawdbot and Moltbot) that could allow remote code execution (RCE) through a crafted malicious link.\nThe issue, wh",
-      "source": "The Hacker News",
-      "date": "2026-02-02T16:28:00",
-      "url": "https://thehackernews.com/2026/02/openclaw-bug-enables-one-click-remote.html"
+      "title": "管理公司手機的Ivanti EPMM有漏洞，不用登入就能執行程式，已遭利用",
+      "severity": "critical",
+      "event_type": "漏洞利用",
+      "summary": "Ivanti Endpoint Manager Mobile（EPMM）是公司統一管理手機和平板的系統。1月29日公布的CVE-2026-1281和CVE-2026-1340，評分都是9.8，攻擊者不用登入就可能在伺服器上執行程式。CISA當天把CVE-2026-1281列入已遭利用漏洞清單。日本JPCERT/CC提醒，修補套件在系統升級後要重裝一次。",
+      "viewpoint": "這種系統管得到公司的每一支手機，被入侵的影響比一台電腦大。我們認為小公司多半不會自己架，但替你管手機的廠商可能在用。建議問廠商三件事：用的是不是自己架的EPMM、更新了沒有、有沒有查過入侵跡象。自己架的，更新後也要請廠商檢查伺服器有沒有異常。",
+      "source": "JPCERT/CC、NVD",
+      "url": "https://www.jpcert.or.jp/at/2026/at260002.html",
+      "date": "2026-01-30"
     },
     {
-      "title": "Microsoft Begins NTLM Phase-Out With Three-Stage Plan to Move Windows to Kerberos",
-      "severity": "medium",
-      "event_type": "資安新聞",
-      "summary": "Microsoft has announced a three-phase approach to phase out New Technology LAN Manager (NTLM) as part of its efforts to shift Windows environments toward stronger, Kerberos-based options.\nThe developm",
-      "source": "The Hacker News",
-      "date": "2026-02-02T15:59:00",
-      "url": "https://thehackernews.com/2026/02/microsoft-begins-ntlm-phase-out-with.html"
+      "title": "Office漏洞已遭利用，Office 2016和2019要自己安裝更新",
+      "severity": "high",
+      "event_type": "漏洞利用",
+      "summary": "1月26日公布的CVE-2026-21509可以繞過Office的安全防護，要使用者有動作才會觸發，評分7.8。CISA同一天列入已遭利用漏洞清單。漏洞紀錄寫明，Office 2016更新到16.0.5539.1001、Office 2019更新到16.0.10417.20095就修好。JPCERT/CC說，Office 2021和更新的版本由微軟端修正，重新啟動後生效。",
+      "viewpoint": "會計、業務和採購每天都在開外面寄來的檔案，我們建議先更新這些人的電腦。Office 2016和2019要裝了更新才算修好，不像新版重新打開就生效，請到更新畫面確認真的裝好了。收到沒有預期的報價單或發票，先打電話問對方有沒有寄，再打開。",
+      "source": "NVD、JPCERT/CC",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-21509",
+      "date": "2026-01-26"
     },
     {
-      "title": "⚡ Weekly Recap: Proxy Botnet, Office Zero-Day, MongoDB Ransoms, AI Hijacks & New Threats",
+      "title": "謊稱誤開微信升級服務、每年會自動扣費，18人被騙約355萬元",
       "severity": "medium",
-      "event_type": "資安新聞",
-      "summary": "Every week brings new discoveries, attacks, and defenses that shape the state of cybersecurity. Some threats are stopped quickly, while others go unseen until they cause real damage.\nSometimes a singl",
-      "source": "The Hacker News",
-      "date": "2026-02-02T11:59:00",
-      "url": "https://thehackernews.com/2026/02/weekly-recap-proxy-botnet-office-zero.html"
-    },
-    {
-      "title": "ShinyHunters-Branded Extortion Activity Expands, Escalates",
-      "severity": "medium",
-      "event_type": "資安新聞",
-      "summary": "<p>Hackers rely on evolved vishing and login harvesting to compromise SSO credentials for unauthorized MFA enrollment.</p>\n<p>The post <a href=\"https://www.securityweek.com/shinyhunters-branded-extort",
-      "source": "SecurityWeek",
-      "date": "2026-02-02T15:28:16",
-      "url": "https://www.securityweek.com/shinyhunters-branded-extortion-activity-expands-escalates/"
-    },
-    {
-      "title": "Open VSX Publisher Account Hijacked in Fresh GlassWorm Attack",
-      "severity": "medium",
-      "event_type": "資安新聞",
-      "summary": "<p>A hacker published malicious versions of four established VS Code extensions to distribute a GlassWorm malware loader.</p>\n<p>The post <a href=\"https://www.securityweek.com/open-vsx-publisher-accou",
-      "source": "SecurityWeek",
-      "date": "2026-02-02T14:12:50",
-      "url": "https://www.securityweek.com/open-vsx-publisher-account-hijacked-in-fresh-glassworm-attack/"
-    },
-    {
-      "title": "Default ICS Credentials Exploited in Destructive Attack on Polish Energy Facilities",
-      "severity": "medium",
-      "event_type": "資安新聞",
-      "summary": "<p>Poland’s CERT has published a report on the recent attack, providing new details on targeted ICS and attribution.</p>\n<p>The post <a href=\"https://www.securityweek.com/default-ics-credentials-explo",
-      "source": "SecurityWeek",
-      "date": "2026-02-02T13:50:53",
-      "url": "https://www.securityweek.com/default-ics-credentials-exploited-in-destructive-attack-on-polish-energy-facilities/"
-    },
-    {
-      "title": "Cyber Insights 2026: Malware and Cyberattacks in the Age of AI",
-      "severity": "medium",
-      "event_type": "資安新聞",
-      "summary": "<p>Security leaders share how artificial intelligence is changing malware, ransomware, and identity-led intrusions, and how defenses must evolve.</p>\n<p>The post <a href=\"https://www.securityweek.com/",
-      "source": "SecurityWeek",
-      "date": "2026-02-02T12:00:00",
-      "url": "https://www.securityweek.com/cyber-insights-2026-malware-and-cyberattacks-in-the-age-of-ai/"
-    },
-    {
-      "title": "Over 1,400 MongoDB Databases Ransacked by Threat Actor",
-      "severity": "medium",
-      "event_type": "資安新聞",
-      "summary": "<p>Of 3,100 unprotected MongoDB instances, half remain compromised, most of them by a single threat actor.</p>\n<p>The post <a href=\"https://www.securityweek.com/over-1400-mongodb-databases-ransacked-b",
-      "source": "SecurityWeek",
-      "date": "2026-02-02T11:45:56",
-      "url": "https://www.securityweek.com/over-1400-mongodb-databases-ransacked-by-threat-actor/"
-    },
-    {
-      "title": "Attackers Harvest Dropbox Logins Via Fake PDF Lures",
-      "severity": "medium",
-      "event_type": "資安新聞",
-      "summary": "A malware-free phishing campaign targets corporate inboxes and asks employees to view &quot;request orders,&quot; ultimately leading to Dropbox credential theft.",
-      "source": "Dark Reading",
-      "date": "2026-02-02T22:21:33",
-      "url": "https://www.darkreading.com/cloud-security/attackers-harvest-dropbox-logins-fake-pdf-lures"
-    },
-    {
-      "title": "County Pays $600K to Wrongfully Jailed Pen Testers",
-      "severity": "medium",
-      "event_type": "資安新聞",
-      "summary": "Iowa police arrested two penetration testers in 2019 for doing their jobs, highlighting the risk to security professionals in red teaming exercises.",
-      "source": "Dark Reading",
-      "date": "2026-02-02T21:57:51",
-      "url": "https://www.darkreading.com/cybersecurity-operations/county-pays-600k-wrongfully-jailed-pen-testers"
-    },
-    {
-      "title": "Chinese Hackers Hijack Notepad++ Updates for 6 Months",
-      "severity": "medium",
-      "event_type": "資安新聞",
-      "summary": "State-sponsored threat actors compromised the popular code editor's hosting provider to redirect targeted users to malicious downloads.",
-      "source": "Dark Reading",
-      "date": "2026-02-02T19:57:02",
-      "url": "https://www.darkreading.com/application-security/chinese-hackers-hijack-notepad-updates-6-months"
-    },
-    {
-      "title": "ShinyHunters Expands Scope of SaaS Extortion Attacks",
-      "severity": "medium",
-      "event_type": "資安新聞",
-      "summary": "Following its attacks on Salesforce instances last year, members of the cybercrime group have broadened their targeting and gotten more aggressive with extortion tactics.",
-      "source": "Dark Reading",
-      "date": "2026-02-02T16:07:57",
-      "url": "https://www.darkreading.com/cyberattacks-data-breaches/shinyhunters-expands-scope-saas-extortion-attacks"
-    },
-    {
-      "title": "Torq Moves SOCs Beyond SOAR With AI-Powered Hyper Automation",
-      "severity": "medium",
-      "event_type": "資安新聞",
-      "summary": "Investors poured $140 million into Torq's Series D Round, raising the startup's valuation to $1.2 billion, to bring AI-based &quot;hyper automation&quot; to SOCs.",
-      "source": "Dark Reading",
-      "date": "2026-01-30T22:14:31",
-      "url": "https://www.darkreading.com/remote-workforce/torq-moves-socs-soar-ai-powered-hyper-automation"
+      "event_type": "詐騙",
+      "summary": "刑事局在1月29日公布一起詐騙案：民眾接到不顯示號碼的電話，謊稱誤開了微信的升級服務，不取消每年會自動扣費，再報一個假的微信網址，要人找線上客服取消。被害人交出證件照片、銀行帳號、信用卡照片和簡訊驗證碼，或直接轉帳。共18人受害，損失約355萬元。警方在去年8月到11月查獲5人，包括一家電信業者的負責人，他們替境外打來的電話隱藏號碼。",
+      "viewpoint": "「不取消就會扣款」會讓人急著照做，換成網域、廣告或雲端空間的續約費也一樣有效。我們建議公司講好一條規則：電話裡報的網址不要打開，更不要在那個頁面輸入驗證碼、卡號或上傳證件。先掛掉，再打165問；要查有沒有扣款，就從自己平常用的App或網站進去看。",
+      "source": "內政部警政署刑事警察局",
+      "url": "https://www.cib.npa.gov.tw/ch/app/news/view?module=news&id=1885&serno=bb654f11-228f-4b88-b0f6-5dc618d99dbe",
+      "date": "2026-01-29"
     }
   ],
   "vulnerabilities": [
     {
+      "cve_id": "CVE-2026-24858",
+      "title": "Fortinet設備開啟FortiCloud單一登入時，別人可能登入你的設備，已遭利用，先關掉這個功能再更新",
+      "cvss": 9.8,
+      "severity": "critical",
+      "vendor": "Fortinet",
+      "product": "FortiOS、FortiManager、FortiAnalyzer、FortiProxy、FortiWeb、FortiNAC-F",
+      "description": "FortiOS請更新到7.4.11或7.6.6，FortiManager和FortiAnalyzer更新到7.4.10或7.6.6，FortiNAC-F更新到7.6.6。7.0和7.2版、FortiProxy和FortiWeb，漏洞紀錄沒有寫哪一版修好，請向原廠或維護廠商確認。"
+    },
+    {
+      "cve_id": "CVE-2026-1281",
+      "title": "管理手機的系統Ivanti EPMM不用登入就能執行程式，已遭利用，請升級到12.8.0.0或更新的版本",
+      "cvss": 9.8,
+      "severity": "critical",
+      "vendor": "Ivanti",
+      "product": "Endpoint Manager Mobile（EPMM）12.7.0.0和更早的版本",
+      "description": "同一批的CVE-2026-1340評分和影響相同，4月8日才列入CISA清單。JPCERT/CC在1月底說，完整的修正會放在12.8.0.0版。現在請升級到12.8.0.0或更新的版本，不要只裝當時的修補套件。"
+    },
+    {
+      "cve_id": "CVE-2025-40551",
+      "title": "客服工單系統SolarWinds Web Help Desk不用登入就能執行程式，請更新到2026.1或更新的版本",
+      "cvss": 9.8,
+      "severity": "critical",
+      "vendor": "SolarWinds",
+      "product": "Web Help Desk 12.8.8 HF1和更早的版本",
+      "description": "1月28日公布，CISA在2月3日列入已遭利用漏洞清單。"
+    },
+    {
+      "cve_id": "CVE-2026-23760",
+      "title": "郵件伺服器SmarterMail不用登入就能重設管理員密碼，已遭利用，請更新到100.0.9511或更新的版本",
+      "cvss": 9.8,
+      "severity": "critical",
+      "vendor": "SmarterTools",
+      "product": "SmarterMail 100.0.9511之前的版本",
+      "description": "CISA在1月26日列入已遭利用漏洞清單。更新後檢查有沒有陌生的管理員帳號。"
+    },
+    {
+      "cve_id": "CVE-2026-25253",
+      "title": "AI助理OpenClaw點到惡意連結就可能送出登入憑證，請更新到2026.1.29或更新的版本",
+      "cvss": 8.8,
+      "severity": "high",
+      "vendor": "OpenClaw",
+      "product": "OpenClaw（舊名clawdbot、Moltbot）2026.1.29之前的版本",
+      "description": "2月1日公布。程式會照網址裡的設定自動連線並送出憑證，不會先問使用者。"
+    },
+    {
+      "cve_id": "CVE-2026-21509",
+      "title": "Office的安全防護可被繞過，已遭利用，2016版更新到16.0.5539.1001，2019版更新到16.0.10417.20095",
+      "cvss": 7.8,
+      "severity": "high",
+      "vendor": "Microsoft",
+      "product": "Office 2016、2019、LTSC 2021、LTSC 2024、Microsoft 365 Apps",
+      "description": "Office 2021和更新的版本由微軟端修正，重新啟動Office後生效。"
+    },
+    {
       "cve_id": "CVE-2026-1448",
-      "title": "A vulnerability was detected in D-Link DIR-615 up to 4.10. This impacts an unknown function of the f",
-      "cvss": 0,
-      "severity": "low",
-      "product": "未知產品",
-      "recommendation": "請參閱 NVD 更新資訊"
-    },
-    {
-      "cve_id": "CVE-2026-1449",
-      "title": "A flaw has been found in Hisense TransTech Smart Bus Management System up to 20260113. Affected is t",
-      "cvss": 0,
-      "severity": "low",
-      "product": "未知產品",
-      "recommendation": "請參閱 NVD 更新資訊"
-    },
-    {
-      "cve_id": "CVE-2026-24477",
-      "title": "AnythingLLM is an application that turns pieces of content into context that any LLM can use as refe",
-      "cvss": 0,
-      "severity": "low",
-      "product": "未知產品",
-      "recommendation": "請參閱 NVD 更新資訊"
-    },
-    {
-      "cve_id": "CVE-2025-41726",
-      "title": "A low privileged remote attacker can execute arbitrary code by sending specially crafted calls to th",
-      "cvss": 0,
-      "severity": "low",
-      "product": "未知產品",
-      "recommendation": "請參閱 NVD 更新資訊"
-    },
-    {
-      "cve_id": "CVE-2025-41727",
-      "title": "A local low privileged attacker can bypass the authentication of the Device Manager user interface, ",
-      "cvss": 0,
-      "severity": "low",
-      "product": "未知產品",
-      "recommendation": "請參閱 NVD 更新資訊"
-    },
-    {
-      "cve_id": "CVE-2020-36938",
-      "title": "WinAVR version 20100110 contains an insecure permissions vulnerability that allows authenticated use",
-      "cvss": 0,
-      "severity": "low",
-      "product": "未知產品",
-      "recommendation": "請參閱 NVD 更新資訊"
-    },
-    {
-      "cve_id": "CVE-2020-36939",
-      "title": "Cassandra Web 0.5.0 contains a directory traversal vulnerability that allows unauthenticated attacke",
-      "cvss": 0,
-      "severity": "low",
-      "product": "未知產品",
-      "recommendation": "請參閱 NVD 更新資訊"
-    },
-    {
-      "cve_id": "CVE-2020-36942",
-      "title": "Victor CMS 1.0 contains a file upload vulnerability that allows authenticated users to upload malici",
-      "cvss": 0,
-      "severity": "low",
-      "product": "未知產品",
-      "recommendation": "請參閱 NVD 更新資訊"
-    },
-    {
-      "cve_id": "CVE-2020-36951",
-      "title": "Phpscript-sgh 0.1.0 contains a time-based blind SQL injection vulnerability in the admin interface t",
-      "cvss": 0,
-      "severity": "low",
-      "product": "未知產品",
-      "recommendation": "請參閱 NVD 更新資訊"
-    },
-    {
-      "cve_id": "CVE-2021-47902",
-      "title": "Testa Online Test Management System 3.4.7 contains a SQL injection vulnerability that allows attacke",
-      "cvss": 0,
-      "severity": "low",
-      "product": "未知產品",
-      "recommendation": "請參閱 NVD 更新資訊"
+      "title": "無線路由器D-Link DIR-615可被注入系統指令，原廠已不再支援，請換掉",
+      "cvss": 7.2,
+      "severity": "high",
+      "vendor": "D-Link",
+      "product": "DIR-615，韌體4.10和更早的版本",
+      "description": "攻擊者要先有管理權限。攻擊方法已經公開，不要等修正版。"
     }
   ],
-  "threat_trends": {},
+  "threat_trends": {
+    "summary": "本週三家公司公告系統遭攻擊，四個漏洞在一週內列入已遭利用清單。防火牆、手機管理系統和郵件伺服器都是全公司共用的，被入侵時影響特別大。",
+    "active_actors": [],
+    "attack_techniques": [
+      "利用防火牆的雲端登入功能，登入別人的設備",
+      "不用登入就在管理伺服器上執行程式",
+      "用不顯示號碼的電話謊稱會自動扣費，再用假網站騙取驗證碼和證件照片"
+    ]
+  },
   "action_items": [
     {
       "priority": "high",
-      "action": "檢視本週高風險漏洞並評估影響"
+      "action": "使用Fortinet設備：請維護廠商先確認有本機管理帳號可以登入，再關掉FortiCloud單一登入，並安裝原廠最新的更新，然後檢查有沒有陌生的管理帳號和被改過的設定。"
+    },
+    {
+      "priority": "high",
+      "action": "使用Ivanti EPMM：請廠商升級到12.8.0.0或更新的版本，並檢查伺服器有沒有被入侵的跡象。手機交給廠商管的，問廠商做了沒有。"
+    },
+    {
+      "priority": "high",
+      "action": "更新Office：2016和2019版要確認更新真的裝好了，2021和更新的版本把Office全部關掉再重新打開。先做會計、業務和採購的電腦。"
+    },
+    {
+      "priority": "high",
+      "action": "自己架SmarterMail或SolarWinds Web Help Desk：馬上更新，並檢查有沒有陌生的管理員帳號。"
     },
     {
       "priority": "medium",
-      "action": "確認系統已套用最新安全更新"
+      "action": "列出公司存了哪些客人的個資、放在哪裡、誰看得到，過了法規和合約的保存期限、又用不到的就刪掉。"
     },
     {
-      "priority": "low",
-      "action": "持續監控資安威脅趨勢"
+      "priority": "medium",
+      "action": "告訴會計和行政：電話裡報的網址不要打開，要驗證碼、證件或信用卡照片的一律先掛掉，再打165問。"
     }
   ],
-  "terms": [],
-  "references": []
+  "terms": [
+    {
+      "term": "已遭利用漏洞清單（KEV）",
+      "definition": "美國CISA公布、確認已有人利用的漏洞清單",
+      "url": "https://glossary.astroicers.link/glossary/kev"
+    },
+    {
+      "term": "網路釣魚（Phishing）",
+      "definition": "用假的信件、訊息或網站，騙人交出帳號、密碼或金錢",
+      "url": "https://glossary.astroicers.link/glossary/phishing"
+    }
+  ],
+  "references": [
+    {
+      "title": "資安週報第30期，國家資通安全研究院，115年2月5日",
+      "url": "https://www.nics.nat.gov.tw/core_business/information_security_information_sharing/cybersecuritynews/a227b252-a530-4dbf-b0b6-6caeeb936f93/"
+    },
+    {
+      "title": "「誤設微信升級」假話術！二類電信業者成詐團「隱號」幫兇，內政部警政署刑事警察局",
+      "url": "https://www.cib.npa.gov.tw/ch/app/news/view?module=news&id=1885&serno=bb654f11-228f-4b88-b0f6-5dc618d99dbe"
+    },
+    {
+      "title": "Ivanti Endpoint Manager Mobile（EPMM）の脆弱性（CVE-2026-1281、CVE-2026-1340）に関する注意喚起，JPCERT/CC",
+      "url": "https://www.jpcert.or.jp/at/2026/at260002.html"
+    },
+    {
+      "title": "Weekly Report 2026年2月4日，JPCERT/CC",
+      "url": "https://www.jpcert.or.jp/wr/2026/wr260204.html"
+    },
+    {
+      "title": "CVE-2026-24858 漏洞紀錄，NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-24858"
+    },
+    {
+      "title": "CVE-2026-1281 漏洞紀錄，NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-1281"
+    },
+    {
+      "title": "CVE-2026-1340 漏洞紀錄，NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-1340"
+    },
+    {
+      "title": "CVE-2026-21509 漏洞紀錄，NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-21509"
+    },
+    {
+      "title": "CVE-2025-40551 漏洞紀錄，NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-40551"
+    },
+    {
+      "title": "CVE-2026-23760 漏洞紀錄，NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-23760"
+    },
+    {
+      "title": "CVE-2026-25253 漏洞紀錄，NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-25253"
+    },
+    {
+      "title": "CVE-2026-1448 漏洞紀錄，NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-1448"
+    }
+  ],
+  "source_notes": [
+    "刑事警察局的資料，依該局的政府網站資料開放宣告使用。資安院和JPCERT/CC的資料為引用，文件名和網址列在上面。本刊的內容和建議是坤安科技寫的，不代表引用的公司或機關的立場。",
+    "漏洞編號和說明整理自CVE清單和美國國家漏洞資料庫（NVD）。This product uses data from the NVD API but is not endorsed or certified by the NVD.",
+    "CVE is a trademark of The MITRE Corporation. Copyright © 1999-2026, The MITRE Corporation. CVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy."
+  ]
 }
