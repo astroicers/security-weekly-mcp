@@ -36,6 +36,18 @@ FEED_TITLE = "資安週報 | Security Weekly TW"
 SHARE_IMAGE = "https://glossary.astroicers.link/assets/og-weekly.png"
 
 
+# 「我們的觀點」：事件底下另起一段，和公告的事實分開
+MAX_VIEWPOINT = 200
+VIEWPOINT_CSS = """
+        .viewpoint { margin-top: 0.75rem; padding-left: 0.75rem; border-left: 3px solid var(--primary); }
+        .viewpoint-note { color: var(--text-muted); font-size: 0.875rem; margin-bottom: 1rem; }
+        .sources-section { font-size: 0.875rem; }
+        .sources-section li { margin-left: 1.25rem; }
+        .sources-section p { color: var(--text-muted); margin-top: 0.5rem; }"""
+VIEWPOINT_NOTE = """<p class="viewpoint-note">每則先寫公告和紀錄裡查得到的事實。標明「我們的觀點」的段落，是坤安科技根據這些事實做的判斷和建議。</p>
+            """
+
+
 def shorten(text: str, limit: int) -> str:
     """超過長度才截斷並加上省略號，沒有超過就原樣回傳。"""
     return text if len(text) <= limit else f"{text[:limit].rstrip()}…"
@@ -197,6 +209,26 @@ def format_description(report: dict) -> str:
     return "\n".join(lines)
 
 
+def format_sources(report: dict) -> str:
+    """資料來源和授權標示。只有寫了 source_notes 的週報才有這一段，其他週報輸出不變。"""
+    notes = report.get("source_notes") or []
+    if not notes:
+        return ""
+    links = "".join(
+        f'<li><a href="{safe_url(item.get("url"))}" target="_blank" rel="noopener">'
+        f"{html.escape(item.get('title') or '')}</a></li>"
+        for item in report.get("references", [])
+    )
+    paragraphs = "".join(f"<p>{html.escape(note)}</p>" for note in notes)
+    return f"""<section class="sources-section">
+            <h2>資料來源</h2>
+            <ul>{links}</ul>
+            {paragraphs}
+        </section>
+
+        """
+
+
 CHINESE = re.compile(r"[\u4e00-\u9fff]")
 
 
@@ -299,6 +331,11 @@ def generate_report_html(report: dict) -> str:
         else ""
     )
 
+    # 選填的「我們的觀點」（沒有這個欄位的週報輸出不變）
+    has_viewpoint = any(event.get("viewpoint") for event in events)
+    viewpoint_css = VIEWPOINT_CSS if has_viewpoint else ""
+    viewpoint_note = VIEWPOINT_NOTE if has_viewpoint else ""
+
     # 生成事件列表 HTML（加入術語連結）
     events_html = ""
     for event in events:
@@ -312,11 +349,19 @@ def generate_report_html(report: dict) -> str:
         linked_summary, linked_terms, new_terms = add_term_links_html(event_summary, linked_terms)
         all_linked_terms.extend(new_terms)
 
+        # 觀點自己一段並標明，讀者才分得出哪些是公告的事實、哪些是我們的判斷
+        viewpoint_html = ""
+        if event.get("viewpoint"):
+            viewpoint = shorten(plain_text(event["viewpoint"]), MAX_VIEWPOINT)
+            viewpoint_html = (
+                f'\n            <p class="viewpoint"><strong>我們的觀點：</strong>{html.escape(viewpoint)}</p>'
+            )
+
         events_html += f"""
         <div class="event-card">
             <h3><a href="{event_url}" target="_blank" rel="noopener">{html.escape(event_title)}</a></h3>
             <p class="event-meta">{event_source} · {event_date}</p>
-            <p>{linked_summary}</p>
+            <p>{linked_summary}</p>{viewpoint_html}
         </div>
         """
 
@@ -397,6 +442,8 @@ def generate_report_html(report: dict) -> str:
             </div>
         </section>
         """
+
+    sources_html = format_sources(report)
 
     share_title, share_description = (html.escape(text) for text in share_text(report))
     share_url = html.escape(f"{SITE_URL}/reports/{report_id}.html")
@@ -533,7 +580,7 @@ def generate_report_html(report: dict) -> str:
             line-height: 1.5;
         }}
         footer {{ margin-top: 3rem; text-align: center; color: var(--text-muted); font-size: 0.875rem; }}
-        footer a {{ color: var(--primary); text-decoration: none; }}
+        footer a {{ color: var(--primary); text-decoration: none; }}{viewpoint_css}
     </style>
 </head>
 <body>
@@ -571,7 +618,7 @@ def generate_report_html(report: dict) -> str:
 
         <section>
             <h2>資安新聞 ({len(events)})</h2>
-            {events_html if events_html else '<p>本週無重要資安新聞</p>'}
+            {viewpoint_note}{events_html if events_html else '<p>本週無重要資安新聞</p>'}
         </section>
 
         <section>
@@ -586,7 +633,7 @@ def generate_report_html(report: dict) -> str:
 
         {terms_html}
 
-        <footer>
+        {sources_html}<footer>
             <p>
                 <a href="../feed.xml">訂閱 RSS</a> ·
                 由 <a href="https://github.com/AstroicerS/security-weekly-mcp">security-weekly-mcp</a> 生成
